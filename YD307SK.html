@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSK阅读｜诺贝尔·华人科学家·王选·李四光（3-6级）</title>
+<style>
+:root{
+  --m-bg:#eef1f4;
+  --m-card:#ffffff;
+  --m-line:#d7dee4;
+  --m-tab-inactive:#c9d3dc;
+  --m-tab-active:#5f7a92;
+  --m-art-inactive:#e3e9ef;
+  --m-art-active:#7f97ad;
+  --m-text:#2f3a44;
+  --m-sub:#5c6b78;
+  --m-question-bg:#f4f7fa;
+  --m-opt-border:#b9c4ce;
+  --m-opt-selected:#c9d8e6;
+  --blue-word:#3f6ea5;
+  --red-grammar:#b04a4a;
+  --green-right:#3f8f5a;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Microsoft Yahei",sans-serif;}
+body{
+  background:var(--m-bg);
+  color:var(--m-text);
+  padding:14px;
+}
+.level-tabs{
+  display:flex;
+  gap:4px;
+  margin-bottom:10px;
+  flex-wrap:wrap;
+}
+.tab-lv{
+  padding:9px 16px;
+  border:none;
+  border-radius:8px;
+  background:var(--m-tab-inactive);
+  color:#222;
+  cursor:pointer;
+  font-size:16px;
+}
+.tab-lv.active{
+  background:var(--m-tab-active);
+  color:#fff;
+}
+.art-tabs{
+  display:flex;
+  gap:4px;
+  margin-bottom:14px;
+  flex-wrap:wrap;
+}
+.tab-art{
+  padding:7px 13px;
+  border:none;
+  border-radius:6px;
+  background:var(--m-art-inactive);
+  color:var(--m-text);
+  cursor:pointer;
+}
+.tab-art.active{
+  background:var(--m-art-active);
+  color:#fff;
+}
+.container{
+  display:grid;
+  grid-template-columns:1fr 0.7fr;
+  gap:16px;
+  height:calc(100vh - 160px);
+}
+.panel-left,.panel-right{
+  background:var(--m-card);
+  border:1px solid var(--m-line);
+  border-radius:12px;
+  padding:20px;
+  overflow:auto;
+}
+h3{
+  margin:8px 0 12px;
+  color:var(--m-text);
+}
+p{
+  line-height:1.75;
+  margin:9px 0;
+  font-size:16px;
+}
+.question-block{
+  margin:16px 0;
+  padding:14px;
+  background:var(--m-question-bg);
+  border:1px solid var(--m-line);
+  border-radius:9px;
+}
+.opt{
+  display:inline-block;
+  margin:5px 7px;
+  padding:5px 9px;
+  border:1px solid var(--m-opt-border);
+  border-radius:5px;
+  cursor:pointer;
+  user-select:none;
+  background:#fff;
+  color:var(--m-text);
+}
+.opt.selected{
+  background:var(--m-opt-selected);
+}
+.answer-mark{
+  color:var(--green-right);
+  font-weight:bold;
+  margin-left:10px;
+}
+.control-bar{
+  margin:16px 0;
+  display:flex;
+  gap:10px;
+}
+.btn-ctrl{
+  padding:9px 15px;
+  border:none;
+  border-radius:8px;
+  background:var(--m-art-active);
+  color:#fff;
+  cursor:pointer;
+  font-size:15px;
+}
+.tooltip{
+  position:relative;
+  color:var(--blue-word);
+  font-weight:500;
+  cursor:pointer;
+}
+.tip{
+  visibility:hidden;
+  position:absolute;
+  z-index:999;
+  bottom:115%;
+  left:0;
+  background:#333;
+  color:#fff;
+  padding:7px 11px;
+  border-radius:6px;
+  white-space:nowrap;
+  font-size:14px;
+  opacity:0;
+  transition:opacity 0.25s;
+}
+.tooltip:hover .tip{
+  visibility:visible;
+  opacity:1;
+}
+.tooltip.tip-show .tip{
+  visibility:visible;
+  opacity:1;
+}
+.panel-right h4{
+  margin-top:16px;
+  margin-bottom:7px;
+  color:var(--m-sub);
+  border-bottom:1px solid var(--m-line);
+  padding-bottom:4px;
+}
+ul{
+  padding-left:22px;
+  line-height:1.75;
+}
+@media(max-width:920px){
+  .container{
+    grid-template-columns:1fr;
+    height:auto;
+  }
+}
+</style>
+</head>
+<body>
+<div class="level-tabs" id="levelTabs">
+  <button class="tab-lv active" data-lv="hsk3">HSK3 简单</button>
+  <button class="tab-lv" data-lv="hsk4">HSK4 中等</button>
+  <button class="tab-lv" data-lv="hsk5">HSK5 偏难</button>
+  <button class="tab-lv" data-lv="hsk6">HSK6 难</button>
+</div>
+<div class="art-tabs" id="artTabs"></div>
+<div class="container">
+  <div class="panel-left" id="panelLeft"></div>
+  <div class="panel-right" id="panelRight"></div>
+</div>
+
+<script>
+const data = {
+hsk3:[
+{
+title:"短文1｜诺贝尔",
+text:`
+<p>诺贝尔是瑞典的<span class="tooltip">化学家<span class="tip"><b>化学家</b>｜huà xué jiā｜研究化学的人</span></span>。他小时候在家里学习，后来去法国学化学，又去爸爸的工厂工作。回到瑞典以后，他开始做<span class="tooltip">炸药<span class="tip"><b>炸药</b>｜zhà yào｜能爆炸的东西</span></span>。他做的炸药很有用，也很安全。1896年，他在意大利<span class="tooltip">去世<span class="tip"><b>去世</b>｜qù shì｜死了</span></span>了。</p>
+<p>诺贝尔很喜欢文学。他一生有351个<span class="tooltip">专利<span class="tip"><b>专利</b>｜zhuān lì｜法律保护的发明权</span></span>，还留下很多钱。他在<span class="tooltip">遗嘱<span class="tip"><b>遗嘱</b>｜yí zhǔ｜死以前写下的关于财产怎么处理的话</span></span>里说：把这些钱存起来，每年用<span class="tooltip">利息<span class="tip"><b>利息</b>｜lì xī｜钱存在银行生出来的钱</span></span>奖励给对人类有贡献的人。这就是诺贝尔奖。</p>
+`,
+ques:[
+{q:"1.诺贝尔是哪国人？",type:"abcd",opts:["A.法国","B.瑞典","C.意大利","D.美国"],ans:"B"},
+{q:"2.判断：诺贝尔只喜欢科学，不喜欢文学。",type:"tf",ans:"错"},
+{q:"3.诺贝尔奖的钱是从哪儿来的？",type:"abcd",opts:["A.政府给的","B.他留下的钱的利息","C.他卖炸药的钱","D.学校给的"],ans:"B"}
+],
+voc:[
+{w:"化学家",py:"huà xué jiā",mean:"研究化学的人"},
+{w:"炸药",py:"zhà yào",mean:"能爆炸的东西"},
+{w:"去世",py:"qù shì",mean:"死了（比较客气的说法）"},
+{w:"专利",py:"zhuān lì",mean:"受法律保护的发明权"},
+{w:"遗嘱",py:"yí zhǔ",mean:"生前写下的处理财产的话"},
+{w:"利息",py:"lì xī",mean:"存款生出来的钱"},
+{w:"奖励",py:"jiǎng lì",mean:"给表现好的人钱或东西"}
+],
+gram:[
+{g:"后来……",exp:"表示前面的事情之后又发生了什么。"},
+{g:"这就是……",exp:"用来总结、指认前面说的事物。"}
+]
+},
+{
+title:"短文2｜得诺贝尔奖的华人科学家",
+text:`
+<p>有六位华人科学家得过诺贝尔奖。杨振宁1922年出生在安徽，李政道1926年出生在上海。1957年，他们<span class="tooltip">一起<span class="tip"><b>一起</b>｜yì qǐ｜共同、同时</span></span>得了诺贝尔物理学奖。</p>
+<p>丁肇中1936年出生在美国，在中国<span class="tooltip">长大<span class="tip"><b>长大</b>｜zhǎng dà｜从小变大</span></span>，后来他发现了J<span class="tooltip">粒子<span class="tip"><b>粒子</b>｜lì zǐ｜构成物质的极小单位</span></span>，1976年得奖。李远哲1936年出生在台湾，1986年得了化学奖。朱棣文1948年出生在美国，他<span class="tooltip">发明<span class="tip"><b>发明</b>｜fā míng｜创造出以前没有的东西</span></span>了"激光冷却原子"的技术，1997年得奖。崔琦1939年出生在河南，1998年得奖。</p>
+<p>他们都很努力，为科学做了很大的<span class="tooltip">贡献<span class="tip"><b>贡献</b>｜gòng xiàn｜做出的有益的成绩</span></span>。</p>
+`,
+ques:[
+{q:"1.1957年得诺贝尔物理学奖的是谁？",type:"abcd",opts:["A.丁肇中","B.杨振宁和李政道","C.朱棣文","D.崔琦"],ans:"B"},
+{q:"2.判断：这六位科学家都出生在中国。",type:"tf",ans:"错"},
+{q:"3.这篇文章主要介绍：",type:"abcd",opts:["A.诺贝尔奖的历史","B.六位得诺贝尔奖的华人科学家","C.怎么得诺贝尔奖","D.科学家的工作方法"],ans:"B"}
+],
+voc:[
+{w:"科学家",py:"kē xué jiā",mean:"研究科学的人"},
+{w:"出生",py:"chū shēng",mean:"生下来"},
+{w:"长大",py:"zhǎng dà",mean:"从小变成大人"},
+{w:"粒子",py:"lì zǐ",mean:"构成物质的极小单位"},
+{w:"发明",py:"fā míng",mean:"创造出以前没有的东西"},
+{w:"技术",py:"jì shù",mean:"做事情的方法和本事"},
+{w:"贡献",py:"gòng xiàn",mean:"做出的有益成绩"}
+],
+gram:[
+{g:"一起 + 动词",exp:"表示两个人或更多人共同做一件事。"},
+{g:"为……做贡献",exp:"表示为某人或某事出力、做出成绩。"}
+]
+},
+{
+title:"短文3｜王选和汉字激光照排",
+text:`
+<p>王选是中国很有名的<span class="tooltip">计算机<span class="tip"><b>计算机</b>｜jì suàn jī｜电脑</span></span>专家。1958年，他从北京大学毕业，后来在大学里当老师。</p>
+<p>以前，汉字不能方便地用电脑<span class="tooltip">排版<span class="tip"><b>排版</b>｜pái bǎn｜把文字按一定格式排好</span></span>，因为汉字太多了。王选想了一个办法：把汉字变小存起来，需要的时候再<span class="tooltip">放大<span class="tip"><b>放大</b>｜fàng dà｜使变大</span></span>，这样电脑就能很快排好汉字。他做出了汉字激光照排<span class="tooltip">系统<span class="tip"><b>系统</b>｜xì tǒng｜一起工作的一整套东西</span></span>，得了很多大奖。人们说这是"汉字印刷术的第二次发明"。</p>
+<p>1992年，他又做出了中文<span class="tooltip">彩色<span class="tip"><b>彩色</b>｜cǎi sè｜有各种颜色的</span></span>照排系统。</p>
+`,
+ques:[
+{q:"1.王选是什么专家？",type:"abcd",opts:["A.数学","B.计算机","C.化学","D.医学"],ans:"B"},
+{q:"2.判断：汉字激光照排系统得过大奖。",type:"tf",ans:"对"},
+{q:"3.为什么汉字以前不方便用电脑排版？",type:"abcd",opts:["A.汉字太少","B.汉字太多","C.电脑太贵","D.没有人会"],ans:"B"}
+],
+voc:[
+{w:"计算机",py:"jì suàn jī",mean:"电脑"},
+{w:"专家",py:"zhuān jiā",mean:"在某个方面很懂的人"},
+{w:"排版",py:"pái bǎn",mean:"把文字按格式排好"},
+{w:"放大",py:"fàng dà",mean:"使变大"},
+{w:"系统",py:"xì tǒng",mean:"成套的设备或方法"},
+{w:"彩色",py:"cǎi sè",mean:"有各种颜色的"},
+{w:"大奖",py:"dà jiǎng",mean:"很重要的奖"}
+],
+gram:[
+{g:"因为……所以……",exp:"表示原因和结果。"},
+{g:"以前……后来……",exp:"对比过去的做法和后来的变化。"}
+]
+},
+{
+title:"短文4｜李四光找石油",
+text:`
+<p>李四光是中国有名的<span class="tooltip">地质<span class="tip"><b>地质</b>｜dì zhì｜研究地球和岩石的学问</span></span>学家。年轻的时候，他去英国学地质。回国以后，他常常去<span class="tooltip">野外<span class="tip"><b>野外</b>｜yě wài｜离城市远的自然地方</span></span>，收集石头和<span class="tooltip">化石<span class="tip"><b>化石</b>｜huà shí｜古代生物留下的石头痕迹</span></span>。</p>
+<p>1954年，他带着<span class="tooltip">队伍<span class="tip"><b>队伍</b>｜duì wǔ｜一群一起工作的人</span></span>在中国东北和华北找<span class="tooltip">石油<span class="tip"><b>石油</b>｜shí yóu｜从地下开采出来的黑色燃料</span></span>。几年以后，他们找到了大庆油田、胜利油田和大港油田。他还找到了钨、铬、铀这些<span class="tooltip">稀有金属<span class="tip"><b>稀有金属</b>｜xī yǒu jīn shǔ｜很少见的金属</span></span>。</p>
+<p>1970年，81岁的李四光还去野外看<span class="tooltip">地震<span class="tip"><b>地震</b>｜dì zhèn｜大地震动</span></span>的情况，写了很多文章。</p>
+`,
+ques:[
+{q:"1.李四光是研究什么的？",type:"abcd",opts:["A.石油","B.地质","C.化学","D.文学"],ans:"B"},
+{q:"2.他们找到了哪些油田？",type:"abcd",opts:["A.大庆、胜利、大港","B.华北、东北","C.钨、铬、铀","D.英国、法国"],ans:"A"},
+{q:"3.判断：李四光八十多岁还去野外工作。",type:"tf",ans:"对"}
+],
+voc:[
+{w:"地质",py:"dì zhì",mean:"研究地球岩石的学问"},
+{w:"野外",py:"yě wài",mean:"离城市远的自然地方"},
+{w:"化石",py:"huà shí",mean:"古代生物留下的痕迹"},
+{w:"队伍",py:"duì wǔ",mean:"一起工作的一群人"},
+{w:"石油",py:"shí yóu",mean:"地下开采的黑色燃料"},
+{w:"稀有金属",py:"xī yǒu jīn shǔ",mean:"很少见的金属"},
+{w:"地震",py:"dì zhèn",mean:"大地震动"}
+],
+gram:[
+{g:"带着 + 人 + 做……",exp:"表示带领一批人一起做事。"},
+{g:"还……",exp:"补充说明另外一件事。"}
+]
+}
+],
+hsk4:[
+{
+title:"短文1｜诺贝尔",
+text:`
+<p>诺贝尔，瑞典化学家、工程师和实业家。1833年10月21日出生。年轻时主要通过家庭教师接受教育。1850年，诺贝尔赴巴黎学习化学，后到他父亲在俄国开的工厂工作。返回瑞典后，开始研制液体炸药硝化甘油。最终研制成功威力巨大而且安全的炸药，被称为"炸药大王"。诺贝尔1896年12月10日在意大利病逝。</p>
+<p>诺贝尔对科学执着追求，而且还十分爱好文学。诺贝尔一生拥有351项<span class="tooltip">专利<span class="tip"><b>专利</b>｜zhuān lì｜受法律保护的发明专有权</span></span>发明。他留下了价值1000多万美元的<span class="tooltip">遗产<span class="tip"><b>遗产</b>｜yí chǎn｜人死亡后留下的财产</span></span>。他立下<span class="tooltip">遗嘱<span class="tip"><b>遗嘱</b>｜yí zhǔ｜生前对财产处理作出的嘱托</span></span>：将其遗产进行安全可靠的投资，并作为一笔基金，每年以其利息用奖金形式分配给那些在前一年中对人类作出较大贡献的人。全部奖金共分为5份，分别<span class="tooltip">授予<span class="tip"><b>授予</b>｜shòu yǔ｜正式给予</span></span>在物理学、化学、生理学和医学、文学领域以及在和平事业上作出杰出贡献的人。</p>
+`,
+ques:[
+{q:"1.本文主要介绍了：",type:"abcd",opts:["A.诺贝尔本人和诺贝尔奖的来历","B.一个有名的化学家","C.诺贝尔奖有哪些奖项","D.诺贝尔留下了一大笔遗产"],ans:"A"},
+{q:"2.诺贝尔奖是：",type:"abcd",opts:["A.一份1000多万美元的奖金","B.诺贝尔自己设立的一笔1000多万美元的基金","C.一笔奖金，奖给在过去的一年里对人类作出较大贡献的人","D.5份奖金，总数1000万美元"],ans:"C"},
+{q:"3.本文没有提到：",type:"abcd",opts:["A.诺贝尔在哪儿学习化学","B.诺贝尔奖共有5项","C.诺贝尔回到瑞典后从事什么工作","D.由什么人来评选诺贝尔奖"],ans:"D"}
+],
+voc:[
+{w:"实业家",py:"shí yè jiā",mean:"经营工商企业的人"},
+{w:"研制",py:"yán zhì",mean:"研究制造"},
+{w:"专利",py:"zhuān lì",mean:"受法律保护的发明专有权"},
+{w:"遗产",py:"yí chǎn",mean:"死后留下的财产"},
+{w:"遗嘱",py:"yí zhǔ",mean:"生前对财产处理的嘱托"},
+{w:"授予",py:"shòu yǔ",mean:"正式给予"},
+{w:"基金",py:"jī jīn",mean:"专门用途的一笔钱"},
+{w:"病逝",py:"bìng shì",mean:"因病去世"}
+],
+gram:[
+{g:"以……形式",exp:"表示用某种方式来做某事。"},
+{g:"分别",exp:"表示各自对应，一项对一项。"}
+]
+},
+{
+title:"短文2｜获诺贝尔奖的华人科学家",
+text:`
+<p>1957年荣获诺贝尔物理学奖的华人物理学家杨振宁，1922年出生在中国安徽合肥，1949年进入美国普林斯顿高级研究所。与杨振宁共获殊荣的李政道，1926年11月25日出生于中国上海，1946年<span class="tooltip">移居<span class="tip"><b>移居</b>｜yí jū｜搬到别的地方居住</span></span>美国，曾在普林斯顿大学高级研究所从事研究。1953年，他们合作进行科学研究，对粒子物理学理论作出了重大贡献。</p>
+<p>因发现J粒子而荣获1976年诺贝尔物理学奖的丁肇中，1936年1月26日出生在美国，在中国长大，20岁移居美国。他在美国长岛布鲁克黑文国立实验室进行实验时，发现了一种他称之为J粒子的新的亚原子粒子。</p>
+<p>李远哲因在化学动态学方面成绩卓著而荣获1986年诺贝尔化学奖。李远哲1936年出生于中国台湾省新竹县，曾在芝加哥大学化学系任教，后返回加州大学任化学教授。1979年任中国科学院化学研究所名誉教授。</p>
+<p>朱棣文因发明"激光冷却原子"技术而荣获1997年诺贝尔物理学奖。朱棣文<span class="tooltip">祖籍<span class="tip"><b>祖籍</b>｜zǔ jí｜祖辈居住的地方</span></span>中国江苏太仓，1948年出生于美国密苏里州。1987年<span class="tooltip">受聘<span class="tip"><b>受聘</b>｜shòu pìn｜接受聘请去工作</span></span>于斯坦福大学并任系主任。</p>
+<p>因发现"分数量子霍尔效应"而获得1998年诺贝尔物理学奖的崔琦，1939年出生于中国河南省宝丰县，在美国新泽西州墨里市的贝尔实验室从事电子学研究工作，1982年起任教于普林斯顿大学电子工程系。</p>
+`,
+ques:[
+{q:"1.本文简要介绍了：",type:"abcd",opts:["A.华人科学家在美国的工作","B.科学家们的研究工作","C.六位获得诺贝尔奖的华人科学家","D.诺贝尔奖中的物理学奖和化学奖"],ans:"C"},
+{q:"2.这六位科学家：",type:"abcd",opts:["A.四位出生在中国","B.共获得6次诺贝尔奖","C.全部获得了诺贝尔物理学奖","D.都在大学工作"],ans:"A"},
+{q:"3.本文没有谈到：",type:"abcd",opts:["A.他们为什么获得诺贝尔奖","B.他们得到的奖金数额","C.他们获得诺贝尔奖的时间","D.诺贝尔奖中有物理学奖和化学奖"],ans:"B"}
+],
+voc:[
+{w:"荣获",py:"róng huò",mean:"光荣地获得"},
+{w:"殊荣",py:"shū róng",mean:"特别的荣誉"},
+{w:"移居",py:"yí jū",mean:"搬到别处居住"},
+{w:"祖籍",py:"zǔ jí",mean:"祖辈居住的地方"},
+{w:"受聘",py:"shòu pìn",mean:"接受聘请任职"},
+{w:"卓著",py:"zhuó zhù",mean:"非常突出"},
+{w:"亚原子粒子",py:"yà yuán zǐ lì zǐ",mean:"比原子更小的粒子"}
+],
+gram:[
+{g:"因……而……",exp:"表示原因和由此产生的结果。"},
+{g:"与……共获",exp:"表示和某人一起获得。"}
+]
+},
+{
+title:"短文3｜王选与汉字激光照排",
+text:`
+<p>王选教授，中国著名的计算机专家。1937年生，江苏无锡人。1958年毕业于北大数学力学系，后留校任教。曾任北大计算机科学技术研究所教授、博士生导师、所长，文字信息处理技术国家重点实验室主任。</p>
+<p>王选教授是汉字激光照排系统的创始人和技术负责人。他针对汉字字形信息量大的问题，发明了汉字字形的信息压缩和高速复原方法，他设计的专用超大规模集成电路实现复原算法，大大改善了系统的性能。他领导的科研集体<span class="tooltip">研制<span class="tip"><b>研制</b>｜yán zhì｜研究并制造</span></span>出了汉字激光照排系统，这一系统处于国内领先地位，获得了国内外十几项大奖，取得了重大的经济和社会效益，为新闻、出版全过程的计算机化<span class="tooltip">奠定<span class="tip"><b>奠定</b>｜diàn dìng｜使稳固地建立</span></span>了基础，被誉为"汉字印刷术的第二次发明"。1992年他又研制成功世界首套中文彩色照排系统。</p>
+`,
+ques:[
+{q:"1.王选教授的主要成就是：",type:"abcd",opts:["A.研究数学","B.研究计算机","C.研制出了汉字激光照排系统","D.发明汉字印刷术"],ans:"C"},
+{q:"2.本文没有介绍：",type:"abcd",opts:["A.王选教授从事的工作","B.激光照排系统的研制过程","C.王选教授从哪所大学毕业","D.激光照排系统的获奖情况"],ans:"B"}
+],
+voc:[
+{w:"激光照排",py:"jī guāng zhào pái",mean:"用激光把文字排印出来"},
+{w:"字形",py:"zì xíng",mean:"汉字的样子形状"},
+{w:"信息压缩",py:"xìn xī yā suō",mean:"把大量数据变小"},
+{w:"复原",py:"fù yuán",mean:"恢复原来的样子"},
+{w:"集成电路",py:"jí chéng diàn lù",mean:"集成在一起的电子元件"},
+{w:"效益",py:"xiào yì",mean:"效果和收益"},
+{w:"誉为",py:"yù wéi",mean:"被称为"}
+],
+gram:[
+{g:"为……奠定基础",exp:"表示为以后的发展打下基础。"},
+{g:"针对……问题",exp:"表示专门为解决某个问题。"}
+]
+},
+{
+title:"短文4｜李四光",
+text:`
+<p>李四光是中国著名的地质学家，他<span class="tooltip">创立<span class="tip"><b>创立</b>｜chuàng lì｜第一次建立</span></span>了地质力学，为中国石油工业的发展作出了重要的贡献。</p>
+<p>青年时代，李四光赴英国学习地质学。学成回国后，他常年奔波在野外，采集各种岩石和古生物化石标本，发现了中国第四纪冰川<span class="tooltip">遗迹<span class="tip"><b>遗迹</b>｜yí jì｜古代留下的痕迹</span></span>，开创了中国第四纪冰川地层学的研究工作。</p>
+<p>1954年，李四光亲自组织队伍，在中国东北和华北开展石油<span class="tooltip">普查<span class="tip"><b>普查</b>｜pǔ chá｜全面调查</span></span>。经过几年的艰苦努力，先后发现了大庆油田、胜利油田、大港油田。李四光还与其他地质工作者共同努力，在中国找到了钨、铬、铀、金刚石等<span class="tooltip">稀有金属<span class="tip"><b>稀有金属</b>｜xī yǒu jīn shǔ｜储量很少的金属</span></span>矿藏，并在开发地热、地下水等方面取得了重大成果。1970年，81岁的李四光还多次跋山涉水，查看地震地质现象，写出了不少关于地震地质的论文。</p>
+`,
+ques:[
+{q:"1.为什么说李四光为中国石油工业的发展作出了重要的贡献？",type:"abcd",opts:["A.因为他亲自组织队伍","B.因为他从英国回到了中国","C.因为他发现了大庆油田、胜利油田、大港油田","D.因为他工作很努力"],ans:"C"},
+{q:"2.文中提到的“钨、铬、铀”都是：",type:"abcd",opts:["A.稀有金属","B.石油产品","C.地名","D.别人丢的东西"],ans:"A"}
+],
+voc:[
+{w:"创立",py:"chuàng lì",mean:"第一次建立"},
+{w:"遗迹",py:"yí jì",mean:"古代留下的痕迹"},
+{w:"开创",py:"kāi chuàng",mean:"第一次开辟"},
+{w:"普查",py:"pǔ chá",mean:"全面调查"},
+{w:"稀有金属",py:"xī yǒu jīn shǔ",mean:"储量很少的金属"},
+{w:"矿藏",py:"kuàng cáng",mean:"地下埋藏的矿产"},
+{w:"跋山涉水",py:"bá shān shè shuǐ",mean:"翻山过水，形容路途辛苦"}
+],
+gram:[
+{g:"为……作出贡献",exp:"表示为某事做出成绩。"},
+{g:"先后",exp:"表示事情一个接一个发生。"}
+]
+}
+],
+hsk5:[
+{
+title:"短文1｜诺贝尔与诺贝尔奖",
+text:`
+<p>阿尔弗雷德·诺贝尔是19世纪瑞典著名的化学家、工程师和实业家。他1833年出生，早年主要依靠家庭教师接受教育。1850年赴巴黎攻读化学，随后在父亲于俄国开办的工厂任职。回到瑞典后，他着手研制硝化甘油炸药，历经多次失败与事故，最终研制出威力巨大而性能稳定的炸药，因而被称为"炸药大王"。1896年12月10日，他在意大利病逝。</p>
+<p>诺贝尔不仅在科学上<span class="tooltip">执着<span class="tip"><b>执着</b>｜zhí zhuó｜坚持不放、不轻易改变</span></span>追求，而且对文学怀有浓厚兴趣。他一生共获得351项专利，并留下了一笔价值一千多万美元的遗产。他在遗嘱中规定：将遗产投资于安全可靠的证券，以其利息设立基金，每年奖励前一年为人类作出较大贡献的人士。奖金共分五项，分别授予在物理学、化学、生理学或医学、文学以及和平事业方面有杰出贡献者。</p>
+<p>值得注意的是，诺贝尔本人并未预料到这一奖项日后会成为国际上最具影响力的荣誉之一。他设立奖项的<span class="tooltip">初衷<span class="tip"><b>初衷</b>｜chū zhōng｜最初的想法、本来的用意</span></span>，只是希望奖励那些真正造福人类的人。</p>
+`,
+ques:[
+{q:"1.关于诺贝尔的炸药研究，下列哪项正确？",type:"abcd",opts:["A.一次就获得了成功","B.经历多次失败和事故才成功","C.他从未研究过炸药","D.由他父亲替他完成"],ans:"B"},
+{q:"2.诺贝尔奖的奖金来源是：",type:"abcd",opts:["A.瑞典政府的财政拨款","B.诺贝尔遗产投资所得的利息","C.他出售专利的收入","D.各国企业的捐款"],ans:"B"},
+{q:"3.文中“他设立奖项的初衷”，这里的“初衷”最接近：",type:"abcd",opts:["A.最初的想法","B.最终的目标","C.意外的结果","D.别人的建议"],ans:"A"}
+],
+voc:[
+{w:"实业家",py:"shí yè jiā",mean:"经营工商企业的人"},
+{w:"攻读",py:"gōng dú",mean:"专心学习某一专业"},
+{w:"着手",py:"zhuó shǒu",mean:"开始动手做"},
+{w:"执着",py:"zhí zhuó",mean:"坚持不放、不轻易改变"},
+{w:"初衷",py:"chū zhōng",mean:"最初的想法、本来的用意"},
+{w:"造福",py:"zào fú",mean:"给人带来好处"},
+{w:"人士",py:"rén shì",mean:"有一定身份的人（书面语）"}
+],
+gram:[
+{g:"并非……，只是……",exp:"先否定一种看法，再说明真正的情况。"},
+{g:"以其……",exp:"文言色彩，相当于“用它的……”。"}
+]
+},
+{
+title:"短文2｜华人科学家与诺贝尔奖",
+text:`
+<p>在诺贝尔奖一百多年的历史中，先后有多位华人科学家获此<span class="tooltip">殊荣<span class="tip"><b>殊荣</b>｜shū róng｜特别的荣誉</span></span>。1957年，杨振宁与李政道因对粒子物理学理论作出重大贡献而共同获得诺贝尔物理学奖。杨振宁1922年生于安徽合肥，1949年进入美国普林斯顿高级研究所；李政道1926年生于上海，1946年移居美国。</p>
+<p>1976年，丁肇中因发现J粒子获诺贝尔物理学奖。他1936年生于美国，却在中国长大，二十岁才移居美国，在布鲁克黑文国立实验室从事实验研究时发现了这种新的亚原子粒子。1986年，李远哲因在化学动态学方面成绩卓著获得诺贝尔化学奖，他1936年生于台湾新竹，曾任教于芝加哥大学，后回到加州大学任化学教授。1997年，朱棣文因发明"激光冷却原子"技术获得物理学奖；1998年，崔琦因发现"分数量子霍尔效应"获得物理学奖。</p>
+<p>这些科学家尽管成长背景各异，研究方向也不尽相同，却有一个共同点：他们在各自领域长期钻研，耐得住寂寞，最终取得了举世公认的成就。</p>
+`,
+ques:[
+{q:"1.关于丁肇中，下列说法正确的是：",type:"abcd",opts:["A.出生在中国","B.在美国长大","C.二十岁才移居美国","D.从未在美国工作"],ans:"C"},
+{q:"2.六位科学家中，获得化学奖的是：",type:"abcd",opts:["A.杨振宁","B.李远哲","C.朱棣文","D.崔琦"],ans:"B"},
+{q:"3.本文最后一段主要说明：",type:"abcd",opts:["A.他们的研究方向完全相同","B.他们背景不同但都专注坚持","C.他们全都出生在中国","D.他们的奖金数额很大"],ans:"B"}
+],
+voc:[
+{w:"殊荣",py:"shū róng",mean:"特别的荣誉"},
+{w:"移居",py:"yí jū",mean:"搬到别处居住"},
+{w:"卓著",py:"zhuó zhù",mean:"非常突出"},
+{w:"任教",py:"rèn jiào",mean:"担任教学工作"},
+{w:"钻研",py:"zuān yán",mean:"深入地研究"},
+{w:"举世公认",py:"jǔ shì gōng rèn",mean:"全世界都承认"},
+{w:"各异",py:"gè yì",mean:"各不相同"}
+],
+gram:[
+{g:"尽管……，却……",exp:"表示让步转折：虽然如此，结果仍不同。"},
+{g:"耐得住寂寞",exp:"能长期忍受孤独、不急于求成。"}
+]
+},
+{
+title:"短文3｜王选与汉字激光照排",
+text:`
+<p>长期以来，汉字的计算机排版一直被视为难题。汉字数量庞大，字形信息量远远超过西方字母；若把每个字都作为完整图形存储，计算机的存储空间和处理速度都难以承受。</p>
+<p>北京大学教授王选正是从这一<span class="tooltip">症结<span class="tip"><b>症结</b>｜zhèng jié｜问题的关键所在</span></span>入手。他发明了汉字字形的信息压缩与高速复原方法，并设计了专用超大规模集成电路来实现复原算法，从而大幅提升了系统性能。他带领科研集体研制成功的汉字激光照排系统，处于国内领先地位，先后获得国内外十几项大奖，为新闻、出版全过程的计算机化奠定了基础，被誉为"汉字印刷术的第二次发明"。1992年，他又研制成功世界上第一套中文彩色照排系统。</p>
+<p>王选的贡献不仅在于技术本身，更在于他证明了：面对汉字特有的复杂性，中国学者完全有能力走出一条<span class="tooltip">自主创新<span class="tip"><b>自主创新</b>｜zì zhǔ chuàng xīn｜靠自己创造新技术</span></span>的道路。</p>
+`,
+ques:[
+{q:"1.汉字计算机排版难在哪里？",type:"abcd",opts:["A.汉字数量太少","B.汉字字形信息量太大","C.计算机价格昂贵","D.缺少技术人员"],ans:"B"},
+{q:"2.王选解决这一难题的关键方法是：",type:"abcd",opts:["A.增加计算机数量","B.信息压缩与高速复原","C.聘请外国专家","D.放弃汉字改用字母"],ans:"B"},
+{q:"3.“被誉为‘汉字印刷术的第二次发明’”这一说法说明：",type:"abcd",opts:["A.这项技术影响深远","B.汉字印刷术已被淘汰","C.他发明了新的汉字","D.印刷厂全部关闭"],ans:"A"}
+],
+voc:[
+{w:"症结",py:"zhèng jié",mean:"问题的关键所在"},
+{w:"庞大",py:"páng dà",mean:"数量或体积非常大"},
+{w:"承受",py:"chéng shòu",mean:"承担、经受得住"},
+{w:"复原",py:"fù yuán",mean:"恢复原样"},
+{w:"算法",py:"suàn fǎ",mean:"计算的方法和步骤"},
+{w:"领先",py:"lǐng xiān",mean:"走在前面"},
+{w:"自主创新",py:"zì zhǔ chuàng xīn",mean:"依靠自己创造新技术"}
+],
+gram:[
+{g:"被视为……",exp:"被看作、被认为。"},
+{g:"不仅在于……，更在于……",exp:"递进，强调后者才是关键。"}
+]
+},
+{
+title:"短文4｜李四光与中国石油",
+text:`
+<p>李四光是中国现代地质学的<span class="tooltip">奠基人<span class="tip"><b>奠基人</b>｜diàn jī rén｜开创某一事业的人</span></span>之一。他创立了地质力学，为中国石油工业的发展作出了不可替代的贡献。</p>
+<p>青年时代，李四光远赴英国学习地质学。学成归国后，他常年奔波于野外，采集大量岩石与古生物化石标本，发现了中国第四纪冰川遗迹，开创了中国第四纪冰川地层学的研究。1954年，他亲自组织队伍，在东北和华北开展石油普查。经过数年艰苦努力，大庆、胜利、大港等油田相继被发现，从根本上改变了中国"贫油"的局面。</p>
+<p>除石油之外，李四光还与同行一道，在国内找到了钨、铬、铀、金刚石等稀有金属矿藏，并在开发地热、地下水等方面取得重大成果。1970年，已届81岁高龄的他仍多次跋山涉水，考察地震地质现象，撰写了多篇论文。这种严谨求实、奋斗不息的精神，至今仍被视为中国科学界的宝贵财富。</p>
+`,
+ques:[
+{q:"1.李四光对中国石油工业的贡献主要体现在：",type:"abcd",opts:["A.他本人亲自开采了油田","B.组织普查并促成多个油田被发现","C.从英国引进了石油","D.编写了大量石油教材"],ans:"B"},
+{q:"2.“从根本上改变了中国‘贫油’的局面”意思是：",type:"abcd",opts:["A.中国的石油越来越少","B.中国不再被认为缺少石油","C.石油价格大幅上涨","D.中国停止进口石油"],ans:"B"},
+{q:"3.最后一段提到李四光81岁仍赴野外考察，是为了说明：",type:"abcd",opts:["A.他身体一直很好","B.他治学严谨、奋斗不息","C.他不愿意退休","D.他喜欢外出旅游"],ans:"B"}
+],
+voc:[
+{w:"奠基人",py:"diàn jī rén",mean:"开创某一事业的人"},
+{w:"不可替代",py:"bù kě tì dài",mean:"没有别的东西能代替"},
+{w:"奔波",py:"bēn bō",mean:"到处奔走忙碌"},
+{w:"标本",py:"biāo běn",mean:"供研究用的实物样品"},
+{w:"贫油",py:"pín yóu",mean:"石油资源贫乏"},
+{w:"同行",py:"tóng háng",mean:"同一行业的人"},
+{w:"严谨求实",py:"yán jǐn qiú shí",mean:"严格认真、讲求实际"}
+],
+gram:[
+{g:"除……之外，还……",exp:"补充说明另外的情况。"},
+{g:"已届……高龄",exp:"书面语，表示已经到了某个年纪。"}
+]
+}
+],
+hsk6:[
+{
+title:"短文1｜诺贝尔与诺贝尔奖",
+text:`
+<p>阿尔弗雷德·诺贝尔的一生，堪称19世纪科学家兼实业家的典型。他自幼体弱，未曾接受过系统的学校教育，主要依靠家庭教师启蒙；然而正是这种看似不完备的成长环境，反而造就了他独立思考、勇于实验的品格。1850年他远赴巴黎钻研化学，此后又在其父于俄国开设的工厂中历练。返国之后，他潜心研制硝化甘油炸药，屡遭挫折，几次事故几乎令他身败名裂，但他始终未曾放弃，最终研制出威力巨大而又相对安全的炸药，赢得“炸药大王”之名。</p>
+<p><span class="tooltip">鲜为人知<span class="tip"><b>鲜为人知</b>｜xiǎn wéi rén zhī｜很少有人知道</span></span>的是，这位以炸药闻名于世的实业家，对文学同样情有独钟。他一生取得351项专利，积累了可观的财富，却在遗嘱中将其尽数捐出，设立基金，以利息奖励那些在前一年为人类作出较大贡献的人。奖金分为物理、化学、生理学或医学、文学与和平五项。</p>
+<p>诺贝尔设立奖项的<span class="tooltip">初衷<span class="tip"><b>初衷</b>｜chū zhōng｜最初的想法、本来的用意</span></span>，与其说是为了<span class="tooltip">青史留名<span class="tip"><b>青史留名</b>｜qīng shǐ liú míng｜在历史上留下好名声</span></span>，不如说是出于一种朴素的信念：凡造福人类者，理应得到世人的敬重。这一信念，恰恰是他留给后世最珍贵的遗产。</p>
+`,
+ques:[
+{q:"1.原句：他自幼体弱，未曾接受过系统的学校教育，主要依靠家庭教师启蒙；然而正是这种看似不完备的成长环境，反而造就了他独立思考、勇于实验的品格。请选出意思相同的句子：",type:"abcd",opts:["A.他身体不好，没上过正规学校，可这样的成长经历恰恰养成了他独立思考和敢于实验的性格。","B.因为从小体弱，他没能接受任何教育，性格也因此变得孤僻，不愿做实验。","C.家庭教师给了他完整的学校教育，使他养成了独立思考、勇于实验的习惯。","D.他虽没进过学校，但靠家庭教师的帮助，最终弥补了身体上的缺陷。"],ans:"A"},
+{q:"2.原句：他潜心研制硝化甘油炸药，屡遭挫折，几次事故几乎令他身败名裂，但他始终未曾放弃。请选出意思相同的句子：",type:"abcd",opts:["A.他研究炸药一再失败，几次事故差点毁掉他的名声，可他始终没有放弃。","B.他研究炸药相当顺利，只是几次事故略微影响了他的名声。","C.几次事故使他名声扫地，他因此最终放弃了炸药研究。","D.他专心研究炸药，虽然失败多次，名声却越来越大。"],ans:"A"},
+{q:"3.原句：诺贝尔设立奖项的初衷，与其说是为了青史留名，不如说是出于一种朴素的信念：凡造福人类者，理应得到世人的敬重。请选出意思相同的句子：",type:"abcd",opts:["A.他设奖主要不是为了给自己留名，而是相信为人类造福的人理应受到尊重。","B.他设奖既是为了青史留名，也是为了表达对人类的尊重。","C.他设奖的本意是让后人记住他的名字，顺便奖励那些尊重他的人。","D.他设奖并非出于什么信念，只是希望世人都来尊敬他一个人。"],ans:"A"}
+],
+voc:[
+{w:"堪称",py:"kān chēng",mean:"可以称作、算得上是"},
+{w:"启蒙",py:"qǐ méng",mean:"给予最初的教育和引导"},
+{w:"潜心",py:"qián xīn",mean:"专心致志地"},
+{w:"屡遭挫折",py:"lǚ zāo cuò zhé",mean:"一次次遇到失败"},
+{w:"身败名裂",py:"shēn bài míng liè",mean:"地位名誉彻底丧失"},
+{w:"鲜为人知",py:"xiǎn wéi rén zhī",mean:"很少有人知道"},
+{w:"青史留名",py:"qīng shǐ liú míng",mean:"在历史上留下好名声"},
+{w:"情有独钟",py:"qíng yǒu dú zhōng",mean:"特别喜爱某事物"}
+],
+gram:[
+{g:"堪称……的典型",exp:"高度评价，相当于“完全可以说是一个典型”。"},
+{g:"与其说……，不如说……",exp:"比较两种说法，认为后者更准确。"}
+]
+},
+{
+title:"短文2｜华人科学家与诺贝尔奖",
+text:`
+<p>二十世纪以来，华人科学家在国际学术舞台上<span class="tooltip">屡有建树<span class="tip"><b>屡有建树</b>｜lǚ yǒu jiàn shù｜多次取得重要成就</span></span>，诺贝尔奖的领奖台上亦不乏他们的身影。</p>
+<p>1957年，杨振宁与李政道凭借在粒子物理学理论上的重大突破，共同摘得诺贝尔物理学奖，成为最早获此殊荣的华人学者。此后，丁肇中于1976年因发现J粒子而获奖——他虽生于美国，却在中国度过童年，二十岁方远渡重洋，在布鲁克黑文国立实验室日复一日地从事实验，终于捕捉到那种转瞬即逝的亚原子粒子。李远哲则于1986年因化学动态学方面的卓越成就获化学奖；朱棣文、崔琦分别于1997年、1998年因“激光冷却原子”技术与“分数量子霍尔效应”的发现而获物理学奖。</p>
+<p>这些学者的成长轨迹各不相同：有人生于异邦，有人长于故土；有人自幼浸润于学术氛围，有人则历经战乱与迁徙。然而，他们无一例外地在某一领域深耕数十年，甘于寂寞，不慕浮华。学术研究从来不是<span class="tooltip">一蹴而就<span class="tip"><b>一蹴而就</b>｜yī cù ér jiù｜一下子就成功</span></span>的事，唯有<span class="tooltip">持之以恒<span class="tip"><b>持之以恒</b>｜chí zhī yǐ héng｜长期坚持下去</span></span>者，方能抵达常人难以企及的高度。</p>
+`,
+ques:[
+{q:"1.原句：他虽生于美国，却在中国度过童年，二十岁方远渡重洋，在布鲁克黑文国立实验室日复一日地从事实验。请选出意思相同的句子：",type:"abcd",opts:["A.他出生在美国，童年在中国长大，直到二十岁才远赴海外，之后长期在实验室里反复做实验。","B.他出生在中国，童年在美国度过，二十岁回国以后每天在实验室做实验。","C.他二十岁才从美国回到中国，此后一直留在国内的实验室工作。","D.他生于美国，二十岁来到中国，常年在实验室做实验，很少回家。"],ans:"A"},
+{q:"2.原句：他们无一例外地在某一领域深耕数十年，甘于寂寞，不慕浮华。请选出意思相同的句子：",type:"abcd",opts:["A.他们每个人都在自己的领域里钻研了几十年，宁愿寂寞，也不追求表面的风光。","B.他们无一例外地换过许多领域，几十年里始终不甘寂寞。","C.他们大多在一个领域干了几十年，不过也有人偏爱热闹风光的场合。","D.他们之所以能坚持几十年，是因为这个领域既不寂寞又很风光。"],ans:"A"},
+{q:"3.原句：学术研究从来不是一蹴而就的事，唯有持之以恒者，方能抵达常人难以企及的高度。请选出意思相同的句子：",type:"abcd",opts:["A.学术研究不可能一下子成功，只有长期坚持的人才到得了别人到不了的高度。","B.学术研究只要抓住一次机会，就能达到别人达不到的高度。","C.学术研究不必急于求成，坚不坚持都能取得差不多的成绩。","D.只有天分极高的人，才可能在学术上达到常人难以企及的高度。"],ans:"A"}
+],
+voc:[
+{w:"建树",py:"jiàn shù",mean:"重大的成就、贡献"},
+{w:"摘得",py:"zhāi dé",mean:"获得（奖项）"},
+{w:"转瞬即逝",py:"zhuǎn shùn jí shì",mean:"一眨眼就消失了"},
+{w:"浸润",py:"jìn rùn",mean:"长期受到某种影响和熏陶"},
+{w:"甘于寂寞",py:"gān yú jì mò",mean:"甘愿忍受孤独"},
+{w:"一蹴而就",py:"yī cù ér jiù",mean:"一下子就成功"},
+{w:"持之以恒",py:"chí zhī yǐ héng",mean:"长期坚持不放弃"},
+{w:"企及",py:"qǐ jí",mean:"赶上、达到"}
+],
+gram:[
+{g:"虽……，却……",exp:"让步转折，语气比“虽然……但是”更书面。"},
+{g:"唯有……，方能……",exp:"书面强调句式：只有……，才能……。"}
+]
+},
+{
+title:"短文3｜王选与汉字激光照排",
+text:`
+<p>汉字进入计算机，曾被认为是难以逾越的障碍。西方拼音文字只需处理数十个字母，汉字却数以万计，字形信息量之大，令早期计算机的存储与运算能力<span class="tooltip">捉襟见肘<span class="tip"><b>捉襟见肘</b>｜zhuō jīn jiàn zhǒu｜力量不够，应付不过来</span></span>。若照搬西文的处理方式，把每个汉字都当作独立图形存储，系统根本无法承受。</p>
+<p>王选的过人之处，在于他没有在既有框架内修修补补，而是<span class="tooltip">另辟蹊径<span class="tip"><b>另辟蹊径</b>｜lìng pì xī jìng｜另外开辟一条新路</span></span>：以信息压缩与高速复原的方式描述汉字字形，再借助专用超大规模集成电路实现复原算法，使系统性能得到质的飞跃。他主持研制的汉字激光照排系统，不仅在国内<span class="tooltip">独占鳌头<span class="tip"><b>独占鳌头</b>｜dú zhàn áo tóu｜占据第一位</span></span>，更接连斩获国内外十余项大奖，为新闻出版业的全面计算机化铺平了道路，被同行誉为“汉字印刷术的第二次发明”。1992年，世界上第一套中文彩色照排系统又在他手中问世。</p>
+<p>尤为可贵的是，王选的突破并非简单地“引进消化”，而是直面汉字自身的特殊性，走出一条自主创新之路。这在当时的技术条件下，<span class="tooltip">殊为不易<span class="tip"><b>殊为不易</b>｜shū wéi bù yì｜非常不容易</span></span>。</p>
+`,
+ques:[
+{q:"1.原句：西方拼音文字只需处理数十个字母，汉字却数以万计，字形信息量之大，令早期计算机的存储与运算能力捉襟见肘。请选出意思相同的句子：",type:"abcd",opts:["A.西文只要处理几十个字母，汉字却有上万个，字形信息太多，早期计算机的存储和运算能力根本应付不过来。","B.西文有几十个字母，汉字也只有上万个字形，早期计算机完全应付得了。","C.汉字数量虽多，但字形信息量很小，早期计算机处理起来毫不费力。","D.早期计算机存储和运算能力不足，所以连西方拼音文字也无法处理。"],ans:"A"},
+{q:"2.原句：王选的过人之处，在于他没有在既有框架内修修补补，而是另辟蹊径。请选出意思相同的句子：",type:"abcd",opts:["A.王选比别人高明的地方，是他没有在原有做法上小改小补，而是另外走出了一条新路。","B.王选的长处在于他一直在原有框架里不断修补，把旧办法改得更加完善。","C.王选之所以出众，是因为他既修补了旧框架，又顺便开辟了一条新路。","D.王选既没修补旧框架，也没开辟新路，而是把西方的方案原样搬了过来。"],ans:"A"},
+{q:"3.原句：他主持研制的汉字激光照排系统，不仅在国内独占鳌头，更接连斩获国内外十余项大奖。请选出意思相同的句子：",type:"abcd",opts:["A.他主持研制的这套系统在国内排第一，还在国内外接连拿了十几个奖。","B.他参与研制的这套系统在国内排第一，但只拿到过一个国际奖项。","C.这套系统虽然拿了十几个奖，可在国内并不领先。","D.这套系统主要在国外使用，国内反而很少采用。"],ans:"A"}
+],
+voc:[
+{w:"逾越",py:"yú yuè",mean:"越过、跨过"},
+{w:"数以万计",py:"shù yǐ wàn jì",mean:"数量非常多"},
+{w:"捉襟见肘",py:"zhuō jīn jiàn zhǒu",mean:"力量不足，应付不过来"},
+{w:"照搬",py:"zhào bān",mean:"原样搬用"},
+{w:"另辟蹊径",py:"lìng pì xī jìng",mean:"另外开辟一条新路"},
+{w:"独占鳌头",py:"dú zhàn áo tóu",mean:"占据第一位"},
+{w:"斩获",py:"zhǎn huò",mean:"获得（奖项、成果）"},
+{w:"殊为不易",py:"shū wéi bù yì",mean:"非常不容易"}
+],
+gram:[
+{g:"并非……，而是……",exp:"否定前者、肯定后者，语气较果断。"},
+{g:"尤为可贵的是……",exp:"提出最值得肯定的一点，用于评价。"}
+]
+},
+{
+title:"短文4｜李四光",
+text:`
+<p>在中国现代科学史上，李四光是一个绕不开的名字。他创立地质力学，以独创的理论框架解释地壳运动，并据此为中国石油工业的崛起提供了关键的科学依据。</p>
+<p>早年他<span class="tooltip">负笈英伦<span class="tip"><b>负笈英伦</b>｜fù jí yīng lún｜背着书箱到英国求学</span></span>，专攻地质；学成归国后，足迹遍及荒山野岭，采集岩石与化石标本无数，终于发现中国第四纪冰川遗迹，开辟了第四纪冰川地层学这一全新领域。1954年，他亲自主持队伍，在东北、华北展开大规模石油普查。数年之间，大庆、胜利、大港诸油田相继问世，“中国贫油”的论断<span class="tooltip">不攻自破<span class="tip"><b>不攻自破</b>｜bù gōng zì pò｜不用批驳，自己就站不住了</span></span>。</p>
+<p>李四光的贡献远不止于石油。他与同仁一道，探明钨、铬、铀、金刚石等稀有金属矿藏，又在地热与地下水的开发利用上卓有建树。1970年，年逾八旬的他依旧跋山涉水，考察地震地质，<span class="tooltip">笔耕不辍<span class="tip"><b>笔耕不辍</b>｜bǐ gēng bù chuò｜坚持写作，从不停止</span></span>。有人问他何以如此，他的回答朴素而有力：地质学是一门脚踏实地的学问，坐在屋子里是找不出矿来的。</p>
+<p>这种求真务实、至老不衰的精神，正是他留给后学最深的启示。</p>
+`,
+ques:[
+{q:"1.原句：他创立地质力学，以独创的理论框架解释地壳运动，并据此为中国石油工业的崛起提供了关键的科学依据。请选出意思相同的句子：",type:"abcd",opts:["A.他创立了地质力学，用自己的理论解释地壳运动，并以此为中国石油工业的发展提供了重要的科学依据。","B.他借用国外的理论框架解释地壳运动，并据此对中国石油工业提出了批评。","C.他创立地质力学，目的是解释石油价格的涨落，与地壳运动无关。","D.他的理论虽有独创性，却与中国石油工业的发展没有直接关系。"],ans:"A"},
+{q:"2.原句：1970年，年逾八旬的他依旧跋山涉水，考察地震地质，笔耕不辍。请选出意思相同的句子：",type:"abcd",opts:["A.1970年，他已经八十多岁，仍然翻山过水去考察地震地质，而且一直坚持写作。","B.1970年，八十多岁的他不再出野外，只留在家里写文章。","C.1970年，他年近八十，偶尔外出考察一趟，也只写了少量文章。","D.1970年，他还不到八十岁，却已经停止了野外考察和写作。"],ans:"A"},
+{q:"3.原句：地质学是一门脚踏实地的学问，坐在屋子里是找不出矿来的。请选出意思相同的句子：",type:"abcd",opts:["A.地质学必须实地去做，光待在屋里是不可能发现矿藏的。","B.地质学是一门很实用的学问，坐在屋子里同样能发现矿藏。","C.找矿主要靠理论研究，到野外去只是可有可无的补充。","D.地质学不需要下苦功夫，只要经验多了自然就能找到矿。"],ans:"A"}
+],
+voc:[
+{w:"地壳",py:"dì qiào",mean:"地球最外层的岩石层"},
+{w:"负笈英伦",py:"fù jí yīng lún",mean:"到英国求学（书面语）"},
+{w:"论断",py:"lùn duàn",mean:"作出的判断、结论"},
+{w:"不攻自破",py:"bù gōng zì pò",mean:"不用批驳就自己站不住"},
+{w:"同仁",py:"tóng rén",mean:"同一单位或行业的同事"},
+{w:"探明",py:"tàn míng",mean:"勘查清楚"},
+{w:"笔耕不辍",py:"bǐ gēng bù chuò",mean:"坚持写作，从不停止"},
+{w:"后学",py:"hòu xué",mean:"晚辈学者、后来的人"}
+],
+gram:[
+{g:"据此……",exp:"根据这一点（前面说的事实）……。"},
+{g:"何以如此",exp:"文言疑问，相当于“为什么这样”。"}
+]
+}
+]
+};
+
+let currentLv = "hsk3";
+let currentArtIdx = 0;
+const levelBtns = document.querySelectorAll(".tab-lv");
+const artTabsWrap = document.getElementById("artTabs");
+const panelLeft = document.getElementById("panelLeft");
+const panelRight = document.getElementById("panelRight");
+
+levelBtns.forEach(btn=>{
+    btn.onclick = ()=>{
+        levelBtns.forEach(b=>b.classList.remove("active"));
+        btn.classList.add("active");
+        currentLv = btn.dataset.lv;
+        currentArtIdx = 0;
+        renderArtTabs();
+        renderContent();
+    }
+});
+
+function renderArtTabs(){
+    artTabsWrap.innerHTML = "";
+    const list = data[currentLv];
+    list.forEach((item,idx)=>{
+        const b = document.createElement("button");
+        b.className = "tab-art";
+        if(idx === currentArtIdx) b.classList.add("active");
+        b.innerText = item.title;
+        b.onclick = ()=>{
+            currentArtIdx = idx;
+            renderArtTabs();
+            renderContent();
+        }
+        artTabsWrap.appendChild(b);
+    })
+}
+
+function renderContent(){
+    const item = data[currentLv][currentArtIdx];
+    let htmlLeft = `<h3>${item.title}</h3>${item.text}`;
+    htmlLeft += `<div class="control-bar">
+        <button class="btn-ctrl" onclick="showAllAnswer()">显示全部答案</button>
+        <button class="btn-ctrl" onclick="hideAllAnswer()">隐藏全部答案</button>
+    </div>`;
+    htmlLeft += `<div class="question-block">`;
+
+    item.ques.forEach((qobj,qIdx)=>{
+        htmlLeft += `<div><p>${qobj.q}</p>`;
+        if(qobj.type === "tf"){
+            htmlLeft += `
+                <span class="opt" data-q="${qIdx}" data-val="对">对</span>
+                <span class="opt" data-q="${qIdx}" data-val="错">错</span>
+                <span class="answer-mark ans${qIdx}" style="display:none">正确：${qobj.ans}</span>
+            `;
+        }else if(qobj.type === "abcd"){
+            qobj.opts.forEach((optTxt,optIndex)=>{
+                htmlLeft += `<span class="opt" data-q="${qIdx}" data-optidx="${optIndex}">${optTxt}</span>`;
+            })
+            htmlLeft += `<span class="answer-mark ans${qIdx}" style="display:none">正确：${qobj.ans}</span>`;
+        }
+        htmlLeft += `</div><br>`;
+    })
+    htmlLeft += `</div>`;
+    panelLeft.innerHTML = htmlLeft;
+
+    document.querySelectorAll(".opt").forEach(opt=>{
+        opt.onclick = function(){
+            const q = this.dataset.q;
+            document.querySelectorAll(`.opt[data-q="${q}"]`).forEach(o=>o.classList.remove("selected"));
+            this.classList.add("selected");
+        }
+    })
+
+    document.querySelectorAll(".tooltip").forEach(el=>{
+        el.onclick = function(e){
+            e.stopPropagation();
+            document.querySelectorAll(".tooltip").forEach(t=>{
+                if(t!==this) t.classList.remove("tip-show");
+            })
+            this.classList.toggle("tip-show");
+        }
+    })
+    document.body.onclick = function(){
+        document.querySelectorAll(".tooltip").forEach(t=>t.classList.remove("tip-show"));
+    }
+
+    let htmlRight = `<h4>本课生词</h4><ul>`;
+    item.voc.forEach(v=>{
+        htmlRight += `<li><strong>${v.w}</strong>｜${v.py}｜${v.mean}</li>`;
+    })
+    htmlRight += `</ul><h4>语法</h4><ul>`;
+    item.gram.forEach(g=>{
+        htmlRight += `<li><strong>${g.g}</strong><br>${g.exp}</li>`;
+    })
+    htmlRight += `</ul>`;
+    panelRight.innerHTML = htmlRight;
+}
+
+window.showAllAnswer = function(){
+    const item = data[currentLv][currentArtIdx];
+    item.ques.forEach((_,i)=>{
+        const el = document.querySelector(`.ans${i}`);
+        if(el) el.style.display="inline-block";
+    })
+}
+window.hideAllAnswer = function(){
+    const item = data[currentLv][currentArtIdx];
+    item.ques.forEach((_,i)=>{
+        const el = document.querySelector(`.ans${i}`);
+        if(el) el.style.display="none";
+    })
+}
+
+renderArtTabs();
+renderContent();
+</script>
+</body>
+</html>

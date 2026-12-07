@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ZZ205‑EX</title>
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, sans-serif;
+    }
+    body {
+        background-color: #f7f9fc;
+        padding: 24px 16px;
+    }
+    h1 {
+        text-align: center;
+        color: #002b5c;
+        margin-bottom: 28px;
+        font-size: clamp(22px, 4vw, 28px);
+    }
+    .wrap {
+        max-width: 620px;
+        margin: 0 auto;
+    }
+    .flashcard {
+        background: #ffffff;
+        border-radius: 20px;
+        min-height: 540px;
+        padding: 32px 20px;
+        box-shadow: 0 4px 14px rgba(0, 43, 92, 0.12);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    .flashcard:hover {
+        box-shadow: 0 6px 20px rgba(0, 43, 92, 0.18);
+    }
+    .front-text {
+        font-size: clamp(44px, 11vw, 64px);
+        font-weight: bold;
+        color: #002b5c;
+        text-align: center;
+        line-height: 1.9;
+    }
+    .back-text {
+        font-size: clamp(20px, 3.5vw, 24px);
+        color: #002b5c;
+        line-height: 2.0;
+        display: none;
+        width: 100%;
+        text-align: center;
+    }
+    .back-inner {
+        width: 100%;
+        max-width: 520px;
+        margin: 0 auto;
+        text-align: left;
+    }
+    .back-row {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+    .card-img {
+        width: min(220px, 70vw);
+        height: 160px;
+        object-fit: cover;
+        border-radius: 10px;
+        background-color: #eef2f7;
+    }
+    .text-part {
+        flex: 1;
+        min-width: 200px;
+    }
+    .text-part p {
+        margin: 4px 0;
+    }
+    .sentence-line {
+        width: 100%;
+        margin-top: 14px;
+        text-align: center;
+    }
+    .btn-group {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        margin-top: 26px;
+        flex-wrap: wrap;
+    }
+    button {
+        padding: 12px 24px;
+        border: none;
+        border-radius: 10px;
+        background: #002b5c;
+        color: #ffffff;
+        font-size: clamp(16px, 3vw, 20px);
+        cursor: pointer;
+    }
+    button:hover {
+        opacity: 0.85;
+    }
+    .page-info {
+        text-align: center;
+        margin-top: 16px;
+        color: #002b5c;
+        font-size: clamp(16px, 3vw, 20px);
+    }
+</style>
+</head>
+<body>
+<h1>ZZ205‑EX 生词+短语+例句</h1>
+<div class="wrap">
+    <div class="flashcard" id="card">
+        <div class="front-text" id="front">平凡</div>
+        <div class="back-text" id="back"></div>
+    </div>
+    <div class="page-info">
+        <span id="current">1</span> / <span id="total">0</span>
+    </div>
+    <div class="btn-group">
+        <button id="prev">上一张</button>
+        <button id="next">下一张</button>
+        <button id="shuffle">随机洗牌</button>
+    </div>
+</div>
+<script>
+    const cardList = [
+    {
+        "front": "平凡",
+        "img": "./ZZ205/pingfan.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/pingfan.jpg\" alt=\"平凡\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>píngfán（形容词）</p><p>〔定中〕平凡的人</p>\n<p>〔主谓〕生活平凡</p>\n<p>〔中补〕过得很平凡</p></div></div><div class=\"sentence-line\">例句：他虽然是一个平凡的人，却做了很多不平凡的事。</div></div>"
+    },
+    {
+        "front": "丰碑",
+        "img": "./ZZ205/fengbei.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/fengbei.jpg\" alt=\"丰碑\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>fēngbēi（名词）</p><p>〔定中〕一座丰碑</p>\n<p>〔动宾〕树立丰碑</p>\n<p>〔定中〕精神的丰碑</p></div></div><div class=\"sentence-line\">例句：这位老人为后人留下了一座精神的丰碑。</div></div>"
+    },
+    {
+        "front": "退休",
+        "img": "./ZZ205/tuixiu.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/tuixiu.jpg\" alt=\"退休\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>tuìxiū（动词）</p><p>〔动宾〕办理退休</p>\n<p>〔主谓〕老师退休了</p>\n<p>〔定中〕退休生活</p></div></div><div class=\"sentence-line\">例句：父亲明年就要退休了，打算回老家住一段时间。</div></div>"
+    },
+    {
+        "front": "迟疑",
+        "img": "./ZZ205/chiyi.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/chiyi.jpg\" alt=\"迟疑\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>chíyí（形容词）</p><p>〔状中〕毫不迟疑</p>\n<p>〔主谓〕态度迟疑</p>\n<p>〔中补〕迟疑了一下</p></div></div><div class=\"sentence-line\">例句：面对大家的提问，他迟疑了一下，才慢慢说出自己的想法。</div></div>"
+    },
+    {
+        "front": "撒",
+        "img": "./ZZ205/sa.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/sa.jpg\" alt=\"撒\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>sǎ（动词）</p><p>〔动宾〕撒种子</p>\n<p>〔中补〕撒在地上</p>\n<p>〔动宾〕撒一把盐</p></div></div><div class=\"sentence-line\">例句：妈妈把米撒在地上喂小鸡。</div></div>"
+    },
+    {
+        "front": "感受",
+        "img": "./ZZ205/ganshou.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/ganshou.jpg\" alt=\"感受\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>gǎnshòu（名词/动词）</p><p>〔动宾〕感受生活</p>\n<p>〔定中〕深刻的感受</p>\n<p>〔主谓〕感受很深</p></div></div><div class=\"sentence-line\">例句：这次旅行让他对南方的生活有了新的感受。</div></div>"
+    },
+    {
+        "front": "依依不舍",
+        "img": "./ZZ205/yiyibushe.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/yiyibushe.jpg\" alt=\"依依不舍\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>yīyī bù shě（成语）</p><p>〔状中〕依依不舍地离开</p>\n<p>〔主谓〕大家依依不舍</p>\n<p>〔中补〕哭得依依不舍</p></div></div><div class=\"sentence-line\">例句：离开家乡时，两人哭得依依不舍，谁也不想先走。</div></div>"
+    },
+    {
+        "front": "生育",
+        "img": "./ZZ205/shengyu.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/shengyu.jpg\" alt=\"生育\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>shēngyù（动词）</p><p>〔动宾〕生育子女</p>\n<p>〔定中〕生育能力</p>\n<p>〔主谓〕夫妇生育了孩子</p></div></div><div class=\"sentence-line\">例句：他们结婚以后，生育了一个健康的孩子。</div></div>"
+    },
+    {
+        "front": "开销",
+        "img": "./ZZ205/kaixiao.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/kaixiao.jpg\" alt=\"开销\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>kāixiāo（名词）</p><p>〔定中〕日常开销</p>\n<p>〔动宾〕减少开销</p>\n<p>〔主谓〕开销很大</p></div></div><div class=\"sentence-line\">例句：在大城市生活，房租和吃饭的开销都不小。</div></div>"
+    },
+    {
+        "front": "【练习一：1‑9】<br><br>①他虽然是一个____的人，却做了很多不平凡的事。<br><br>②这位老人为后人留下了一座精神的____。<br><br>③父亲明年就要____了，打算回老家住一段时间。<br><br>④面对大家的提问，他____了一下，才慢慢说出自己的想法。<br><br>⑤妈妈把米____在地上喂小鸡。<br><br>⑥这次旅行让他对南方的生活有了新的____。<br><br>⑦离开家乡时，他和朋友们____地告别。<br><br>⑧他们结婚以后，____了一个健康的孩子。<br><br>⑨在大城市生活，房租和吃饭的____都不小。",
+        "back": "【答案】<br><br>①他虽然是一个<strong>平凡</strong>的人，却做了很多不平凡的事。<br><br>②这位老人为后人留下了一座精神的<strong>丰碑</strong>。<br><br>③父亲明年就要<strong>退休</strong>了，打算回老家住一段时间。<br><br>④面对大家的提问，他<strong>迟疑</strong>了一下，才慢慢说出自己的想法。<br><br>⑤妈妈把米<strong>撒</strong>在地上喂小鸡。<br><br>⑥这次旅行让他对南方的生活有了新的<strong>感受</strong>。<br><br>⑦离开家乡时，他和朋友们<strong>依依不舍</strong>地告别。<br><br>⑧他们结婚以后，<strong>生育</strong>了一个健康的孩子。<br><br>⑨在大城市生活，房租和吃饭的<strong>开销</strong>都不小。"
+    },
+    {
+        "front": "粥",
+        "img": "./ZZ205/zhou.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/zhou.jpg\" alt=\"粥\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>zhōu（名词）</p><p>〔定中〕一碗粥</p>\n<p>〔动宾〕熬粥</p>\n<p>〔定中〕小米粥</p></div></div><div class=\"sentence-line\">例句：早上她喝了一碗热粥，吃了一个鸡蛋。</div></div>"
+    },
+    {
+        "front": "树枝",
+        "img": "./ZZ205/shuzhi.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/shuzhi.jpg\" alt=\"树枝\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>shùzhī（名词）</p><p>〔定中〕一根树枝</p>\n<p>〔主谓〕树枝摇晃</p>\n<p>〔定中〕干枯的树枝</p></div></div><div class=\"sentence-line\">例句：风一吹，树枝上的叶子落了下来。</div></div>"
+    },
+    {
+        "front": "燃料",
+        "img": "./ZZ205/ranliao.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/ranliao.jpg\" alt=\"燃料\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>ránliào（名词）</p><p>〔定中〕固体燃料</p>\n<p>〔动宾〕节约燃料</p>\n<p>〔定中〕燃料价格</p></div></div><div class=\"sentence-line\">例句：这种机器使用的燃料价格比较便宜。</div></div>"
+    },
+    {
+        "front": "如期而至",
+        "img": "./ZZ205/ruqierzhi.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/ruqierzhi.jpg\" alt=\"如期而至\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>rúqī ér zhì（成语）</p><p>〔主谓〕客人如期而至</p>\n<p>〔定中〕如期而至的朋友</p>\n<p>〔中补〕等到如期而至</p></div></div><div class=\"sentence-line\">例句：虽然天气不好，参加会议的人还是如期而至。</div></div>"
+    },
+    {
+        "front": "预料",
+        "img": "./ZZ205/yuliao.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/yuliao.jpg\" alt=\"预料\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>yùliào（动词）</p><p>〔动宾〕预料结果</p>\n<p>〔动宾〕出乎预料</p>\n<p>〔动宾〕难以预料</p></div></div><div class=\"sentence-line\">例句：谁也没有预料到，这场比赛会出现这样的结果。</div></div>"
+    },
+    {
+        "front": "日益",
+        "img": "./ZZ205/riyi.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/riyi.jpg\" alt=\"日益\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>rìyì（副词）</p><p>〔状中〕日益严重</p>\n<p>〔状中〕日益增长</p>\n<p>〔状中〕日益美好</p></div></div><div class=\"sentence-line\">例句：随着城市发展，人们的生活条件日益改善。</div></div>"
+    },
+    {
+        "front": "佝偻",
+        "img": "./ZZ205/goulou.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/goulou.jpg\" alt=\"佝偻\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>gōulóu（动词）</p><p>〔主谓〕脊背佝偻</p>\n<p>〔定中〕佝偻的老人</p>\n<p>〔动宾〕佝偻着背</p></div></div><div class=\"sentence-line\">例句：那位老人佝偻着背，慢慢走进了院子。</div></div>"
+    },
+    {
+        "front": "照看",
+        "img": "./ZZ205/zhaokan.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/zhaokan.jpg\" alt=\"照看\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>zhàokàn（动词）</p><p>〔动宾〕照看孩子</p>\n<p>〔动宾〕照看老人</p>\n<p>〔定中〕照看的工作</p></div></div><div class=\"sentence-line\">例句：出差期间，她请邻居帮忙照看家里的小狗。</div></div>"
+    },
+    {
+        "front": "伤害",
+        "img": "./ZZ205/shanghai.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/shanghai.jpg\" alt=\"伤害\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>shānghài（动词）</p><p>〔动宾〕伤害身体</p>\n<p>〔定中〕深深的伤害</p>\n<p>〔主谓〕感情受到伤害</p></div></div><div class=\"sentence-line\">例句：说话要注意分寸，不要伤害别人的感情。</div></div>"
+    },
+    {
+        "front": "【练习二：10‑18】<br><br>①早上她喝了一碗热____，吃了一个鸡蛋。<br><br>②风一吹，____上的叶子落了下来。<br><br>③这种机器使用的____价格比较便宜。<br><br>④虽然天气不好，参加会议的人还是____。<br><br>⑤谁也没有____到，这场比赛会出现这样的结果。<br><br>⑥随着城市发展，人们的生活条件____改善。<br><br>⑦那位老人____着背，慢慢走进了院子。<br><br>⑧出差期间，她请邻居帮忙____家里的小狗。<br><br>⑨说话要注意分寸，不要____别人的感情。",
+        "back": "【答案】<br><br>①早上她喝了一碗热<strong>粥</strong>，吃了一个鸡蛋。<br><br>②风一吹，<strong>树枝</strong>上的叶子落了下来。<br><br>③这种机器使用的<strong>燃料</strong>价格比较便宜。<br><br>④虽然天气不好，参加会议的人还是<strong>如期而至</strong>。<br><br>⑤谁也没有<strong>预料</strong>到，这场比赛会出现这样的结果。<br><br>⑥随着城市发展，人们的生活条件<strong>日益</strong>改善。<br><br>⑦那位老人<strong>佝偻</strong>着背，慢慢走进了院子。<br><br>⑧出差期间，她请邻居帮忙<strong>照看</strong>家里的小狗。<br><br>⑨说话要注意分寸，不要<strong>伤害</strong>别人的感情。"
+    },
+    {
+        "front": "几乎",
+        "img": "./ZZ205/jihu.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/jihu.jpg\" alt=\"几乎\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>jīhū（副词）</p><p>〔状中〕几乎完成</p>\n<p>〔状中〕几乎一样</p>\n<p>〔状中〕几乎忘记</p></div></div><div class=\"sentence-line\">例句：这个任务太复杂，他几乎花了一个星期才做完。</div></div>"
+    },
+    {
+        "front": "眨",
+        "img": "./ZZ205/zha.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/zha.jpg\" alt=\"眨\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>zhǎ（动词）</p><p>〔动宾〕眨眼</p>\n<p>〔中补〕眨了一下</p>\n<p>〔主谓〕眼睛直眨</p></div></div><div class=\"sentence-line\">例句：她不停地眨着眼睛，好像要哭了。</div></div>"
+    },
+    {
+        "front": "游客",
+        "img": "./ZZ205/youke.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/youke.jpg\" alt=\"游客\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>yóukè（名词）</p><p>〔定中〕外国游客</p>\n<p>〔主谓〕游客很多</p>\n<p>〔动宾〕接待游客</p></div></div><div class=\"sentence-line\">例句：节假日，这个公园会迎来很多外地游客。</div></div>"
+    },
+    {
+        "front": "导游",
+        "img": "./ZZ205/daoyou.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/daoyou.jpg\" alt=\"导游\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>dǎoyóu（名词）</p><p>〔定中〕一位导游</p>\n<p>〔主谓〕导游介绍景点</p>\n<p>〔动宾〕聘请导游</p></div></div><div class=\"sentence-line\">例句：导游带着大家参观了古城里的主要街道。</div></div>"
+    },
+    {
+        "front": "雪白",
+        "img": "./ZZ205/xuebai.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/xuebai.jpg\" alt=\"雪白\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>xuěbái（形容词）</p><p>〔定中〕雪白的衬衫</p>\n<p>〔中补〕雪白得发亮</p>\n<p>〔主谓〕皮肤雪白</p></div></div><div class=\"sentence-line\">例句：雪地里站着一只羽毛雪白的鸽子。</div></div>"
+    },
+    {
+        "front": "飞舞",
+        "img": "./ZZ205/feiwu.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/feiwu.jpg\" alt=\"飞舞\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>fēiwǔ（动词）</p><p>〔主谓〕雪花飞舞</p>\n<p>〔定中〕飞舞的蝴蝶</p>\n<p>〔状中〕在空中飞舞</p></div></div><div class=\"sentence-line\">例句：秋天到了，金黄的叶子在风里轻轻飞舞。</div></div>"
+    },
+    {
+        "front": "和谐",
+        "img": "./ZZ205/hexie.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/hexie.jpg\" alt=\"和谐\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>héxié（形容词）</p><p>〔主谓〕气氛和谐</p>\n<p>〔定中〕和谐的家庭</p>\n<p>〔中补〕相处得很和谐</p></div></div><div class=\"sentence-line\">例句：大家互相帮助，这个班级的气氛十分和谐。</div></div>"
+    },
+    {
+        "front": "乐趣",
+        "img": "./ZZ205/lequ.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/lequ.jpg\" alt=\"乐趣\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>lèqù（名词）</p><p>〔定中〕生活的乐趣</p>\n<p>〔动宾〕享受乐趣</p>\n<p>〔主谓〕乐趣无穷</p></div></div><div class=\"sentence-line\">例句：读书给她带来了很多别人体会不到的乐趣。</div></div>"
+    },
+    {
+        "front": "融洽",
+        "img": "./ZZ205/rongqia.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/rongqia.jpg\" alt=\"融洽\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>róngqià（形容词）</p><p>〔主谓〕关系融洽</p>\n<p>〔中补〕相处得很融洽</p>\n<p>〔定中〕融洽的气氛</p></div></div><div class=\"sentence-line\">例句：两位老师虽然年纪不同，却相处得十分融洽。</div></div>"
+    },
+    {
+        "front": "【练习三：19‑27】<br><br>①这个任务太复杂，他____花了一个星期才做完。<br><br>②她不停地____着眼睛，好像要哭了。<br><br>③节假日，这个公园会迎来很多外地____。<br><br>④____带着大家参观了古城里的主要街道。<br><br>⑤雪地里站着一只羽毛____的鸽子。<br><br>⑥秋天到了，金黄的叶子在风里轻轻____。<br><br>⑦大家互相帮助，这个班级的气氛十分____。<br><br>⑧读书给她带来了很多别人体会不到的____。<br><br>⑨两位老师虽然年纪不同，却相处得十分____。",
+        "back": "【答案】<br><br>①这个任务太复杂，他<strong>几乎</strong>花了一个星期才做完。<br><br>②她不停地<strong>眨</strong>着眼睛，好像要哭了。<br><br>③节假日，这个公园会迎来很多外地<strong>游客</strong>。<br><br>④<strong>导游</strong>带着大家参观了古城里的主要街道。<br><br>⑤雪地里站着一只羽毛<strong>雪白</strong>的鸽子。<br><br>⑥秋天到了，金黄的叶子在风里轻轻<strong>飞舞</strong>。<br><br>⑦大家互相帮助，这个班级的气氛十分<strong>和谐</strong>。<br><br>⑧读书给她带来了很多别人体会不到的<strong>乐趣</strong>。<br><br>⑨两位老师虽然年纪不同，却相处得十分<strong>融洽</strong>。"
+    },
+    {
+        "front": "摄影",
+        "img": "./ZZ205/sheying.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/sheying.jpg\" alt=\"摄影\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>shèyǐng（动词）</p><p>〔定中〕摄影比赛</p>\n<p>〔定中〕摄影作品</p>\n<p>〔主谓〕他喜欢摄影</p></div></div><div class=\"sentence-line\">例句：他喜欢摄影，也常常参加学校组织的摄影比赛。</div></div>"
+    },
+    {
+        "front": "嬉戏",
+        "img": "./ZZ205/xixi.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/xixi.jpg\" alt=\"嬉戏\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>xīxì（动词）</p><p>〔主谓〕孩子们嬉戏</p>\n<p>〔中补〕嬉戏在一起</p>\n<p>〔定中〕嬉戏的孩子</p></div></div><div class=\"sentence-line\">例句：几个孩子在草地上追逐嬉戏，笑声传得很远。</div></div>"
+    },
+    {
+        "front": "镜头",
+        "img": "./ZZ205/jingtou.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/jingtou.jpg\" alt=\"镜头\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>jìngtóu（名词）</p><p>〔定中〕最后一个镜头</p>\n<p>〔动宾〕对准镜头</p>\n<p>〔主谓〕镜头拉近</p></div></div><div class=\"sentence-line\">例句：摄影师把镜头对准了远处的雪山。</div></div>"
+    },
+    {
+        "front": "看望",
+        "img": "./ZZ205/kanwang.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/kanwang.jpg\" alt=\"看望\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>kànwàng（动词）</p><p>〔动宾〕看望病人</p>\n<p>〔动宾〕看望老人</p>\n<p>〔定中〕看望的礼物</p></div></div><div class=\"sentence-line\">例句：周末她带着水果去医院看望生病的老师。</div></div>"
+    },
+    {
+        "front": "吃惊",
+        "img": "./ZZ205/chijing.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/chijing.jpg\" alt=\"吃惊\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>chījīng（动词）</p><p>〔主谓〕大家吃惊</p>\n<p>〔中补〕吃惊得很</p>\n<p>〔状中〕吃惊地问</p></div></div><div class=\"sentence-line\">例句：听到这个消息，所有人都大吃了一惊。</div></div>"
+    },
+    {
+        "front": "去世",
+        "img": "./ZZ205/qushi.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/qushi.jpg\" alt=\"去世\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>qùshì（动词）</p><p>〔主谓〕老人去世了</p>\n<p>〔定中〕去世的亲人</p>\n<p>〔动宾〕纪念去世的人</p></div></div><div class=\"sentence-line\">例句：他的爷爷三年前就去世了。</div></div>"
+    },
+    {
+        "front": "发布",
+        "img": "./ZZ205/fabu.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/fabu.jpg\" alt=\"发布\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>fābù（动词）</p><p>〔动宾〕发布消息</p>\n<p>〔动宾〕发布广告</p>\n<p>〔定中〕发布的时间</p></div></div><div class=\"sentence-line\">例句：公司今天在网上发布了新产品的消息。</div></div>"
+    },
+    {
+        "front": "凄厉",
+        "img": "./ZZ205/qili.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/qili.jpg\" alt=\"凄厉\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>qīlì（形容词）</p><p>〔定中〕凄厉的声音</p>\n<p>〔主谓〕叫声凄厉</p>\n<p>〔中补〕凄厉得刺耳</p></div></div><div class=\"sentence-line\">例句：夜里从树林里传来一阵凄厉的叫声。</div></div>"
+    },
+    {
+        "front": "吊唁",
+        "img": "./ZZ205/diaoyan.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/diaoyan.jpg\" alt=\"吊唁\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>diàoyàn（动词）</p><p>〔动宾〕吊唁死者</p>\n<p>〔连谓〕前往吊唁</p>\n<p>〔定中〕吊唁的客人</p></div></div><div class=\"sentence-line\">例句：许多人来到家中吊唁去世的老人。</div></div>"
+    },
+    {
+        "front": "【练习四：28‑36】<br><br>①他喜欢____，也常常参加学校组织的摄影比赛。<br><br>②几个孩子在草地上追逐____，笑声传得很远。<br><br>③摄影师把____对准了远处的雪山。<br><br>④周末她带着水果去医院____生病的老师。<br><br>⑤听到这个消息，所有人都____了。<br><br>⑥他的爷爷三年前就____了。<br><br>⑦公司今天在网上____了新产品的消息。<br><br>⑧夜里从树林里传来一阵____的叫声。<br><br>⑨许多人来到家中____去世的老人。",
+        "back": "【答案】<br><br>①他喜欢<strong>摄影</strong>，也常常参加学校组织的摄影比赛。<br><br>②几个孩子在草地上追逐<strong>嬉戏</strong>，笑声传得很远。<br><br>③摄影师把<strong>镜头</strong>对准了远处的雪山。<br><br>④周末她带着水果去医院<strong>看望</strong>生病的老师。<br><br>⑤听到这个消息，所有人都<strong>吃惊</strong>了。<br><br>⑥他的爷爷三年前就<strong>去世</strong>了。<br><br>⑦公司今天在网上<strong>发布</strong>了新产品的消息。<br><br>⑧夜里从树林里传来一阵<strong>凄厉</strong>的叫声。<br><br>⑨许多人来到家中<strong>吊唁</strong>去世的老人。"
+    },
+    {
+        "front": "情景",
+        "img": "./ZZ205/qingjing.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/qingjing.jpg\" alt=\"情景\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>qíngjǐng（名词）</p><p>〔定中〕当时的情景</p>\n<p>〔主谓〕情景感人</p>\n<p>〔动宾〕回忆情景</p></div></div><div class=\"sentence-line\">例句：他常常想起第一次来到这座城市的情景。</div></div>"
+    },
+    {
+        "front": "主动",
+        "img": "./ZZ205/zhudong.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/zhudong.jpg\" alt=\"主动\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>zhǔdòng（形容词）</p><p>〔状中〕主动帮忙</p>\n<p>〔定中〕主动的态度</p>\n<p>〔主谓〕态度主动</p></div></div><div class=\"sentence-line\">例句：新同学总是主动帮助别人，很快就融入了集体。</div></div>"
+    },
+    {
+        "front": "免费",
+        "img": "./ZZ205/mianfei.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/mianfei.jpg\" alt=\"免费\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>miǎnfèi（动词/形容词）</p><p>〔状中〕免费领取</p>\n<p>〔定中〕免费的服务</p>\n<p>〔主谓〕展览免费</p></div></div><div class=\"sentence-line\">例句：这个博物馆对学生免费开放。</div></div>"
+    },
+    {
+        "front": "协会",
+        "img": "./ZZ205/xiehui.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/xiehui.jpg\" alt=\"协会\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>xiéhuì（名词）</p><p>〔定中〕作家协会</p>\n<p>〔动宾〕加入协会</p>\n<p>〔主谓〕协会成立了</p></div></div><div class=\"sentence-line\">例句：他参加了一个摄影协会，每周都有活动。</div></div>"
+    },
+    {
+        "front": "青铜",
+        "img": "./ZZ205/qingtong.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/qingtong.jpg\" alt=\"青铜\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>qīngtóng（名词）</p><p>〔定中〕青铜雕像</p>\n<p>〔定中〕青铜做的器物</p>\n<p>〔主谓〕青铜发黑</p></div></div><div class=\"sentence-line\">例句：博物馆里陈列着一件两千年前的青铜器物。</div></div>"
+    },
+    {
+        "front": "雕像",
+        "img": "./ZZ205/diaoxiang.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/diaoxiang.jpg\" alt=\"雕像\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>diāoxiàng（名词）</p><p>〔定中〕一尊雕像</p>\n<p>〔动宾〕塑雕像</p>\n<p>〔定中〕人物雕像</p></div></div><div class=\"sentence-line\">例句：广场上立着一尊纪念英雄的雕像。</div></div>"
+    },
+    {
+        "front": "自发",
+        "img": "./ZZ205/zifa.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/zifa.jpg\" alt=\"自发\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>zìfā（形容词）</p><p>〔状中〕自发组织</p>\n<p>〔定中〕自发的活动</p>\n<p>〔主谓〕群众自发</p></div></div><div class=\"sentence-line\">例句：听到消息后，大家自发地来到车站送行。</div></div>"
+    },
+    {
+        "front": "提议",
+        "img": "./ZZ205/tiyi.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/tiyi.jpg\" alt=\"提议\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>tíyì（动词）</p><p>〔动宾〕提议开会</p>\n<p>〔定中〕提议的内容</p>\n<p>〔主谓〕大家提议</p></div></div><div class=\"sentence-line\">例句：会上有人提议，把这件事安排在下个周末完成。</div></div>"
+    },
+    {
+        "front": "品德",
+        "img": "./ZZ205/pinde.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ205/pinde.jpg\" alt=\"品德\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>pǐndé（名词）</p><p>〔定中〕高尚的品德</p>\n<p>〔主谓〕品德高尚</p>\n<p>〔动宾〕培养品德</p></div></div><div class=\"sentence-line\">例句：老师常常教育学生，要做一个品德端正的人。</div></div>"
+    },
+    {
+        "front": "【练习五：37‑45】<br><br>①他常常想起第一次来到这座城市的____。<br><br>②新同学总是____帮助别人，很快就融入了集体。<br><br>③这个博物馆对学生____开放。<br><br>④他参加了一个摄影____，每周都有活动。<br><br>⑤博物馆里陈列着一件两千年前的____器物。<br><br>⑥广场上立着一尊纪念英雄的____。<br><br>⑦听到消息后，大家____地来到车站送行。<br><br>⑧会上有人____，把这件事安排在下个周末完成。<br><br>⑨老师常常教育学生，要做一个____端正的人。",
+        "back": "【答案】<br><br>①他常常想起第一次来到这座城市的<strong>情景</strong>。<br><br>②新同学总是<strong>主动</strong>帮助别人，很快就融入了集体。<br><br>③这个博物馆对学生<strong>免费</strong>开放。<br><br>④他参加了一个摄影<strong>协会</strong>，每周都有活动。<br><br>⑤博物馆里陈列着一件两千年前的<strong>青铜</strong>器物。<br><br>⑥广场上立着一尊纪念英雄的<strong>雕像</strong>。<br><br>⑦听到消息后，大家<strong>自发</strong>地来到车站送行。<br><br>⑧会上有人<strong>提议</strong>，把这件事安排在下个周末完成。<br><br>⑨老师常常教育学生，要做一个<strong>品德</strong>端正的人。"
+    }
+];
+    let currentIndex = 0;
+    let isShowBack = false;
+    let cards = [...cardList];
+    const frontDom = document.getElementById("front");
+    const backDom = document.getElementById("back");
+    const cardDom = document.getElementById("card");
+    const currentPage = document.getElementById("current");
+    const totalPage = document.getElementById("total");
+    totalPage.innerText = cards.length;
+    function renderCard() {
+        const item = cards[currentIndex];
+        frontDom.innerHTML = item.front;
+        backDom.innerHTML = item.back;
+        if(String(item.front).includes("【练习")){
+            frontDom.style.fontSize = "clamp(20px,3.5vw,24px)";
+        }else{
+            frontDom.style.fontSize = "clamp(44px, 11vw, 64px)";
+        }
+        if (isShowBack) {
+            frontDom.style.display = "none";
+            backDom.style.display = "block";
+        } else {
+            frontDom.style.display = "block";
+            backDom.style.display = "none";
+        }
+        currentPage.innerText = currentIndex + 1;
+    }
+    cardDom.addEventListener("click", () => {
+        isShowBack = !isShowBack;
+        renderCard();
+    });
+    document.getElementById("prev").addEventListener("click", () => {
+        if (currentIndex > 0) {
+            currentIndex--;
+            isShowBack = false;
+            renderCard();
+        }
+    });
+    document.getElementById("next").addEventListener("click", () => {
+        if (currentIndex < cards.length - 1) {
+            currentIndex++;
+            isShowBack = false;
+            renderCard();
+        }
+    });
+    document.getElementById("shuffle").addEventListener("click", () => {
+        for (let i = cards.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [cards[i], cards[j]] = [cards[j], cards[i]];
+        }
+        currentIndex = 0;
+        isShowBack = false;
+        renderCard();
+    });
+    renderCard();
+</script>
+</body>
+</html>

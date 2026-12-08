@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>HSK汉考监考证刷题</title>
+<style>
+:root{
+    --bg:#eef0ee;
+    --card:#fbfbf9;
+    --line:#d9ded8;
+    --primary:#7e8f86;
+    --primary-dark:#5f6f68;
+    --opt-bg:#f5f6f3;
+    --opt-hover:#eef1ec;
+    --text:#3d4742;
+    --text-soft:#6b7671;
+    --ok:#7f9a86;
+    --ok-bg:#e6efe7;
+    --bad:#b98b88;
+    --bad-bg:#f6e8e7;
+    --skip:#a9a79b;
+    --skip-bg:#f1f0ec;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;}
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.75;
+    padding:16px 14px 40px;
+    font-size:16px;
+}
+.wrap{max-width:860px;margin:0 auto;}
+
+h1{
+    font-size:clamp(18px,4.6vw,24px);
+    color:var(--primary-dark);
+    text-align:center;
+    letter-spacing:.5px;
+    margin:6px 0 14px;
+    text-wrap:balance;
+}
+
+.stat{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:12px 14px;
+    margin-bottom:14px;
+    box-shadow:0 2px 8px rgba(95,111,104,.06);
+}
+.stat-item{
+    flex:1 1 100px;
+    min-width:0;
+    text-align:center;
+    padding:6px 4px;
+    border-radius:10px;
+    background:var(--opt-bg);
+    font-size:clamp(13px,3.4vw,15px);
+    color:var(--text-soft);
+}
+.stat-item b{
+    display:block;
+    font-size:clamp(17px,4.4vw,20px);
+    color:var(--primary-dark);
+    line-height:1.4;
+}
+
+.q-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px 16px 12px;
+    margin-bottom:12px;
+    box-shadow:0 2px 10px rgba(95,111,104,.05);
+    transition:border-color .15s;
+}
+.q-card.q-ok{border-color:#bdd0c2;}
+.q-card.q-bad{border-color:#e0c2c0;}
+.q-card.q-skip{border-color:#dedcd2;}
+
+.q-head{
+    display:flex;
+    gap:8px;
+    align-items:flex-start;
+    margin-bottom:10px;
+}
+.q-title{
+    flex:1 1 auto;
+    min-width:0;
+    font-size:clamp(15px,3.9vw,17px);
+    font-weight:600;
+    line-height:1.75;
+    text-wrap:pretty;
+    overflow-wrap:break-word;
+}
+.q-tag{
+    flex:0 0 auto;
+    font-size:clamp(11px,2.9vw,12px);
+    font-weight:400;
+    color:#fff;
+    background:var(--primary);
+    border-radius:999px;
+    padding:2px 9px;
+    line-height:1.6;
+    margin-top:3px;
+    white-space:nowrap;
+}
+.q-tag.judge{background:#9a9d8f;}
+
+.opt{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:10px 12px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:var(--opt-bg);
+    margin-bottom:8px;
+    cursor:pointer;
+    transition:background .15s,border-color .15s;
+}
+.opt:hover{background:var(--opt-hover);}
+.opt input{
+    flex:0 0 auto;
+    width:18px;height:18px;
+    margin-top:4px;
+    accent-color:var(--primary);
+    cursor:pointer;
+}
+.opt .txt{
+    flex:1 1 auto;
+    min-width:0;
+    font-size:clamp(14px,3.6vw,16px);
+    line-height:1.8;
+    text-wrap:pretty;
+    overflow-wrap:break-word;
+    word-break:normal;
+}
+.opt.checked{border-color:var(--primary);background:#e8ede7;}
+/* 交卷后的标记 */
+.opt.opt-right{border-color:#a9c4b0;background:#e6efe7;}
+.opt.opt-wrong{border-color:#dcb6b4;background:#f6e8e7;}
+.opt.opt-lock{cursor:default;}
+.opt.opt-lock:hover{background:inherit;}
+.opt.opt-miss{border-color:#a9c4b0;border-style:dashed;}
+
+.result{
+    display:none;
+    margin-top:4px;
+    padding:10px 12px;
+    border-radius:10px;
+    font-size:clamp(13px,3.5vw,15px);
+    line-height:1.8;
+    text-wrap:pretty;
+}
+.result.show{display:block;}
+.result.ok{background:var(--ok-bg);color:#4d6b57;}
+.result.bad{background:var(--bad-bg);color:#8a5f5c;}
+.result.skip{background:var(--skip-bg);color:#77756a;}
+.result .std{display:block;margin-top:2px;color:var(--text-soft);}
+
+.foot-bar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:center;
+    margin-top:20px;
+    position:sticky;
+    bottom:10px;
+    background:rgba(238,240,238,.94);
+    padding:12px 8px;
+    border-radius:14px;
+    backdrop-filter:blur(6px);
+}
+.btn{
+    appearance:none;
+    border:none;
+    border-radius:10px;
+    background:var(--primary);
+    color:#fff;
+    font-size:clamp(14px,3.6vw,16px);
+    padding:12px 22px;
+    min-height:46px;
+    cursor:pointer;
+    transition:background .15s;
+    font-family:inherit;
+    flex:1 1 160px;
+    max-width:280px;
+}
+.btn:hover{background:var(--primary-dark);}
+.btn.ghost{background:transparent;color:var(--primary-dark);border:1px solid var(--line);}
+.btn.ghost:hover{background:#e9ece8;}
+.btn[disabled]{opacity:.5;cursor:not-allowed;}
+
+/* 交卷后的总结条 */
+.summary{
+    display:none;
+    margin:16px 0 4px;
+    padding:14px 16px;
+    border-radius:14px;
+    background:var(--card);
+    border:1px solid var(--line);
+    font-size:clamp(14px,3.7vw,16px);
+    line-height:1.9;
+    text-wrap:pretty;
+}
+.summary.show{display:block;}
+.summary b{color:var(--primary-dark);}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <h1>HSK汉考监考证刷题</h1>
+
+    <div class="stat">
+        <div class="stat-item">总题<b id="sTotal">40</b></div>
+        <div class="stat-item">已答<b id="sDone">0</b></div>
+        <div class="stat-item">做对<b id="sRight">0</b></div>
+        <div class="stat-item">做错<b id="sWrong">0</b></div>
+    </div>
+
+    <div id="list"></div>
+
+    <div class="summary" id="summary"></div>
+
+    <div class="foot-bar">
+        <button class="btn" id="submitAll">交卷并查看答案</button>
+        <button class="btn ghost" id="reset">重新作答</button>
+    </div>
+</div>
+
+<script>
+const data = [
+{q:"1.考生申请缓考，以下哪个选项正确",o:{A:"考生交费后，纸笔和机考在报名截止前可以免费申请缓考",B:"考生交费后，在考前10天内申请缓考需支付考费30%的手续费",C:"考生交费后，因个人原因可以在考前10天内申请缓考",D:"考生因个人原因只可以申请一次缓考"},a:"D"},
+{q:"2.纸笔考试申请考试材料，以下做法正确的是",o:{A:"考点登录考务管理系统，新建订单",B:"考点申请材料时核对试卷和辅助材料数量，无误后提交并确认",C:"考点可以在任意时间完成考试材料的申请",D:"考点发现所下订单有误，应在原有订单上直接修改"},a:"B"},
+{q:"3.关于考点申请考试，正确的是",o:{A:"考点可以自行决定考试日期并直接举办",B:"报名截止后，因考点不可抗力因素取消考试安排，可以直接删除考试，无需联系汉考国际报备",C:"汉考国际公布考试历后，考点可根据实际需求按次申请或全年申请",D:"常规考试期，考点申请考试时可以自定义开考时间"},a:"C"},
+{q:"4.考生申请退考，以下说法正确的是",o:{A:"报名中国大陆地区考点的考生一经交费个人原因不得退考",B:"报名中国以外地区的考生，报名截止后因个人原因申请退考可退还考试服务费的100%",C:"考生个人因申请退考，可以在考前第10天（不含）内申请",D:"报名机考，考前第10天（包含）时申请，退还服务费0%"},a:"A"},
+{q:"5.关于纸笔考试接收材料的操作，以下说法正确的是",o:{A:"考点考务负责人接收到后须立即将材料存放保险柜／带锁文件柜中",B:"考点考务负责人接收到后须检查密封是否完好，若没问题可进保险柜／带锁文件柜中",C:"考务负责人接收到后须先检查密封状态、考试及对应数量、编号和D号，若无误可进保险柜／文件柜中",D:"存放考试材料的保险柜／带锁文件柜的密码／钥匙可由多名考务人员保管"},a:"C"},
+{q:"6.口语考试结束后，考生的作答结果保存操作正确的是",o:{A:"口语作答结果以考生5位考生序号命名，按考试级别放入文件夹后压缩存入CD或U盘寄回",B:"口语作答结果以wma格式保存",C:"口语作答结果以考生准考证后12位数字命名，按考试级别放入文件夹后压缩存入CD或U盘寄回",D:"口语作答结果不能以除了CD光盘寄回以外的方式返回汉考国际"},a:"A"},
+{q:"7.关于以下考生的出席异常情况和处理方式，正确的是",o:{A:"考生在听力考试开始之后到达，可以允许进入",B:"考生在听力考试结束之前到达，不允许参加后面部分的考试",C:"考生个人原因申请中途暂时离场，主考收回考生的准考证及身份证，并协调一名监考陪同",D:"考生个人原因（非身体不适或突发疾病）申请中途退场，主考确认其考试材料无误后可允许退场"},a:"C"},
+{q:"8.以下不同考场的监考人员安排，正确的是",o:{A:"HSK纸笔考场，考生2人，安排一名主考即可",B:"HSK机考考场，考生10人，需要安排一名主考、一名监考",C:"HSK纸笔考场，考生32人，需要安排一名主考、一名监考",D:"HSK机考考场，考生65人，需要安排一名主考、三名监考"},a:"B"},
+{q:"9.考生考试过程中出现违规行为，以下考点人员的正确处理方式是",o:{A:"考生携带与考试内容相关材料入场并藏匿，主考发现应立即收回并警告1次",B:"在入场环节或考试过程中，主考发现替考，应立即终止考试，并开具违规处罚单，禁止考试两年",C:"考生在考试过程中影响其他考生考试，主考警告二次，终止考试，成绩取消",D:"考试过程中，出现考生将考试材料（试卷、答题卡、草纸）带出考场行为，主考警告二次无果，终止考试，成绩取消"},a:"B"},
+{q:"10.关于机考服务器和考试机准备，以下操作正确的是",o:{A:"新考点须最晚于考试日前3天自行完成考试机的安装并进行模拟测试",B:"新考点第一次考试，须最晚于考试日前一个月联系汉考国际技术部完成服务器的安装",C:"机考考点最晚须在考试日当周的周二北京时间12点完成准考证号的生成",D:"机考的登录密码须在考试当天下载并发给考生"},a:"B"},
+{q:"11.考试开始前的环节，以下说法正确的是",o:{A:"主考在宣读考试规则前分发答题卡",B:"答题卡有5分钟以上的个人信息填涂时间",C:"机考考试，考生需输入准考证号和姓名登录考试客户端",D:"考生填涂答题卡个人信息部分或登录机考客户端时，监考须巡视并指导需要帮助的考生"},a:"D"},
+{q:"12.考试当天，考生的入场检验和入场提醒，以下说法正确的是",o:{A:"考生可以携带已关机或静音的电子设备进入考场",B:"主考须核对考生本人与其携带准考证、身份证件上照片是否相符，证件上信息与准考证信息是否一致",C:"听力期间，可以允许考生离场",D:"考生可以携带保温杯进入考场"},a:"B"},
+{q:"13.关于考前试音环节，以下说法正确的是",o:{A:"试音环节不可重复，试音完成后需静待考试开始",B:"可以播放试题部分的内容",C:"口语机考考试，考生登录考试系统前须测试耳机和话筒",D:"试音期间，监考须巡视并帮助有问题的考生"},a:"D"},
+{q:"14.考生申请考试服务，以下说法正确的是",o:{A:"考生若需要多份纸质成绩报告，需联系考点申请“额外成绩报告”",B:"考生申请多份纸质成绩报告，无需支付额外的费用",C:"考生申请多份纸质成绩报告的单次上限为20份",D:"残疾考生可以联系考点申请特殊考试服务"},a:"D"},
+{q:"15.以下哪个考试中出现的异常情况，考点可以给考生安排一次免费考试？",o:{A:"机考考试过程中出现断电、断网故障导致考生在当天内无法完成考试",B:"考生因为交通堵塞原因迟到，要求给予一次补考机会",C:"考生因为生病、车祸、家人住院等原因无法参加考试，要求给予一次补考机会",D:"考生因为个人工作安排与考试计划冲突，要求在其他时间进行考试"},a:"A"},
+
+{q:"16.关于纸笔考试报名截止及筹备，以下哪些选项正确",o:{A:"纸笔考试的报名截止日为考前第27天，交费截止日为考前第10天",B:"纸笔考试的数据整理期为报名截止后的2天",C:"纸笔考试报名截止至数据整理期内可以修改或增加报名信息",D:"纸笔考试的数据整理期内仅需完成考试材料申请这一步",E:"纸笔考试考点在收到考试材料后应立即存放进保险柜或带锁文件柜"},a:"BC"},
+{q:"17.关于准考证生成，以下说法正确的是",o:{A:"纸笔考，考点须于考前7~10天生成准考证",B:"机网考，考点最晚可以在考试日前的周五生成准考证",C:"考点安排好使用的考场和使用的监考人员两步，之后就可以生成准考证",D:"未交费的考生不做有效报名记录，不能生成准考证",E:"若考点未给考生安排考场，将无法生成准考证",F:"若考点未安排符合要求的监考人数，将无法生成准考证"},a:"ADEF"},
+{q:"18.考生申请缓考，以下说法正确的是",o:{A:"考生因个人原因申请缓考可以在任意时间申请",B:"纸笔与机考，考生在报名截止日前（含当天）申请缓考，不用支付缓考手续费",C:"考生在考前第10天以内可以申请缓考",D:"考生因个人原因在当年内可以申请多次缓考",E:"考生在报名截止到考前第10天（包含）的时间段内申请，须支付缓考手续费",F:"报名机考的考生，报名截止日当天申请缓考须支付缓考手续费"},a:"EF"},
+{q:"19.考前的考场布置，以下做法正确的是",o:{A:"考前须在考点门口及考场周围布置指路标识",B:"每个考场门口贴考场标识，包括考试、考场编号、考试级别以及考生的准考证号码",C:"考场的内部环境可以等到考试当天进行布置",D:"考场内座位排列不可错位，须前后对齐并朝向一致，座位间隔大于110cm",E:"考场内的视野盲区不可以安排座位",F:"口语考场，考生的座位前后左右必须保持110cm及以上的距离"},a:"ABDE"},
+{q:"20.口语考试开始后考生不允许中途离场，若考生确有需求离场去洗手间，以下做法正确的是",o:{A:"主考需告知考生，口语考试中途离场视为放弃考试",B:"离场前，请考生将身份证件和准考证交予主考",C:"主考将考生的个人信息及离开考场的时间记录到考场记录表中",D:"允许两名或两名以上考生同去洗手间",E:"主考需告知考生，考后将不提供补时或补考机会"},a:"ACE"},
+{q:"21.纸笔考试当日的考前准备工作，以下做法正确的是",o:{A:"主考考前半小时领取考试材料并前往考场",B:"主考领取材料后须直接前往考场，不得在其他地方长时间逗留",C:"考前检查考场内的照明和供电情况，检查周围是否有明显影响考试的噪音，若有，须及时调整",D:"可在考场前方黑板处张贴答题卡填写示意图和时间进度表",E:"若考场内存在可能影响考试的物品或挂件，可视具体情况决定是否调整"},a:"BCD"},
+{q:"22.机考考试当日的考前准备工作，以下做法正确的是",o:{A:"主考须最晚考前一个半小时到达考试地点并下载考试计划包",B:"考生名册非必需打印使用",C:"检查考试服务器、考场内考试机、耳机等设备是否有故障",D:"考试登录密码须提前打印准备好",E:"确认每个考场的备用考试机是否正常工作"},a:"ACDE"},
+{q:"23.关于考后回寄、考试成绩相关，以下说法正确的是",o:{A:"纸笔考试，考生名册和考场记录表为必须寄回的材料",B:"考试材料可以根据考点实际情况分批寄回",C:"考试材料不得晚于考后2天寄回汉考国际",D:"考点邮寄之前，可以对作答结果进行备份，以应对突发情况",E:"纸笔考试的成绩公布时间为考后1个月",F:"机考口语考试的成绩公布时间为考后15天"},a:"ACDE"},
+{q:"24.以下导致考试无法进行的异常情况和对应的解决方案，说法正确的是",o:{A:"因考点自身特殊情况（人员、场地、时间安排等因素）取消整场考试，考点可以自行处理考生的退考，无需报备",B:"因战争、动乱原因导致考试无法举办，考点须联系汉考国际商议解决方案",C:"因疫情原因导致邮路受阻，考点须联系汉考国际商议解决方案",D:"不可抗力因素导致考点无法正常考试，考点需将情况汇报汉考国际",E:"不可抗力因素导致考试无法进行，考点联系汉考国际报备后，可以酌情处理免费缓考或退款"},a:"BCDE"},
+{q:"25.关于考生的报名照片，以下哪些选项正确",o:{A:"考生可以使用风景照或者生活照进行报名",B:"考生可以使用近1年内的照片进行报名",C:"考生照片的格式只可以是jpg",D:"考生使用的照片以白色背景为佳",E:"考生使用电子照片大小要求在30kb~500kb之间"},a:"CD"},
+{q:"26.关于机考考试报名截止及筹备，以下哪些选项是正确的",o:{A:"机考考试的报名截止日和交费截止日都为考前第10天",B:"机考同纸笔考试一样有为期2天的数据整理期",C:"机考考试的登录密码可以在考前一周下载",D:"机考最晚于考试当周的周三完成所有考试机的安装",E:"机考考试也需要打印考生名册以供考试当天使用"},a:"ADE"},
+{q:"27.以下考生报名和交费的操作正确的是",o:{A:"考生报名照片可以是15~500kb大小的生活照",B:"考生报名照片必须为近期（6个月内）照片",C:"纸笔考试的截止日为考前第27天，考生须在此时间前完成报名交费",D:"报名截止后，考点须及时结束报名",E:"考生可以在考前5天报名机网考"},a:"BCD"},
+{q:"28.以下考生常见问题，说法正确的是",o:{A:"考生自行修改个人信息，可在报名截止前登录个人信息中心自行修改",B:"考生在考试当天反馈个人信息有误，考点核实后，记录考生信息，于考后3天内登录考务管理系统申请修改",C:"考生在考后一周反馈个人信息有误，考点可以登录考务管理系统为其修改",D:"考生在考后一周反馈个人信息有误，须自行申请额外成绩报告修改",E:"报名机考的考生，报名截止后考生和考点都不能修改个人信息"},a:"ABDE"},
+{q:"29.以下考试结束后的考点操作，正确的是",o:{A:"纸笔考试结束，主考发现有考生没有立即停笔，警告3次无效即按违规处理",B:"纸笔考试结束，试卷及答题卡回收并清点无误后，主考可以请考生离场",C:"机考结束，主考须先确认考生作答进度，若无异常，主考可以请考生离场",D:"机考结束，主考可导出作答结果进行加密备份，以应对突发情况",E:"机考结束，主考须当天内在网考管理系统上填写异常情况"},a:"BCDE"},
+{q:"30.以下关于考试当天出现的异常情况和处理方式，正确的是",o:{A:"纸笔考试，当天出现考生反馈试卷印刷不清，主考可以查对应内容后口头告知考生",B:"纸笔考试，当天出现CD音频损坏的情况，主考应立即播放备用CD",C:"机考，考生的考试机出现故障，主考应立即更换备用机，指导考生登录，故障设备记录，时间在考后进行补时",D:"考生入场未携带注册用的身份证件原件，主考应拒绝其入场考试",E:"考生入场未携带准考证，主考应拒绝入场考试"},a:"BCE"},
+
+{q:"31.纸笔考试过程中，出现CD音频损坏无法播放的情况，监考人员应立即换备用CD音频进行播放。",o:{A:"√",B:"×"},a:"A"},
+{q:"32.口语考试，考生试音环节和测试耳机、话筒环节可重复，至无考生反馈问题。",o:{A:"√",B:"×"},a:"A"},
+{q:"33.听力考试时，如遇考生反馈设备出现故障，无法使用。主考需记录出现问题时未做的题号，待考试结束后让考生在原考场进行补考。",o:{A:"√",B:"×"},a:"A"},
+{q:"34.HSK口语考试录音设备的调试如已在考生进场前完成，考生入场后不需要再调试。",o:{A:"√",B:"×"},a:"B"},
+{q:"35.考试过程中，若发生音频播放内容与试卷不相关的情况，若主考检查并非播放错误，应立即与汉考国际取得联系获取正确的音频，所误时间可在当天考试结束后统一进行补时。",o:{A:"√",B:"×"},a:"A"},
+{q:"36.考生入场时反馈个人信息（姓名、性别、国籍）有误，主考应在考生名册上标注，于考后3天内在考务管理系统中申请修改。",o:{A:"√",B:"×"},a:"A"},
+{q:"37.身体障碍考生申请考试，考点需将考生的考试方案和医院证明发送汉考国际指定邮箱报备。",o:{A:"√",B:"×"},a:"A"},
+{q:"38.已完成入场检验进入考场的考生，若特殊情况（急需上卫生间）不得再次出考场。",o:{A:"√",B:"×"},a:"A"},
+{q:"39.考试过程中，考生因身体不适申请暂时离场，须在监考陪同的状态下离场，从离开到返回的时间不予补时。",o:{A:"√",B:"×"},a:"A"},
+{q:"40.主／监考人员在读指导语和解答考生的非考试内容相关的疑问时，可以使用考点当地语言或其它考生可以理解的恰当语言进行解释说明。",o:{A:"√",B:"×"},a:"A"}
+];
+
+const list = document.getElementById("list");
+const sDone = document.getElementById("sDone");
+const sRight = document.getElementById("sRight");
+const sWrong = document.getElementById("sWrong");
+const summary = document.getElementById("summary");
+const btnSubmit = document.getElementById("submitAll");
+
+let selected = [];   // 每题已选字母数组
+let cards = [];      // 每题 DOM
+let submitted = false;
+
+function typeOf(i){ return i < 15 ? "single" : (i < 30 ? "multi" : "judge"); }
+
+function build(){
+    list.innerHTML = "";
+    summary.className = "summary";
+    summary.innerHTML = "";
+    submitted = false;
+    btnSubmit.disabled = false;
+    btnSubmit.textContent = "交卷并查看答案";
+    selected = data.map(()=>[]);
+    cards = [];
+
+    data.forEach((item,i)=>{
+        const t = typeOf(i);
+        const tagText = t==="single" ? "单选" : (t==="multi" ? "多选" : "判断");
+        const tagCls = t==="judge" ? "q-tag judge" : "q-tag";
+        const inputType = t==="multi" ? "checkbox" : "radio";
+
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const head = document.createElement("div");
+        head.className = "q-head";
+        const title = document.createElement("div");
+        title.className = "q-title";
+        title.textContent = item.q;
+        const tag = document.createElement("span");
+        tag.className = tagCls;
+        tag.textContent = tagText;
+        head.appendChild(title);
+        head.appendChild(tag);
+        card.appendChild(head);
+
+        Object.keys(item.o).forEach(key=>{
+            const lab = document.createElement("label");
+            lab.className = "opt";
+            lab.dataset.key = key;
+            const inp = document.createElement("input");
+            inp.type = inputType;
+            inp.name = "q"+i;
+            inp.value = key;
+            const txt = document.createElement("span");
+            txt.className = "txt";
+            txt.textContent = key + ". " + item.o[key];
+            lab.appendChild(inp);
+            lab.appendChild(txt);
+
+            inp.addEventListener("change", ()=>{
+                if(submitted) return;
+                if(t === "multi"){
+                    selected[i] = Array.from(card.querySelectorAll("input:checked")).map(x=>x.value);
+                }else{
+                    selected[i] = [key];
+                }
+                card.querySelectorAll(".opt").forEach(o=>{
+                    o.classList.toggle("checked", o.querySelector("input").checked);
+                });
+                updateStat();
+            });
+
+            card.appendChild(lab);
+        });
+
+        const res = document.createElement("div");
+        res.className = "result";
+        card.appendChild(res);
+
+        list.appendChild(card);
+        cards.push({card, res});
+    });
+
+    updateStat();
+}
+
+function updateStat(){
+    const done = selected.filter(x=>x.length>0).length;
+    sDone.textContent = done;
+    if(!submitted){
+        sRight.textContent = 0;
+        sWrong.textContent = 0;
+    }
+}
+
+function submitAll(){
+    if(submitted) return;
+    submitted = true;
+
+    let right = 0, wrong = 0, skip = 0;
+
+    data.forEach((item,i)=>{
+        const {card,res} = cards[i];
+        const std = item.a.split("");
+        const my = selected[i] || [];
+
+        card.querySelectorAll("input").forEach(x=>{ x.disabled = true; });
+        card.querySelectorAll(".opt").forEach(o=>{
+            o.classList.add("opt-lock");
+            o.classList.remove("checked");
+            const k = o.dataset.key;
+            const chosen = my.includes(k);
+            const isStd = std.includes(k);
+            if(chosen && isStd) o.classList.add("opt-right");
+            else if(chosen && !isStd) o.classList.add("opt-wrong");
+            else if(!chosen && isStd) o.classList.add("opt-miss");
+        });
+
+        if(my.length === 0){
+            skip++;
+            card.classList.add("q-skip");
+            res.className = "result show skip";
+            res.innerHTML = "○ 未作答" + '<span class="std">参考答案：' + std.join("、") + "</span>";
+            return;
+        }
+
+        const ok = [...my].sort().join("") === [...std].sort().join("");
+        if(ok){
+            right++;
+            card.classList.add("q-ok");
+            res.className = "result show ok";
+            res.innerHTML = "✅ 回答正确" + '<span class="std">参考答案：' + std.join("、") + "</span>";
+        }else{
+            wrong++;
+            card.classList.add("q-bad");
+            res.className = "result show bad";
+            res.innerHTML = "❌ 回答错误" + '<span class="std">参考答案：' + std.join("、") + "</span>";
+        }
+    });
+
+    const total = data.length;
+    const score = Math.round(right / total * 100);
+    summary.className = "summary show";
+    summary.innerHTML =
+        "交卷完成：共 <b>" + total + "</b> 题，答对 <b>" + right + "</b> 题，答错 <b>" + wrong + "</b> 题"
+        + (skip > 0 ? "，未作答 <b>" + skip + "</b> 题" : "")
+        + "，正确率 <b>" + score + "%</b>。"
+        + '<br>绿色为正确答案，红色为你的错选，绿色虚线框表示漏选的正确项。';
+
+    sDone.textContent = selected.filter(x=>x.length>0).length;
+    sRight.textContent = right;
+    sWrong.textContent = wrong;
+
+    btnSubmit.disabled = true;
+    btnSubmit.textContent = "已交卷";
+
+    summary.scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+btnSubmit.addEventListener("click", submitAll);
+document.getElementById("reset").addEventListener("click", ()=>{
+    build();
+    window.scrollTo({top:0, behavior:"smooth"});
+});
+
+build();
+</script>
+</body>
+</html>

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>再平凡也可以活成一座丰碑｜ZZ205T</title>
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;}
+body{background:#f4f2ee;padding:16px;color:#444;}
+.container{max-width:1400px;margin:0 auto;background:#fff;border-radius:16px;padding:18px;box-shadow:0 3px 14px rgba(0,0,0,0.07);}
+.tab-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;justify-content:center;}
+.tab-btn{padding:9px 15px;border:none;border-radius:8px;background:#d9d3cc;color:#333;font-size:15px;cursor:pointer;transition:0.25s;}
+.tab-btn.active{background:#8c9b94;color:#fff;}
+.tab-btn:hover{opacity:0.85;}
+.main-row{
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+.left-panel,
+.right-panel{
+    background:#ffffff;
+    border-radius:14px;
+    padding:18px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+.left-panel{line-height:2.1;font-size:17px;}
+.right-panel{background:#f7f5f1;}
+.block-item{display:none;}
+.block-item.active{display:block;animation:fade 0.35s ease;}
+@keyframes fade{from{opacity:0;}to{opacity:1;}}
+.blank-input{width:110px;border:1px solid #b8b8b8;border-radius:4px;padding:2px 4px;font-size:17px;text-align:center;background:#fff;}
+.wrong{border:2px solid #e06c6c;background:#ffe9e9;color:#c82222;}
+.right{border:2px solid #72b884;background:#edf8f0;color:#1e7032;}
+.sort-wrap{margin:18px 0;padding:14px;background:#efede8;border-radius:10px;}
+.sort-title{font-weight:bold;margin-bottom:10px;font-size:17px;color:#555;}
+.sort-item{padding:9px 12px;background:#fff;border:1px solid #c8c2b8;border-radius:6px;margin:8px 0;cursor:grab;line-height:1.6;}
+.sort-item:active{cursor:grabbing;}
+.sort-btn{margin-top:10px;padding:7px 12px;border:none;border-radius:6px;background:#8c9b94;color:#fff;cursor:pointer;}
+.sort-result{margin-top:8px;padding:8px;display:none;border-radius:6px;}
+.sort-res-ok{background:#eaf4ec;color:#2b613a;display:block;}
+.sort-res-err{background:#f9e8e8;color:#882f2f;display:block;}
+.question-wrap{margin-top:20px;padding-top:14px;border-top:1px solid #ccc;}
+.q-item{margin:12px 0;}
+.q-text{font-weight:500;margin-bottom:6px;}
+.q-answer-input{width:100%;min-height:55px;border:1px solid #bbbbbb;border-radius:6px;padding:8px;font-size:16px;background:#fff;}
+.q-show-ans{margin-top:8px;padding:10px;background:#f0f2f1;border-radius:6px;display:none;white-space:pre-line;}
+.right-panel h3{margin-bottom:12px;color:#4a5f58;font-size:19px;border-left:4px solid #8c9b94;padding-left:8px;}
+.word-card{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #ddd;}
+.word-title{font-weight:bold;color:#546e7a;font-size:18px;margin-bottom:4px;}
+.grammar-card{margin:18px 0;padding:14px;background:#eef1f0;border-radius:10px;}
+.grammar-title{font-weight:bold;color:#4a5f58;margin-bottom:8px;font-size:17px;}
+.grammar-note{font-size:15px;color:#555;margin:6px 0;padding-left:4px;border-left:3px solid #8c9b94;}
+.complete-exercise{margin-top:12px;}
+.complete-q{margin-bottom:6px;}
+.complete-ta{width:100%;min-height:60px;border:1px solid #c2c9c6;border-radius:6px;padding:8px;font-size:16px;background:#fff;}
+.answer-btn{margin-top:10px;padding:8px 14px;border:none;border-radius:6px;background:#8c9b94;color:#fff;cursor:pointer;}
+.answer-btn:hover{opacity:0.85;}
+.show-answer{margin-top:8px;color:#333;font-weight:500;display:none;padding:6px 8px;background:#e8eceb;border-radius:4px;white-space:pre-line;}
+.reset-btn{margin-left:8px;padding:8px 14px;border:none;border-radius:6px;background:#c27c7c;color:#fff;cursor:pointer;}
+.reset-btn:hover{opacity:0.85;}
+.grammar-ex-item{margin:16px 0;padding-bottom:12px;border-bottom:1px solid #ddd;}
+.grammar-ex-q{margin-bottom:6px;font-size:17px;}
+.grammar-ex-input{width:100%;min-height:50px;border:1px solid #bbbbbb;border-radius:6px;padding:8px;font-size:16px;}
+@media(max-width:900px){
+  .main-row{
+    grid-template-columns: 1fr;
+  }
+  .blank-input{width:88px;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="tab-buttons" id="tabButtons"></div>
+  <div class="main-row">
+    <div class="left-panel" id="leftPanel"></div>
+    <div class="right-panel" id="rightPanel"></div>
+  </div>
+</div>
+
+<script>
+/* ================= 课文（与原文一字不差，{{ }} 内为填空词） ================= */
+const PARAS = [
+{
+text:`他是一个称得上可怜的老头儿。他一生无儿无女，从一家工厂{{退休}}后，一个人住在昆明城外，生活十分贫穷，家里没有一件像样的东西。因为退休了，{{有的是}}时间，有时候他也会到市中心的翠湖公园走走、看看。`,
+qs:[
+ {q:"Q1：为什么说他是一个可怜的老头儿？",a:"他一生无儿无女，一个人住在昆明城外，生活十分贫穷，家里没有一件像样的东西。"},
+ {q:"Q2：说说他退休以后的生活情况。",a:"退休以后他有的是时间，有时候会到市中心的翠湖公园走走、看看；一个人住在昆明城外，生活十分贫穷，家里没有一件像样的东西。"}
+],
+words:[
+ {w:"平凡",p:"píngfán",c:"形",e:"很普通，不出色、不特别。例：一个平凡的人。"},
+ {w:"退休",p:"tuìxiū",c:"动",e:"工作到年龄以后不再上班。例：从工厂退休。"}
+],
+g:[
+ {t:"1. 称得上 HSK5",d:"可以算是、够得上（某种说法）。",note:"“称得上＋名词/形容词”，多用于评价。",ex:"他是一个称得上可怜的老头儿。",fill:"他是一位__________好老师。",ans:"称得上"},
+ {t:"2. 有的是 HSK5",d:"表示数量很多，多得很。",note:"“有的是＋名词”，口语常用。",ex:"因为退休了，有的是时间。",fill:"别着急，__________机会。",ans:"有的是"}
+]
+},
+{
+text:`1985年11月的一天，老人在翠湖边上碰到了一群从没见过的“客人”——一群从西伯利亚飞来的鸟儿，它们的嘴和脚都是红色的，身长多在31～40厘米之间。平时就喜欢花鸟的老人知道，这是红嘴鸥，由于北方的冬天太冷，它们才来到这里。老人毫不{{迟疑}}，马上从商店里买来了一些饼干等食品，{{撒}}向鸟群……鸟儿随着老人的手起手落而上下飞舞，享受着美食。这一天，老人从鸟儿快乐的飞舞中{{感受}}到了从来没有过的开心和快乐。`,
+qs:[
+ {q:"Q3：老人什么时候、在哪儿碰到了谁？",a:"1985年11月的一天，老人在昆明翠湖边上碰到了一群从西伯利亚飞来的红嘴鸥。"},
+ {q:"Q4：红嘴鸥长什么样子？从哪儿来？它们为什么飞到昆明？",a:"它们的嘴和脚都是红色的，身长多在31～40厘米之间；从西伯利亚飞来；因为北方的冬天太冷，它们才来到这里。"},
+ {q:"Q5：老人见到红嘴鸥以后做了什么事情？他的心情怎么样？",a:"他毫不犹豫地从商店买来一些饼干等食品，撒向鸟群喂它们；这一天他感受到了从来没有过的开心和快乐。"}
+],
+words:[
+ {w:"迟疑",p:"chíyí",c:"形",e:"拿不定主意，动作慢下来。例：毫不迟疑。"},
+ {w:"撒",p:"sǎ",c:"动",e:"把东西分散地扔出去。例：撒鸟食。"},
+ {w:"感受",p:"gǎnshòu",c:"名/动",e:"心里体会到、感觉到。例：感受到快乐。"}
+],
+g:[
+ {t:"1. 毫不…… HSK5",d:"一点也不……，加强否定。",note:"“毫不＋双音节形容词/动词”，如毫不迟疑、毫不客气。",ex:"老人毫不迟疑，马上从商店里买来了一些饼干。",fill:"他__________犹豫地答应了我的请求。",ans:"毫不"},
+ {t:"2. 由于……，……才…… HSK4",d:"说明原因，后面引出结果。",note:"“由于”比“因为”书面一些。",ex:"由于北方的冬天太冷，它们才来到这里。",fill:"__________路上堵车，他__________迟到了。",ans:"由于／才"}
+]
+},
+{
+text:`这一年，6000多只红嘴鸥在昆明一待就是几个月，直到来年的3月才{{依依不舍}}地离去。那时，北方已经春暖花开、食物充足，{{更何况}}，它们还要回到那儿{{生育}}儿女。这几个月，老人不管刮风下雨，每天都用一个大大的布包带着喂鸟的食物来到湖边，他给鸟儿们喂食，和鸟儿们一起开心地玩儿……`,
+qs:[
+ {q:"Q6：红嘴鸥什么时候来到昆明？什么时候离开？",a:"1985年11月来到昆明，一待就是几个月，直到来年（第二年）的3月才离去。"},
+ {q:"Q7：红嘴鸥为什么不继续住在昆明？（回答时请在第三个理由前用上“更何况”）",a:"因为那时北方已经春暖花开，食物也充足；更何况，它们还要回到那儿生儿育女。"}
+],
+words:[
+ {w:"依依不舍",p:"yīyī bù shě",c:"成",e:"舍不得离开，很留恋。例：依依不舍地告别。"},
+ {w:"生育",p:"shēngyù",c:"动",e:"生孩子、繁殖后代。例：生育儿女。"}
+],
+g:[
+ {t:"1. 一……就是…… HSK5",d:"表示数量多或时间长，带夸张语气。",note:"“一＋动词＋就是＋数量”。",ex:"6000多只红嘴鸥在昆明一待就是几个月。",fill:"他这一走__________三年。",ans:"就是"},
+ {t:"2. 更何况 HSK5",d:"表示更进一层，后面补充更有力的理由。",note:"常与“尚且、已经”呼应，放在后一分句开头。",ex:"北方已经春暖花开、食物充足，更何况，它们还要回到那儿生儿育女。",fill:"这里冬天很冷，__________屋里还没有暖气。",ans:"更何况"}
+]
+},
+{
+text:`红嘴鸥不来，老人的生活还可以，它们一来，老人的{{开销}}突然就大了起来，总共300多块钱的退休工资月月用得一分不剩。`,
+qs:[
+ {q:"Q8：红嘴鸥来昆明前后，老人的生活发生了什么样的变化？",a:"红嘴鸥不来的时候，老人的生活还可以；红嘴鸥一来，他的开销突然大了起来，总共300多块钱的退休工资月月用得一分不剩。"}
+],
+words:[
+ {w:"开销",p:"kāixiāo",c:"名",e:"花出去的钱、日常花费。例：开销很大。"}
+],
+g:[
+ {t:"1. ……起来 HSK4",d:"表示动作或状态开始并继续发展。",note:"形容词/动词＋起来，如“大了起来、忙起来”。",ex:"老人的开销突然就大了起来。",fill:"天冷了，街上的人慢慢少__________。",ans:"了起来"}
+]
+},
+{
+text:`红嘴鸥走了，老人的日子就过得“小气”起来：一个馒头一碗{{粥}}，没什么菜，这就是他的一顿饭；他从来舍不得坐公共汽车，无论到哪儿，无论有多远，他都坚持走路；而每次出门，他都背着一个破布包，为的是沿路捡一些干{{树枝}}什么的拿回家当{{燃料}}……邻居问他为什么这么小气，他笑笑说：“来年红嘴鸥还会来，而且会来得更多，不存点儿钱，我怕养不起它们呢。”`,
+qs:[
+ {q:"Q9：红嘴鸥飞走后，老人怎么过日子？",a:"他过得很“小气”：一个馒头一碗粥，没什么菜；从来舍不得坐公共汽车，不管多远都走路；每次出门背一个破布包，沿路捡干树枝拿回家当燃料。"},
+ {q:"Q10：老人为什么这么节省？",a:"他说来年红嘴鸥还会来，而且会来得更多，不存点儿钱，怕养不起它们。"}
+],
+words:[
+ {w:"粥",p:"zhōu",c:"名",e:"用米加水煮成的很稀的饭。例：一碗粥。"},
+ {w:"树枝",p:"shùzhī",c:"名",e:"树上长出来的枝条。例：捡干树枝。"},
+ {w:"燃料",p:"ránliào",c:"名",e:"能烧火取暖、做饭的东西。例：当燃料。"}
+],
+g:[
+ {t:"1. 为的是…… HSK5",d:"表示目的，相当于“为了……”。",note:"一般放在后一分句，引出目的。",ex:"他都背着破布包，为的是沿路捡一些干树枝。",fill:"他每天早起跑步，__________锻炼身体。",ans:"为的是"},
+ {t:"2. 无论……都…… HSK4",d:"不管什么情况，结果都一样。",note:"“无论”后面常接“到哪儿、多远、谁”等任指成分。",ex:"无论到哪儿，无论有多远，他都坚持走路。",fill:"__________有多难，我们__________要坚持下去。",ans:"无论／都"}
+]
+},
+{
+text:`第二年，第三年……红嘴鸥{{如期而至}}，而且，如老人{{预料}}的那样，鸟儿{{日益}}增多。老人每天{{佝偻}}着背，走两三个钟头的路来到翠湖边喂养它们、{{照看}}它们，不让任何人{{伤害}}它们。他自己却这也不舍得吃，那也不舍得吃。用旧瓶子装的茶水和两个干馒头就是老人用来填饱肚子的饭，{{几乎}}每天都是这样。但四五块钱一斤的饼干，他一买就是一大布袋，眼睛都不{{眨}}一下。给红嘴鸥吃的饼干，他从来都不吃一块。有时候，没有钱买饼干或者想给红嘴鸥换换口味的时候，老人干脆就亲自给鸟儿们做好吃的东西。一天又一天，一年又一年，红嘴鸥认识了这个佝偻着背的老人，只要老人一来，鸟儿们就会围绕着他好久不肯散去。`,
+qs:[
+ {q:"Q11：第二年、第三年发生了什么事？",a:"红嘴鸥如期而至，而且一天比一天多；老人每天佝偻着背，走两三个钟头到翠湖边喂养、照看它们，不让任何人伤害它们。"},
+ {q:"Q12：老人怎样预料飞回来的红嘴鸥的数量？事实又是怎样？",a:"老人预料红嘴鸥还会来，而且会来得更多；事实正如他预料的那样，鸟儿日益增多。"},
+ {q:"Q13：老人每天为红嘴鸥做什么事情？",a:"他每天走两三个钟头的路到翠湖边喂养它们、照看它们，不让任何人伤害它们；给它们买饼干，没钱或者想换口味时，就亲自给鸟儿做好吃的东西。"},
+ {q:"Q14：老人每天自己吃什么？给红嘴鸥吃什么？",a:"他自己用旧瓶子装的茶水和两个干馒头填饱肚子；给红嘴鸥买四五块钱一斤的饼干，一买就是一大布袋，自己一块也不吃。"},
+ {q:"Q15：红嘴鸥和老人的关系怎么样？",a:"关系很亲。红嘴鸥认识了这个佝偻着背的老人，只要老人一来，鸟儿们就会围着他好久不肯散去。"}
+],
+words:[
+ {w:"如期而至",p:"rúqī ér zhì",c:"成",e:"按照约定的时间到来。例：红嘴鸥如期而至。"},
+ {w:"预料",p:"yùliào",c:"动",e:"事先想到、估计到。例：如老人预料的那样。"},
+ {w:"日益",p:"rìyì",c:"副",e:"一天比一天更加。例：日益增多。"},
+ {w:"佝偻",p:"gōulóu",c:"动",e:"背弯着，直不起来。例：佝偻着背。"},
+ {w:"照看",p:"zhàokàn",c:"动",e:"看着、照顾。例：照看孩子。"},
+ {w:"伤害",p:"shānghài",c:"动",e:"使人或动物受到损伤。例：伤害小动物。"},
+ {w:"几乎",p:"jīhū",c:"副",e:"差不多，接近全部。例：几乎每天都是这样。"},
+ {w:"眨",p:"zhǎ",c:"动",e:"眼睛很快地一开一合。例：眼睛都不眨一下。"}
+],
+g:[
+ {t:"1. 如……那样 HSK5",d:"像……说的、想的那样。",note:"“如＋名词/短语＋那样”，多用于书面。",ex:"如老人预料的那样，鸟儿日益增多。",fill:"__________大家__________，他顺利地通过了考试。",ans:"如／那样"},
+ {t:"2. 不让…… HSK4",d:"使某人不能做某事。",note:"“不让＋人＋动词”。",ex:"不让任何人伤害它们。",fill:"妈妈__________我一个人走夜路。",ans:"不让"}
+]
+},
+{
+text:`慢慢地，外地{{游客}}在冬、春两个季节来昆明游览时，到翠湖去看红嘴鸥成了{{导游}}首推的美丽风景——红嘴鸥胸部{{雪白}}，成群飞起来时就像无数的雪片在天上{{飞舞}}，这让一批又一批游客感受到了人与鸟儿{{和谐}}相处的{{乐趣}}。游客们为人与自然的{{融洽}}感动着，甚至来不及去注意这群鸟儿为什么总是围着一位老人来回飞舞。直到1995年冬天，当地的一位{{摄影}}家跟在老人后面，拍到了老人在大声叫着鸟儿的名字{{嬉戏}}的一个个{{镜头}}……`,
+qs:[
+ {q:"Q16：外地游客在翠湖可以看到什么样的美丽风景？",a:"红嘴鸥胸部雪白，成群飞起来时就像无数的雪片在天上飞舞，人与鸟儿和谐相处，十分美丽。"},
+ {q:"Q17：外地游客看到美丽风景感受到了什么？",a:"他们感受到了人与鸟儿和谐相处的乐趣，为人与自然的融洽而感动。"}
+],
+words:[
+ {w:"游客",p:"yóukè",c:"名",e:"到外地或景点游览的人。例：外地游客。"},
+ {w:"导游",p:"dǎoyóu",c:"名",e:"带游客参观、讲解的人。例：导游首推的风景。"},
+ {w:"雪白",p:"xuěbái",c:"形",e:"像雪一样白。例：胸部雪白。"},
+ {w:"飞舞",p:"fēiwǔ",c:"动",e:"（鸟类、雪花等）在空中飞动。例：在天上飞舞。"},
+ {w:"和谐",p:"héxié",c:"形",e:"配合得好，没有冲突。例：和谐相处。"},
+ {w:"乐趣",p:"lèqù",c:"名",e:"让人快乐有趣的感受。例：感受到乐趣。"},
+ {w:"融洽",p:"róngqià",c:"形",e:"关系好，感情合得来。例：人与自然的融洽。"},
+ {w:"摄影",p:"shèyǐng",c:"动",e:"用相机拍照。例：一位摄影家。"},
+ {w:"嬉戏",p:"xīxì",c:"动",e:"玩耍、游戏。例：叫着鸟儿的名字嬉戏。"},
+ {w:"镜头",p:"jìngtóu",c:"名",e:"摄影机拍下的一个画面。例：拍到的一个镜头。"}
+],
+g:[
+ {t:"1. 成了 HSK4",d:"变成、成为某种身份或事物。",note:"“成了＋名词”。",ex:"到翠湖去看红嘴鸥成了导游首推的美丽风景。",fill:"后来，他__________一名汉语老师。",ans:"成了"},
+ {t:"2. 来不及…… HSK4",d:"时间太短，不能做某事了。",note:"“来不及＋动词”。",ex:"甚至来不及去注意这群鸟儿为什么总是围着一位老人来回飞舞。",fill:"车来得太快，他__________躲开。",ans:"来不及"}
+]
+},
+{
+text:`有一天，摄影家发现老人有好几天没来喂红嘴鸥了。他开车来到老人的家{{看望}}，却{{吃惊}}地发现老人已经{{去世}}了。摄影家在老人经常喂鸟的地方{{发布}}了老人去世的消息，把老人喂鸟的照片摆在那儿。没想到，照片一摆上，无数的红嘴鸥就开始在老人照片的上空来回飞舞。它们{{凄厉}}地叫着，好像一群被老人丢下的儿女，很久很久都不愿意离去……`,
+qs:[
+ {q:"Q18：有一天，摄影家发现了什么？",a:"他发现老人有好几天没来喂红嘴鸥了。"},
+ {q:"Q19：老人为什么没有喂红嘴鸥？",a:"因为老人已经去世了。摄影家开车到老人的家看望，吃惊地发现老人已经去世。"},
+ {q:"Q20：老人去世后，摄影家做了什么？他发现红嘴鸥怎样对待老人？",a:"摄影家在老人经常喂鸟的地方发布了老人去世的消息，把老人喂鸟的照片摆在那儿。他发现无数的红嘴鸥在老人照片的上空来回飞舞，凄厉地叫着，好像一群被老人丢下的儿女，很久很久都不愿意离去。"}
+],
+words:[
+ {w:"看望",p:"kànwàng",c:"动",e:"去看看、慰问别人。例：到家里看望老人。"},
+ {w:"吃惊",p:"chījīng",c:"动",e:"因为没想到而感到惊讶。例：吃惊地发现。"},
+ {w:"去世",p:"qùshì",c:"动",e:"（人）死了，比较委婉的说法。"},
+ {w:"发布",p:"fābù",c:"动",e:"正式公布消息。例：发布消息。"},
+ {w:"凄厉",p:"qīlì",c:"形",e:"（声音）很悲伤、很尖，听了让人难过。"}
+],
+g:[
+ {t:"1. 没想到 HSK4",d:"表示事情出乎意料。",note:"可单说，也可放句首。",ex:"没想到，照片一摆上，无数的红嘴鸥就开始在老人照片的上空来回飞舞。",fill:"__________，他居然记住了我的名字。",ans:"没想到"},
+ {t:"2. ……地＋动词 HSK4",d:"状语标记，前面是描写动作的样子。",note:"双音节形容词/副词＋地，如“吃惊地发现、凄厉地叫着”。",ex:"它们凄厉地叫着。",fill:"他__________说：“我考上了！”",ans:"高兴地"}
+]
+},
+{
+text:`“鸟儿为人{{吊唁}}”的{{情景}}在昆明人中间一传十，十传百，很快，全城的人都知道了这位叫吴庆恒的“海鸥老人”。吴庆恒老人去世后，不少市民担心，没有人喂鸟，春城昆明就没有“人鸟共戏”的特别美景了。于是，他们{{自发}}地接了他的“班”，每年坚持自费买吃的东西给鸟儿们喂食。听说红嘴鸥的“口粮”不足，一家企业老板{{主动}}要求每年拿出10万元给昆明爱鸟{{协会}}，让他们生产鸟食，供大家{{免费}}喂养红嘴鸥；而昆明市政府也把临时到这儿过冬的红嘴鸥当做“自己养的鸟”，拨出专门的钱给红嘴鸥做面包……为了纪念吴庆恒老人，人们还把他喂养红嘴鸥的故事写进了课本。吴庆恒老人生前都想不到的是，他去世10年后，又回到了鸟儿们的中间：他坐在水边，面带微笑，一只手捧满鸟食伸向空中。在他的手上、身上，停满了他的最爱的红嘴鸥……这是一座{{青铜}}雕像，雕像是昆明人民在老人去世10周年时自发{{提议}}和捐钱建造的。`,
+qs:[
+ {q:"Q21：昆明人听说老人去世后，他们最担心什么？",a:"他们担心没有人喂鸟，春城昆明就没有“人鸟共戏”的特别美景了。"},
+ {q:"Q22：昆明人为红嘴鸥做了哪些事情？为老人做了哪些事情？",a:"为红嘴鸥：自发接了老人的“班”，每年自费买食物喂鸟；一家企业老板每年拿出10万元给昆明爱鸟协会生产鸟食，供大家免费喂养；昆明市政府把红嘴鸥当做“自己养的鸟”，拨出专门的钱给红嘴鸥做面包。为老人：把他喂养红嘴鸥的故事写进课本；在他去世10周年时自发提议、捐钱建造了一座青铜雕像。"}
+],
+words:[
+ {w:"吊唁",p:"diàoyàn",c:"动",e:"去慰问死了人的家属，表示哀悼。例：鸟儿为人吊唁。"},
+ {w:"情景",p:"qíngjǐng",c:"名",e:"眼前的景象、场面。例：动人的情景。"},
+ {w:"自发",p:"zìfā",c:"形",e:"没有人组织，自己主动去做。例：自发地接了他的“班”。"},
+ {w:"主动",p:"zhǔdòng",c:"形",e:"自己愿意去做，不用别人说。例：主动要求。"},
+ {w:"免费",p:"miǎnfèi",c:"动",e:"不用花钱。例：免费喂养。"},
+ {w:"协会",p:"xiéhuì",c:"名",e:"一些人为了共同的目的组成的团体。例：爱鸟协会。"},
+ {w:"青铜",p:"qīngtóng",c:"名",e:"铜和锡的合金，古代常用来做器物、雕像。例：青铜雕像。"},
+ {w:"提议",p:"tíyì",c:"动",e:"提出想法、建议，请大家考虑。例：自发提议和捐钱建造。"}
+],
+g:[
+ {t:"1. 一传十，十传百 HSK6",d:"形容消息传得特别快。",note:"固定说法，多用于消息、故事传播。",ex:"“鸟儿为人吊唁”的情景在昆明人中间一传十，十传百。",fill:"这件事__________，很快全校都知道了。",ans:"一传十，十传百"},
+ {t:"2. 把……当做…… HSK4",d:"把A看成B。",note:"“把＋宾语＋当做＋名词”。",ex:"昆明市政府也把临时到这儿过冬的红嘴鸥当做“自己养的鸟”。",fill:"他一直__________我__________自己的妹妹。",ans:"把／当做"}
+]
+},
+{
+text:`一座{{雕像}}把人、鸟和谐相伴的美景永远地留在了翠湖边上，同时也向人们明白地表示：追求和谐，是树立在每一个热爱自然、热爱生命的人心中的{{丰碑}}！而一个人只要能坚持美好的{{品德}}和到死也不改变的付出，哪怕他再平凡、再普通，也可以活成人们眼中的丰碑！（选自《读者》，作者：谢胜瑜）`,
+qs:[
+ {q:"Q23：纪念老人的雕像表示什么样的意思？",a:"雕像把人、鸟和谐相伴的美景永远留在翠湖边上，表示追求和谐是树立在每一个热爱自然、热爱生命的人心中的丰碑；一个人只要能坚持美好的品德和到死也不改变的付出，哪怕再平凡、再普通，也可以活成人们眼中的丰碑。"}
+],
+words:[
+ {w:"雕像",p:"diāoxiàng",c:"名",e:"用石头、金属等做成人或动物形象的艺术品。例：青铜雕像。"},
+ {w:"丰碑",p:"fēngbēi",c:"名",e:"高大的石碑，比喻伟大的功绩或值得纪念的人。例：心中的丰碑。"},
+ {w:"品德",p:"pǐndé",c:"名",e:"人的道德品质。例：美好的品德。"}
+],
+g:[
+ {t:"1. 哪怕……也…… HSK5",d:"表示让步，就算情况再差，结果也不变。",note:"比“即使”更口语。",ex:"哪怕他再平凡、再普通，也可以活成人们眼中的丰碑。",fill:"__________再难，我__________要试一试。",ans:"哪怕／也"},
+ {t:"2. 只要……就…… HSK4",d:"表示必要条件。",note:"“只要”引出条件，“就”引出结果。",ex:"一个人只要能坚持美好的品德，就可以活成人们眼中的丰碑。",fill:"__________你努力，__________一定会有进步。",ans:"只要／就"}
+]
+}
+];
+
+/* ================= 语法综合练习 ================= */
+const GRAMMAR_EX = [
+ {q:"1.【补全句子】“有的 是”：老人退休了，__________，所以他常去翠湖公园走走。",a:"有的是时间"},
+ {q:"2.【修改病句】“老人毫不犹豫地马上从商店买来饼干撒向鸟群到。”",a:"老人毫不犹豫地马上从商店买来饼干，撒向鸟群。"},
+ {q:"3.【调整语序】重组：红嘴鸥 / 直到 / 才 / 来年的3月 / 离去",a:"红嘴鸥直到来年的3月才离去。"},
+ {q:"4.【补全句子】“更何况”：北方已经春暖花开、食物充足，__________，它们还要生儿育女。",a:"更何况"},
+ {q:"5.【修改病句】“老人的开销突然就大起来得很快。”",a:"老人的开销突然就大了起来。"},
+ {q:"6.【补全句子】“为的是”：老人每次出门都背着破布包，__________。",a:"为的是沿路捡一些干树枝当燃料"},
+ {q:"7.【调整语序】重组：不让 / 老人 / 任何人 / 伤害 / 它们",a:"老人不让任何人伤害它们。"},
+ {q:"8.【补全句子】“如……那样”：__________，红嘴鸥一年比一年多。",a:"如老人预料的那样"},
+ {q:"9.【修改病句】“无数的红嘴鸥在老人照片上空来回地飞舞着叫。”",a:"无数的红嘴鸥在老人照片的上空来回飞舞，凄厉地叫着。"},
+ {q:"10.【调整语序】重组：把 / 昆明市政府 / 红嘴鸥 / 当做 / “自己养的鸟”",a:"昆明市政府把红嘴鸥当做“自己养的鸟”。"}
+];
+
+/* ================= 渲染 ================= */
+let sortInstances = {};
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+function plain(t){return t.replace(/\{\{|\}\}/g,"");}
+
+function withBlanks(t){
+  return t.replace(/\{\{(.+?)\}\}/g,(m,w)=>`<input class="blank-input" data-ans="${w}" type="text">`);
+}
+
+function splitSent(t){
+  let parts = t.split(/(?<=[。！？])/).map(s=>s.trim()).filter(s=>s.length>1);
+  let out=[];
+  parts.forEach(p=>{
+    if(out.length && (/^[”’」』]/.test(p) || p.length<5)){
+      out[out.length-1]+=p;
+    }else{
+      out.push(p);
+    }
+  });
+  return out;
+}
+
+function shuffle(a){
+  let t=[...a];
+  for(let i=t.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [t[i],t[j]]=[t[j],t[i]];
+  }
+  return t;
+}
+
+function buildTabs(){
+  const box=document.getElementById("tabButtons");
+  let html=`<button class="tab-btn" onclick="switchTab(-1)">语法综合练习</button>`;
+  PARAS.forEach((p,i)=>{html+=`<button class="tab-btn${i===0?" active":""}" onclick="switchTab(${i})">第${i+1}段</button>`;});
+  box.innerHTML=html;
+}
+
+function buildLeft(){
+  const box=document.getElementById("leftPanel");
+  let html="";
+
+  // 语法综合练习
+  html+=`<div class="block-item" id="Lminus1">
+   <h3 style="margin-bottom:14px;color:#4a5f58;">📖语法综合练习（本篇 HSK4‑HSK6 语法点）</h3>`;
+  GRAMMAR_EX.forEach((g,i)=>{
+    html+=`<div class="grammar-ex-item">
+      <div class="grammar-ex-q">${esc(g.q)}</div>
+      <textarea class="grammar-ex-input" id="gEx${i}"></textarea>
+      <button class="answer-btn" onclick="showGrammarAns(${i})">查看参考答案</button>
+      <div class="q-show-ans" id="gAns${i}">参考答案：${esc(g.a)}</div>
+    </div>`;
+  });
+  html+=`<button class="answer-btn" onclick="resetGrammarAll()">🔄全部重置语法练习</button></div>`;
+
+  PARAS.forEach((p,i)=>{
+    html+=`<div class="block-item${i===0?" active":""}" id="L${i}">`;
+    html+=`<p>${withBlanks(p.text)}</p><br>`;
+    html+=`<button class="answer-btn" onclick="checkAllBlank(this)">检查本段课文填空</button>`;
+    html+=`<button class="reset-btn" onclick="resetSection(${i})">🔄重置本段</button>`;
+    const sents=splitSent(plain(p.text));
+    if(sents.length>=2){
+      html+=`<div class="sort-wrap">
+        <div class="sort-title">📝句子排序：把本段句子调整为课文正确顺序</div>
+        <div id="sortBox${i}"></div>
+        <button class="sort-btn" onclick="checkSort(${i})">检查排序</button>
+        <div class="sort-result" id="sortRes${i}"></div>
+      </div>`;
+    }
+    html+=`<div class="question-wrap">`;
+    p.qs.forEach(q=>{
+      html+=`<div class="q-item">
+        <div class="q-text">${esc(q.q)}</div>
+        <textarea class="q-answer-input"></textarea>
+        <button class="answer-btn" onclick="this.nextElementSibling.style.display='block'">查看参考答案</button>
+        <div class="q-show-ans">${esc(q.a)}</div>
+      </div>`;
+    });
+    html+=`</div></div>`;
+  });
+
+  box.innerHTML=html;
+}
+
+function buildRight(){
+  const box=document.getElementById("rightPanel");
+  let html="";
+  html+=`<div class="block-item" id="Rminus1">
+    <h3>语法点汇总</h3>
+    <div class="grammar-card">
+      <div class="grammar-title">点“第1段—第10段”可查看每段生词与语法</div>
+      <p>左侧可做课文填空、句子排序和课文问答题。</p>
+      <div class="grammar-note">填空蓝框答对变绿，答错变红。</div>
+    </div>
+  </div>`;
+
+  PARAS.forEach((p,i)=>{
+    html+=`<div class="block-item${i===0?" active":""}" id="R${i}">
+      <h3>生词（第${i+1}段）HSK4‑6</h3>`;
+    p.words.forEach(w=>{
+      html+=`<div class="word-card">
+        <div class="word-title">${esc(w.w)} ${esc(w.p)} ${esc(w.c)}</div>
+        <div>${esc(w.e)}</div>
+      </div>`;
+    });
+    p.g.forEach(g=>{
+      html+=`<div class="grammar-card">
+        <div class="grammar-title">${esc(g.t)}</div>
+        <p>${esc(g.d)}</p>
+        <div class="grammar-note">${esc(g.note)}</div>
+        <p>例句：${esc(g.ex)}</p>
+        <div class="complete-exercise">
+          <div class="complete-q">补全句子：${esc(g.fill)}</div>
+          <textarea class="complete-ta"></textarea>
+          <button class="answer-btn" onclick="this.nextElementSibling.style.display='block'">参考示例</button>
+          <div class="show-answer">示例：${esc(g.ans)}</div>
+        </div>
+      </div>`;
+    });
+    html+=`</div>`;
+  });
+  box.innerHTML=html;
+}
+
+function renderSortBox(idx){
+  const box=document.getElementById("sortBox"+idx);
+  if(!box) return;
+  box.innerHTML="";
+  if(sortInstances[idx]){sortInstances[idx].destroy();delete sortInstances[idx];}
+  const sents=splitSent(plain(PARAS[idx].text));
+  const list=shuffle(sents.map((s,i)=>({id:i+1,txt:s})));
+  list.forEach(item=>{
+    const div=document.createElement("div");
+    div.className="sort-item";
+    div.dataset.id=item.id;
+    div.innerText=item.txt;
+    box.appendChild(div);
+  });
+  sortInstances[idx]=new Sortable(box,{animation:150});
+}
+
+function switchTab(index){
+  document.querySelectorAll(".left-panel .block-item").forEach(el=>el.classList.remove("active"));
+  document.querySelectorAll(".right-panel .block-item").forEach(el=>el.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(btn=>btn.classList.remove("active"));
+  const btns=document.querySelectorAll(".tab-btn");
+  if(index===-1){
+    btns[0].classList.add("active");
+    document.getElementById("Lminus1").classList.add("active");
+    document.getElementById("Rminus1").classList.add("active");
+  }else{
+    btns[index+1].classList.add("active");
+    document.getElementById("L"+index).classList.add("active");
+    document.getElementById("R"+index).classList.add("active");
+    renderSortBox(index);
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function checkAllBlank(btn){
+  const block=btn.closest(".block-item");
+  block.querySelectorAll(".blank-input").forEach(input=>{
+    if(input.value.trim()===input.dataset.ans){
+      input.classList.add("right");input.classList.remove("wrong");
+    }else{
+      input.classList.add("wrong");input.classList.remove("right");
+    }
+  });
+}
+
+function resetSection(idx){
+  const block=document.getElementById("L"+idx);
+  block.querySelectorAll(".blank-input").forEach(i=>{i.value="";i.classList.remove("right","wrong");});
+  block.querySelectorAll(".q-answer-input").forEach(t=>t.value="");
+  block.querySelectorAll(".q-show-ans").forEach(d=>d.style.display="none");
+  const resEl=document.getElementById("sortRes"+idx);
+  if(resEl) resEl.style.display="none";
+  renderSortBox(idx);
+}
+
+function checkSort(idx){
+  const box=document.getElementById("sortBox"+idx);
+  const resDom=document.getElementById("sortRes"+idx);
+  if(!box||!resDom) return;
+  let arr=[];
+  box.querySelectorAll(".sort-item").forEach(it=>arr.push(it.dataset.id));
+  const total=splitSent(plain(PARAS[idx].text)).length;
+  let correct=[];for(let i=1;i<=total;i++)correct.push(String(i));
+  if(arr.join(",")===correct.join(",")){
+    resDom.className="sort-result sort-res-ok";
+    resDom.style.display="block";
+    resDom.innerText="✅排序完全正确！";
+  }else{
+    resDom.className="sort-result sort-res-err";
+    resDom.style.display="block";
+    resDom.innerText="❌顺序不对，请重新拖拽调整句子顺序。";
+  }
+}
+
+function showGrammarAns(num){
+  document.getElementById("gAns"+num).style.display="block";
+}
+function resetGrammarAll(){
+  GRAMMAR_EX.forEach((g,i)=>{
+    document.getElementById("gEx"+i).value="";
+    document.getElementById("gAns"+i).style.display="none";
+  });
+}
+
+buildTabs();
+buildLeft();
+buildRight();
+renderSortBox(0);
+</script>
+</body>
+</html>

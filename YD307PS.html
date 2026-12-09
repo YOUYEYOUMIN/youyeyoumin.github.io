@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>汉语阅读课文｜怎样解决难题｜原文+简化对照</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            padding: 20px;
+            background-color: #EAE7E2;
+            line-height: 1.7;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 20px;
+        }
+        .box {
+            background: #F4F1ED;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(140,130,120,0.12);
+        }
+        h2 {
+            text-align: center;
+            color: #5C544F;
+            margin-bottom:18px;
+            border-bottom:1px solid #D9D2CB;
+            padding-bottom:10px;
+            font-size:20px;
+        }
+        .para-item {
+            margin-bottom: 22px;
+        }
+        .para-item p {
+            font-size:16px;
+            color:#4A4541;
+        }
+        .exercise-title{
+            font-size:19px;
+            font-weight:bold;
+            margin:22px 0 12px;
+            color:#5C544F;
+        }
+        .q-item{
+            margin:14px 0;
+            padding:10px;
+        }
+        .judge-options button{
+            padding:6px 18px;
+            margin:0 8px;
+            border-radius:6px;
+            border:1px solid #C8C0B8;
+            background:#E9E3DD;
+            cursor:pointer;
+            font-size:15px;
+            color:#4A4541;
+        }
+        .judge-options button.right{
+            background:#D8E2DB;
+            border-color:#89A897;
+        }
+        .judge-options button.wrong{
+            background:#E8D9D9;
+            border-color:#C9A8A8;
+        }
+        .answer-text{
+            margin-left:12px;
+            font-weight:bold;
+        }
+        .choice-item{
+            margin:12px 0;
+            color:#4A4541;
+        }
+        .blank-input{
+            padding:4px 8px;
+            width:90px;
+            border:1px solid #C8C0B8;
+            border-radius:4px;
+            background:#fff;
+        }
+        .check-answer-btn{
+            margin:12px 0 20px;
+            padding:8px 16px;
+            background:#929AA3;
+            color:white;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+        }
+        /* 生词蓝色 + 悬浮提示 */
+        .vocab-hover {
+            color: #0044bb;
+            position: relative;
+            cursor: help;
+            font-weight:500;
+        }
+        .vocab-hover .tip {
+            visibility: hidden;
+            position: absolute;
+            left: 0;
+            bottom: 125%;
+            background:#222;
+            color:#fff;
+            padding:7px 11px;
+            border-radius:6px;
+            white-space: nowrap;
+            z-index: 99;
+            font-size:14px;
+            opacity:0;
+            transition:opacity 0.25s;
+        }
+        .vocab-hover:hover .tip{
+            visibility:visible;
+            opacity:1;
+        }
+        .vocab-hover.tip-show .tip{
+            visibility:visible;
+            opacity:1;
+        }
+        /* 语法红色 */
+        .grammar-red{
+            color:#b82626;
+            font-weight:500;
+        }
+        .vocab-item{
+            margin-bottom:14px;
+            color:#4A4541;
+        }
+        .vocab-word{
+            font-weight:bold;
+            color:#727A84;
+        }
+        @media(max-width:900px){
+            .grid-container{
+                grid-template-columns:1fr;
+                height:auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-container">
+        <!-- 左上：原文 -->
+        <div class="box">
+            <h2>课文原文｜怎样解决难题</h2>
+            <div class="para-item">
+                <p>不是每个人都喜欢<span class="vocab-hover">解决<span class="tip"><b>解决</b>｜jiě jué｜处理问题，把问题处理好</span></span>问题，也不是每个人都具有相同的解决问题的<span class="vocab-hover">能力<span class="tip"><b>能力</b>｜néng lì｜做事的本领</span></span>。但是解决问题非常<span class="vocab-hover">近似<span class="tip"><b>近似</b>｜jìn sì｜很接近、差不多</span></span>于科学研究。我不知道大家是否喜欢玩儿<span class="vocab-hover">拼板玩具<span class="tip"><b>拼板玩具</b>｜pīn bǎn wán jù｜拼图玩具</span></span>。如果你玩儿过这个游戏并且仔细<span class="vocab-hover">思考<span class="tip"><b>思考</b>｜sī kǎo｜动脑筋想</span></span>一下，就会发现解决一个拼板问题很像<span class="vocab-hover">攻克<span class="tip"><b>攻克</b>｜gōng kè｜努力把难题解决掉</span></span>一个科学难题。</p>
+            </div>
+            <div class="para-item">
+                <p>我给大家讲具体的几条来说明这种相似之处。现在我要拼一大幅<span class="vocab-hover">图案<span class="tip"><b>图案</b>｜tú àn｜图画、图样</span></span>，我一遍又一遍地拼着，即使有时我认为这全是白白<span class="vocab-hover">浪费<span class="tip"><b>浪费</b>｜làng fèi｜白白消耗时间、资源</span></span>时间。当你拼的时候，一般来说开始会拼得比较顺利，但过一会儿就难了。有几片重要的板，你找不着。科学研究也是如此。开始，你着手工作时可能相当容易入手，可不久你就没主意了，你被难住了。<span class="vocab-hover">关键<span class="tip"><b>关键</b>｜guān jiàn｜最重要的地方</span></span>是坚持。我相信你如果是拼板的好手，就会有这样的体验：常常在你寻找一个特殊问题的答案时，你找到某一片板，突然<span class="vocab-hover">意识到<span class="tip"><b>意识到</b>｜yì shí dào｜心里明白、发觉</span></span>这就是一个小时以前所寻找的。然后，你用这片来解决一小时以前研究的问题，常常会干得很漂亮。这就是科学发现的<span class="vocab-hover">规律<span class="tip"><b>规律</b>｜guī lǜ｜事物内在的道理</span></span>。</p>
+            </div>
+            <div class="para-item">
+                <p>解决拼板问题也不要试图一下子拼出整幅图案，这常常是太困难了。你先处理<span class="vocab-hover">局部<span class="tip"><b>局部</b>｜jú bù｜部分，不是全部</span></span>问题，这样你在这儿拼好一小片，在那儿拼好一小片，在别的地方再拼好一小片，突然之间，你找到一片单板可以把几个已经拼好的小片<span class="vocab-hover">连接<span class="tip"><b>连接</b>｜lián jiē｜接在一起</span></span>在一起，这时你的<span class="vocab-hover">兴奋<span class="tip"><b>兴奋</b>｜xīng fèn｜非常开心激动</span></span>心情是难以形容的。而这正是你找到打开科学发现宝库的钥匙时所产生的兴奋心情。在科学上，你既要从<span class="vocab-hover">整体<span class="tip"><b>整体</b>｜zhěng tǐ｜全部、完整的方面</span></span>上考虑问题，也要从局部考虑问题。从局部上，你解决小问题，也是把它们连成整体，这时你就需要一个重要的<span class="vocab-hover">思想<span class="tip"><b>思想</b>｜sī xiǎng｜想法、观点</span></span>，找到这个思想就像拼板一样。所以我说，用于解决像拼板游戏或其他难题的才能或经验，也是一种人们可以<span class="vocab-hover">培养<span class="tip"><b>培养</b>｜péi yǎng｜慢慢学习锻炼出来</span></span>的才能或经验，这种经验在某些方面和科学研究非常类似。</p>
+            </div>
+            <div class="para-item">
+                <p>（本文根据杨振宁先生的一次演讲改写）</p>
+            </div>
+        </div>
+        <!-- 右上：简化版本 -->
+        <div class="box">
+            <h2>简化版本</h2>
+            <div class="para-item">
+                <p>不是所有人都喜欢处理难题，每个人解决问题的本领也不一样。不过解决问题跟做科学研究很接近。如果你玩过拼图，认真想一想就会明白，解开拼图难题，很像攻克科学上的难题。</p>
+            </div>
+            <div class="para-item">
+                <p>我举几点来说明它们很像。拼一幅大图的时候，我会反复尝试，就算有时候觉得是在白白浪费时间。刚开始拼图一般很顺，后面就会变难，找不到重要的拼块。做科学研究也是这样，开头容易做，后来就会被难住。最重要的就是要坚持。会拼图的人都有这种感受：找答案的时候，偶然拿到一块拼板，才发现它正是刚才一直在找的。用它解决之前的问题，常常效果很好。这就是科学发现的道理。</p>
+            </div>
+            <div class="para-item">
+                <p>玩拼图不要想一下子把整幅图画全部拼完，那样大多太难。要先解决一部分小地方，这里拼一点，那里拼一点。忽然找到一块拼板，把已经拼好的几部分接在一起，你会特别激动。做科学研究也是这种感觉。做科学，既要从全部去思考，也要分开看各个部分。把一个个小问题解决，再合在一起，这时就需要重要的想法。解决拼图、解决难题的本领是可以练出来的，这种经历很多地方跟科学研究很像。</p>
+            </div>
+            <div class="para-item">
+                <p>（本文根据杨振宁先生的一次演讲改写）</p>
+            </div>
+        </div>
+        <!-- 左下：练习题 -->
+        <div class="box">
+            <h2>课后练习题</h2>
+            <button class="check-answer-btn" onclick="resetAllAnswers()">🔄 重置全部答案</button>
+            <div class="exercise-title">一、同义词替换选择（10题）</div>
+            <div class="choice-item">
+                <p>1.选出和“近似”意思接近的词：</p>
+                <label><input type="radio" name="q1" value="A"> A.完全</label>
+                <label><input type="radio" name="q1" value="B"> B.接近</label>
+                <label><input type="radio" name="q1" value="C"> C.相反</label>
+                <label><input type="radio" name="q1" value="D"> D.遥远</label>
+            </div>
+            <div class="choice-item">
+                <p>2.选出和“攻克”意思接近的词：</p>
+                <label><input type="radio" name="q2" value="A"> A.放弃</label>
+                <label><input type="radio" name="q2" value="B"> B.解决</label>
+                <label><input type="radio" name="q2" value="C"> C.逃避</label>
+                <label><input type="radio" name="q2" value="D"> D.忘记</label>
+            </div>
+            <div class="choice-item">
+                <p>3.选出和“关键”意思接近的词：</p>
+                <label><input type="radio" name="q3" value="A"> A.次要</label>
+                <label><input type="radio" name="q3" value="B"> B.重要</label>
+                <label><input type="radio" name="q3" value="C"> C.简单</label>
+                <label><input type="radio" name="q3" value="D"> D.普通</label>
+            </div>
+            <div class="choice-item">
+                <p>4.选出和“意识到”意思接近的词：</p>
+                <label><input type="radio" name="q4" value="A"> A.明白</label>
+                <label><input type="radio" name="q4" value="B"> B.糊涂</label>
+                <label><input type="radio" name="q4" value="C"> C.怀疑</label>
+                <label><input type="radio" name="q4" value="D"> D.忽略</label>
+            </div>
+            <div class="choice-item">
+                <p>5.选出和“局部”意思接近的词：</p>
+                <label><input type="radio" name="q5" value="A"> A.全部</label>
+                <label><input type="radio" name="q5" value="B"> B.部分</label>
+                <label><input type="radio" name="q5" value="C"> C.整体</label>
+                <label><input type="radio" name="q5" value="D"> D.所有</label>
+            </div>
+            <div class="choice-item">
+                <p>6.选出和“连接”意思接近的词：</p>
+                <label><input type="radio" name="q6" value="A"> A.分开</label>
+                <label><input type="radio" name="q6" value="B"> B.接合</label>
+                <label><input type="radio" name="q6" value="C"> C.破坏</label>
+                <label><input type="radio" name="q6" value="D"> D.拆开</label>
+            </div>
+            <div class="choice-item">
+                <p>7.选出和“兴奋”意思接近的词：</p>
+                <label><input type="radio" name="q7" value="A"> A.难过</label>
+                <label><input type="radio" name="q7" value="B"> B.激动</label>
+                <label><input type="radio" name="q7" value="C"> C.平静</label>
+                <label><input type="radio" name="q7" value="D"> D.无聊</label>
+            </div>
+            <div class="choice-item">
+                <p>8.选出和“整体”意思接近的词：</p>
+                <label><input type="radio" name="q8" value="A"> A.局部</label>
+                <label><input type="radio" name="q8" value="B"> B.全部</label>
+                <label><input type="radio" name="q8" value="C"> C.碎片</label>
+                <label><input type="radio" name="q8" value="D"> D.小块</label>
+            </div>
+            <div class="choice-item">
+                <p>9.选出和“培养”意思接近的词：</p>
+                <label><input type="radio" name="q9" value="A"> A.锻炼</label>
+                <label><input type="radio" name="q9" value="B"> B.毁坏</label>
+                <label><input type="radio" name="q9" value="C"> C.放弃</label>
+                <label><input type="radio" name="q9" value="D"> D.浪费</label>
+            </div>
+            <div class="choice-item">
+                <p>10.选出和“规律”意思接近的词：</p>
+                <label><input type="radio" name="q10" value="A"> A.混乱</label>
+                <label><input type="radio" name="q10" value="B"> B.道理</label>
+                <label><input type="radio" name="q10" value="C"> C.想象</label>
+                <label><input type="radio" name="q10" value="D"> D.猜测</label>
+            </div>
+            <div class="exercise-title">二、同义句替换选择（10题）</div>
+            <div class="choice-item">
+                <p>11.解决问题非常近似于科学研究。选出意思相同的句子：</p>
+                <label><input type="radio" name="q11" value="A"> A.解决问题和科学研究完全不一样</label>
+                <label><input type="radio" name="q11" value="B"> B.解决问题跟科学研究很接近</label>
+                <label><input type="radio" name="q11" value="C"> C.做科学研究不需要解决问题</label>
+                <label><input type="radio" name="q11" value="D"> D.解决问题就是科学研究本身</label>
+            </div>
+            <div class="choice-item">
+                <p>12.即使有时我认为这全是白白浪费时间。选出意思相同的句子：</p>
+                <label><input type="radio" name="q12" value="A"> A.就算有时候我觉得这是白白消耗时间</label>
+                <label><input type="radio" name="q12" value="B"> B.我确定这么做不会浪费一点时间</label>
+                <label><input type="radio" name="q12" value="C"> C.这么做一定会得到很好的结果</label>
+                <label><input type="radio" name="q12" value="D"> D.我从来不觉得会浪费时间</label>
+            </div>
+            <div class="choice-item">
+                <p>13.关键是坚持。选出意思相同的句子：</p>
+                <label><input type="radio" name="q13" value="A"> A.最重要的就是不要放弃、坚持下去</label>
+                <label><input type="radio" name="q13" value="B"> B.最重要的是快点放弃</label>
+                <label><input type="radio" name="q13" value="C"> C.坚持一点用处也没有</label>
+                <label><input type="radio" name="q13" value="D"> D.遇到困难就要马上停下</label>
+            </div>
+            <div class="choice-item">
+                <p>14.你找到某一片板，突然意识到这就是一个小时以前所寻找的。选出意思相同的句子：</p>
+                <label><input type="radio" name="q14" value="A"> A.你拿到一块拼板，忽然发觉它正是刚才一直在找的那块</label>
+                <label><input type="radio" name="q14" value="B"> B.这块拼板一小时以后才会出现</label>
+                <label><input type="radio" name="q14" value="C"> C.这块拼板从来没有找过</label>
+                <label><input type="radio" name="q14" value="D"> D.拿到拼板也没有什么用处</label>
+            </div>
+            <div class="choice-item">
+                <p>15.不要试图一下子拼出整幅图案。选出意思相同的句子：</p>
+                <label><input type="radio" name="q15" value="A"> A.不要想着一瞬间把完整图画全部拼好</label>
+                <label><input type="radio" name="q15" value="B"> B.一定要马上拼完整幅图画</label>
+                <label><input type="radio" name="q15" value="C"> C.拼图只可以拼完整的大图</label>
+                <label><input type="radio" name="q15" value="D"> D.拼大图是一件很简单的事</label>
+            </div>
+            <div class="choice-item">
+                <p>16.你先处理局部问题。选出意思相同的句子：</p>
+                <label><input type="radio" name="q16" value="A"> A.你先解决一部分小的问题</label>
+                <label><input type="radio" name="q16" value="B"> B.你要直接解决全部的问题</label>
+                <label><input type="radio" name="q16" value="C"> C.局部问题完全不用管</label>
+                <label><input type="radio" name="q16" value="D"> D.只需要思考，不用处理问题</label>
+            </div>
+            <div class="choice-item">
+                <p>17.这时你的兴奋心情是难以形容的。选出意思相同的句子：</p>
+                <label><input type="radio" name="q17" value="A"> A.这个时候内心十分激动，很难用话说出来</label>
+                <label><input type="radio" name="q17" value="B"> B.这时候心里觉得很难过</label>
+                <label><input type="radio" name="q17" value="C"> C.内心的感受可以简单说清楚</label>
+                <label><input type="radio" name="q17" value="D"> D.这个时候没有特别的感觉</label>
+            </div>
+            <div class="choice-item">
+                <p>18.你既要从整体上考虑问题，也要从局部考虑问题。选出意思相同的句子：</p>
+                <label><input type="radio" name="q18" value="A"> A.思考问题，不但要看全部，也要看各个部分</label>
+                <label><input type="radio" name="q18" value="B"> B.思考问题只需要看整体，不用看局部</label>
+                <label><input type="radio" name="q18" value="C"> C.思考问题只能看局部，不用看整体</label>
+                <label><input type="radio" name="q18" value="D"> D.思考问题不需要看整体和局部</label>
+            </div>
+            <div class="choice-item">
+                <p>19.才能也是一种人们可以培养的才能或经验。选出意思相同的句子：</p>
+                <label><input type="radio" name="q19" value="A"> A.这种本领、经验是能够慢慢学习锻炼得到的</label>
+                <label><input type="radio" name="q19" value="B"> B.本领天生就有，完全不能学习</label>
+                <label><input type="radio" name="q19" value="C"> C.经验对人没有任何用处</label>
+                <label><input type="radio" name="q19" value="D"> D.所有人天生就拥有这种本领</label>
+            </div>
+            <div class="choice-item">
+                <p>20.这种经验在某些方面和科学研究非常类似。选出意思相同的句子：</p>
+                <label><input type="radio" name="q20" value="A"> A.有一些地方，这份经历跟科学研究十分接近</label>
+                <label><input type="radio" name="q20" value="B"> B.这份经历跟科学研究完全没有相同的地方</label>
+                <label><input type="radio" name="q20" value="C"> C.做科学研究一定要玩拼板游戏</label>
+                <label><input type="radio" name="q20" value="D"> D.玩拼板就是完整的科学研究</label>
+            </div>
+            <button class="check-answer-btn" onclick="checkChoice()">核对选择题答案</button>
+            <div id="choiceResult"></div>
+        </div>
+        <!-- 右下：生词 + 语法 -->
+        <div class="box">
+            <h2>生词与语法</h2>
+            <div class="exercise-title">一、生词</div>
+            <div class="vocab-item">
+                <span class="vocab-word">解决 jiě jué</span>：处理问题，把问题处理好。例：我们一起解决这个难题。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">能力 néng lì</span>：做事的本领。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">近似 jìn sì</span>：很接近，差不多。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">拼板玩具 pīn bǎn wán jù</span>：拼图玩具。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">思考 sī kǎo</span>：动脑筋想。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">攻克 gōng kè</span>：努力把困难的问题解决。例：攻克学习上的难关。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">图案 tú àn</span>：图画、图样。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">浪费 làng fèi</span>：白白消耗时间或者物资。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">关键 guān jiàn</span>：最重要的地方。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">意识到 yì shí dào</span>：心里发觉、明白。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">规律 guī lǜ</span>：事物内在的道理。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">局部 jú bù</span>：部分，不是全部。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">连接 lián jiē</span>：互相接在一起。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">兴奋 xīng fèn</span>：内心非常激动、开心。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">整体 zhěng tǐ</span>：全部，完整的方面。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">思想 sī xiǎng</span>：想法、观点。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">培养 péi yǎng</span>：通过学习、练习慢慢得到本领。例：培养自己思考的能力。
+            </div>
+            <div class="exercise-title">二、语法</div>
+            <div class="vocab-item">
+                <span class="grammar-red">1. 即使……也……</span><br>
+                用法：就算发生某种情况，结果也不会改变，表示让步。<br>
+                原文：我一遍又一遍地拼着，即使有时我认为这全是白白浪费时间。<br>
+                例句：即使下雨，我们也要按时上课。
+            </div>
+            <div class="vocab-item">
+                <span class="grammar-red">2. 既是……也…… / 既要……也要……</span><br>
+                用法：两方面都需要、都要考虑。<br>
+                原文：在科学上，你既要从整体上考虑问题，也要从局部考虑问题。<br>
+                例句：我们既要努力学习，也要好好休息。
+            </div>
+            <div class="vocab-item">
+                <span class="grammar-red">3. 一般来说</span><br>
+                用法：通常情况下，大多时候。<br>
+                原文：当你拼的时候，一般来说开始会拼得比较顺利。<br>
+                例句：一般来说，早上的空气很好。
+            </div>
+            <div class="vocab-item">
+                <span class="grammar-red">4. 试图</span><br>
+                用法：努力想去做某事，尝试做。<br>
+                原文：不要试图一下子拼出整幅图案。<br>
+                例句：他试图解开这道难题。
+            </div>
+            <div class="vocab-item">
+                <span class="grammar-red">5. 在某些方面</span><br>
+                用法：有一些地方、有一部分情况。<br>
+                原文：这种经验在某些方面和科学研究非常类似。<br>
+                例句：这两种方法在某些方面是一样的。
+            </div>
+        </div>
+    </div>
+<script>
+//生词点击，手机端点击弹出tip，电脑hover生效
+document.querySelectorAll(".vocab-hover").forEach(el=>{
+    el.onclick = function(e){
+        e.stopPropagation();
+        document.querySelectorAll(".vocab-hover").forEach(x=>{
+            if(x!==this) x.classList.remove("tip-show");
+        })
+        this.classList.toggle("tip-show");
+    }
+})
+document.body.onclick = function(){
+    document.querySelectorAll(".vocab-hover").forEach(x=>x.classList.remove("tip-show"));
+}
+//选择题标准答案
+const choiceAns = {
+    q1:"B",q2:"B",q3:"B",q4:"A",q5:"B",
+    q6:"B",q7:"B",q8:"B",q9:"A",q10:"B",
+    q11:"B",q12:"A",q13:"A",q14:"A",q15:"A",
+    q16:"A",q17:"A",q18:"A",q19:"A",q20:"A"
+};
+function checkChoice(){
+    let score=0;
+    let total=20;
+    for(let key in choiceAns){
+        const sel = document.querySelector(`input[name="${key}"]:checked`);
+        if(sel && sel.value === choiceAns[key]) score++;
+    }
+    document.getElementById("choiceResult").innerText = `选择题：答对${score}/${total}题`;
+}
+//重置全部
+function resetAllAnswers(){
+    document.querySelectorAll('input[type="radio"]').forEach(r=>r.checked=false);
+    document.getElementById("choiceResult").textContent="";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>汉语阅读｜杨振宁 原文+简化对照</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            padding: 20px;
+            background-color: #EAE7E2;
+            line-height: 1.7;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 20px;
+        }
+        .box {
+            background: #F4F1ED;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(140,130,120,0.12);
+        }
+        h2 {
+            text-align: center;
+            color: #5C544F;
+            margin-bottom:18px;
+            border-bottom:1px solid #D9D2CB;
+            padding-bottom:10px;
+            font-size:20px;
+        }
+        .para-item {
+            margin-bottom: 24px;
+        }
+        .para-item p {
+            font-size:16px;
+            color:#4A4541;
+        }
+        .exercise-title{
+            font-size:19px;
+            font-weight:bold;
+            margin:22px 0 12px;
+            color:#5C544F;
+        }
+        .q-item{
+            margin:18px 0;
+            padding:12px;
+            border:1px solid #ddd;
+            border-radius:8px;
+        }
+        .choice-item label{
+            display:block;
+            margin:6px 0;
+            cursor:pointer;
+        }
+        .judge-row{
+            margin:10px 0;
+        }
+        .judge-row label{
+            display:block;
+            margin:6px 0;
+            cursor:pointer;
+            font-size:15px;
+        }
+        .answer-text{
+            margin-top:10px;
+            font-weight:bold;
+        }
+        .check-answer-btn{
+            margin:12px 0 20px;
+            padding:8px 16px;
+            background:#929AA3;
+            color:white;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+        }
+        /* 生词蓝色悬浮 + 点击弹出tip */
+        .vocab-blue {
+            color: #0044bb;
+            font-weight:500;
+            position:relative;
+            cursor:help;
+        }
+        .vocab-blue .tip {
+            visibility:hidden;
+            position:absolute;
+            left:0;
+            bottom:125%;
+            z-index:99;
+            background:#222;
+            color:#fff;
+            padding:6px 10px;
+            border-radius:6px;
+            white-space:nowrap;
+            font-size:13px;
+            opacity:0;
+            transition:opacity 0.2s;
+        }
+        .vocab-blue:hover .tip{
+            visibility:visible;
+            opacity:1;
+        }
+        .vocab-blue.tip-show .tip{
+            visibility:visible;
+            opacity:1;
+        }
+        /* 语法红色 */
+        .grammar-red{
+            color:#b82626;
+            font-weight:500;
+            position:relative;
+            cursor:help;
+        }
+        .grammar-red .tip {
+            visibility:hidden;
+            position:absolute;
+            left:0;
+            bottom:125%;
+            z-index:99;
+            background:#222;
+            color:#fff;
+            padding:6px 10px;
+            border-radius:6px;
+            white-space:nowrap;
+            font-size:13px;
+            opacity:0;
+            transition:opacity 0.2s;
+        }
+        .grammar-red:hover .tip{
+            visibility:visible;
+            opacity:1;
+        }
+        .vocab-item{
+            margin-bottom:14px;
+            color:#4A4541;
+        }
+        .vocab-word{
+            font-weight:bold;
+            color:#0044bb;
+        }
+        .grammar-item{
+            margin-bottom:14px;
+            color:#4A4541;
+        }
+        .grammar-title{
+            font-weight:bold;
+            color:#b82626;
+        }
+        /* 正确答案绿色样式 */
+        .correct-ans{
+            color:#009933;
+            font-weight:bold;
+        }
+        @media(max-width:920px){
+            .grid-container{
+                grid-template-columns:1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-container">
+        <!-- 左上：原文 -->
+        <div class="box">
+            <h2>课文原文｜杨振宁</h2>
+            <div class="para-item">
+                <p>1957年，两位年轻的中国人——杨振宁和李政道共同<span class="vocab-blue">获得<span class="tip">huò dé：得到</span></span>了诺贝尔物理学奖。这是诺贝尔奖第一次<span class="vocab-blue">授予<span class="tip">shòu yǔ：发给、给予（荣誉、奖项）</span></span>华人科学家。</p>
+            </div>
+            <div class="para-item">
+                <p>杨振宁出生于1922年，父亲是美国芝加哥大学的数学博士，回国后曾多年<span class="vocab-blue">任<span class="tip">rèn：担任</span></span>清华大学和西南联合大学数学系主任。杨振宁的童年在合肥<span class="vocab-blue">度过<span class="tip">dù guò：生活、经历（一段时间）</span></span>，后来随父母到了厦门、北京，以后又到了昆明。16岁时杨振宁考进了西南联合大学。当时条件十分<span class="vocab-blue">艰苦<span class="tip">jiān kǔ：困难、条件差</span></span>，可是年轻的杨振宁正是在这种艰苦的条件下努力学习的，为以后的科学研究打下了坚实的基础，同时也确定了今后科学研究的方向。1944年，杨振宁考取了留美公费生。</p>
+            </div>
+            <div class="para-item">
+                <p>1946年春天，杨振宁开始在芝加哥大学学习。在这里，他<span class="vocab-blue">接触<span class="tip">jiē chù：碰到、了解到</span></span>到了物理学中最新的科研成果，得到了多位著名物理学家的帮助和指导。毕业后，他又到著名的普林斯顿研究所学习和工作，并在那里<span class="vocab-blue">待<span class="tip">dāi：停留、住</span></span>了17年。在这期间，他与李政道合作，他们在科学研究中的新发现<span class="vocab-blue">震动<span class="tip">zhèn dòng：引起很大的反响</span></span>了当时物理学界，并因此获得了1957年诺贝尔物理学奖。此后，杨振宁又多次与他人合作，完成了多项重大科研成果。</p>
+            </div>
+            <div class="para-item">
+                <p>杨振宁在几十年的研究工作中，共发表了200多篇高质量的论文，<span class="vocab-blue">涉及<span class="tip">shè jí：关系到、包括</span></span>物理学多个<span class="vocab-blue">领域<span class="tip">lǐng yù：方面、范围</span></span>。这样的成就就是在物理学<span class="vocab-blue">大师<span class="tip">dà shī：水平极高的人</span></span><span class="vocab-blue">级<span class="tip">jí：等级</span></span>的人物中也是少有的。1994年，美国富兰克林学会授予他鲍尔科学成就奖，并指出：“他是可以与牛顿、麦克斯韦和爱因斯坦齐名的世界物理科学大师。”近年来，美国和欧洲许多科学家曾多次<span class="vocab-blue">呼吁<span class="tip">hū yù：公开请求、号召</span></span>应第二次授予杨振宁诺贝尔物理学奖，以<span class="vocab-blue">表彰<span class="tip">biǎo zhāng：公开表扬、奖励</span></span>他对近代物理学的巨大贡献。对此，杨振宁并不在意，他一直将精力放在学术研究和对公众有益的科学<span class="vocab-blue">普及<span class="tip">pǔ jí：让大众都了解、都会</span></span>和社会工作上。他认为，对于人生来说，该<span class="vocab-blue">追求<span class="tip">zhuī qiú：努力去得到</span></span>的是对社会、对人类的贡献。</p>
+            </div>
+            <div class="para-item">
+                <p>杨振宁非常关心自己祖国的科技事业。1971年，他访问新中国，成为<span class="vocab-blue">知名<span class="tip">zhī míng：很有名</span></span>华人学者访问新中国的第一人，这对中美两国的文化交流和相互了解起了很大的促进作用。此后，他更加积极地从多方面支持中国的科研事业，为中国培养了一大批杰出的科研工作者。</p>
+            </div>
+            <div class="para-item">
+                <p>杨振宁对科学毫无<span class="vocab-blue">私心<span class="tip">sī xīn：只为自己打算的想法</span></span>，跟他一起从事研究的人说：“杨振宁对我就像一位父亲……”，“他不仅让我共用一个办公室，还让我<span class="vocab-blue">共享<span class="tip">gòng xiǎng：一起使用、共同享受</span></span>他的思想……”。与一些物理学家不同，杨振宁的重要工作几乎都是与他人<span class="vocab-blue">通力<span class="tip">tōng lì：全力、一起使劲</span></span>合作的结果，这也是他能在多个领域有重大成就的原因。</p>
+            </div>
+        </div>
+        <!-- 右上：简化版本 -->
+        <div class="box">
+            <h2>简化版本</h2>
+            <div class="para-item">
+                <p>1957年，两个年轻的中国人杨振宁和李政道一起得了诺贝尔物理学奖。这是第一次把这个奖给华人科学家。</p>
+            </div>
+            <div class="para-item">
+                <p>杨振宁1922年出生，爸爸在美国芝加哥大学读数学博士，回国以后很多年做清华大学和西南联合大学数学系的主任。杨振宁小时候在合肥生活，后来跟着爸爸妈妈去厦门、北京，再去昆明。16岁他考上了西南联合大学。那时候条件很苦，他还是很努力地学习，这给他以后的科学研究打了很好的基础。1944年，他考上了去美国的公费留学生。</p>
+            </div>
+            <div class="para-item">
+                <p>1946年春天，他开始在芝加哥大学学习，在那里知道了物理学最新的研究成果，也有好几位有名的物理学家帮助他、指导他。毕业以后，他又去很有名的普林斯顿研究所学习和工作，在那里住了17年。这期间他和李政道一起做研究，他们的新发现让当时的物理学界很吃惊，所以他们得了1957年的诺贝尔物理学奖。后来他又跟别人一起做了很多重要的研究。</p>
+            </div>
+            <div class="para-item">
+                <p>几十年里，他一共发表了200多篇很好的论文，物理学的好几个方面都研究过。这样的成绩，在物理学最厉害的人里面也很少。1994年，美国富兰克林学会给了他鲍尔科学成就奖，还说：“他和牛顿、麦克斯韦、爱因斯坦一样有名，是世界物理科学大师。”这几年，美国和欧洲很多科学家多次说，应该再给他一次诺贝尔物理学奖，表扬他对物理学的巨大贡献。对这些说法，杨振宁不太放在心上。他一直把精力放在研究、让大众了解科学和社会工作上。他觉得，人一辈子该追求的是对社会、对人类的贡献。</p>
+            </div>
+            <div class="para-item">
+                <p>杨振宁很关心祖国的科技事业。1971年他访问新中国，是第一个访问新中国的有名华人学者，这帮助中美两国更好地交流和了解。后来他更积极地支持中国的科学研究，为中国培养了很多优秀的科研人员。</p>
+            </div>
+            <div class="para-item">
+                <p>杨振宁做科学没有一点私心。跟他一起做研究的人说：“他对我就像爸爸一样”“他不但让我跟他用一个办公室，还让我用他的想法”。跟一些物理学家不一样，杨振宁重要的工作几乎都是跟别人一起合作做出来的，这也是他能在很多方面有大成就的原因。</p>
+            </div>
+        </div>
+        <!-- 左下：同义替换选择题（20题：前10词语，后10句子） -->
+        <div class="box">
+            <h2>同义替换选择题（20题）</h2>
+            <button class="check-answer-btn" onclick="checkAllSynonym()">✅ 核对全部答案</button>
+            <div id="synonymResult"></div>
+            <p style="margin-bottom:8px;font-weight:bold;">一、词语同义（1‑10）</p>
+            <div class="q-item" data-ans="B">
+                <p>1.两位年轻的中国人共同<span>获得</span>了诺贝尔物理学奖。【获得】意思是？ <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s1" value="A">A.争取</label>
+                    <label><input type="radio" name="s1" value="B">B.得到</label>
+                    <label><input type="radio" name="s1" value="C">C.购买</label>
+                    <label><input type="radio" name="s1" value="D">D.借用</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="A">
+                <p>2.这是诺贝尔奖第一次<span>授予</span>华人科学家。【授予】意思是？ <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s2" value="A">A.发给、给予（奖项、称号）</label>
+                    <label><input type="radio" name="s2" value="B">B.借给</label>
+                    <label><input type="radio" name="s2" value="C">C.卖给</label>
+                    <label><input type="radio" name="s2" value="D">D.通知</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="C">
+                <p>3.杨振宁的童年在合肥<span>度过</span>。【度过】同义？ <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s3" value="A">A.经过</label>
+                    <label><input type="radio" name="s3" value="B">B.旅游</label>
+                    <label><input type="radio" name="s3" value="C">C.生活、过了（一段时间）</label>
+                    <label><input type="radio" name="s3" value="D">D.庆祝</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="B">
+                <p>4.当时条件十分<span>艰苦</span>。【艰苦】同义？ <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s4" value="A">A.安静</label>
+                    <label><input type="radio" name="s4" value="B">B.条件差、很困难</label>
+                    <label><input type="radio" name="s4" value="C">C.热闹</label>
+                    <label><input type="radio" name="s4" value="D">D.舒服</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="D">
+                <p>5.他<span>接触</span>到了物理学中最新的科研成果。【接触】同义？ <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s5" value="A">A.改正</label>
+                    <label><input type="radio" name="s5" value="B">B.怀疑</label>
+                    <label><input type="radio" name="s5" value="C">C.介绍</label>
+                    <label><input type="radio" name="s5" value="D">D.了解到、碰到</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="A">
+                <p>6.他们在科学研究中的新发现<span>震动</span>了当时物理学界。【震动】意思是？ <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s6" value="A">A.引起很大反响，让人非常吃惊</label>
+                    <label><input type="radio" name="s6" value="B">B.房子摇动</label>
+                    <label><input type="radio" name="s6" value="C">C.表示反对</label>
+                    <label><input type="radio" name="s6" value="D">D.慢慢改变</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="C">
+                <p>7.共发表了200多篇高质量的论文，<span>涉及</span>物理学多个领域。【涉及】同义？ <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s7" value="A">A.超过</label>
+                    <label><input type="radio" name="s7" value="B">B.缺少</label>
+                    <label><input type="radio" name="s7" value="C">C.关系到、包括</label>
+                    <label><input type="radio" name="s7" value="D">D.重复</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="B">
+                <p>8.涉及物理学多个<span>领域</span>。【领域】同义？ <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s8" value="A">A.土地</label>
+                    <label><input type="radio" name="s8" value="B">B.方面、范围</label>
+                    <label><input type="radio" name="s8" value="C">C.地区</label>
+                    <label><input type="radio" name="s8" value="D">D.楼层</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="D">
+                <p>9.美国和欧洲许多科学家曾多次<span>呼吁</span>应第二次授予他诺贝尔物理学奖。【呼吁】同义？ <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s9" value="A">A.批评</label>
+                    <label><input type="radio" name="s9" value="B">B.解释</label>
+                    <label><input type="radio" name="s9" value="C">C.怀疑</label>
+                    <label><input type="radio" name="s9" value="D">D.公开请求、号召</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="A">
+                <p>10.以<span>表彰</span>他对近代物理学的巨大贡献。【表彰】同义？ <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s10" value="A">A.公开表扬、奖励</label>
+                    <label><input type="radio" name="s10" value="B">B.提出意见</label>
+                    <label><input type="radio" name="s10" value="C">C.安排工作</label>
+                    <label><input type="radio" name="s10" value="D">D.表示感谢</label>
+                </div>
+            </div>
+            <p style="margin:20px 0 8px;font-weight:bold;">二、句子同义（11‑20）</p>
+            <div class="q-item" data-ans="A">
+                <p>11.这是诺贝尔奖第一次授予华人科学家。选出意思一样的句子： <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s11" value="A">A.在杨振宁和李政道之前，没有华人科学家得过诺贝尔奖。</label>
+                    <label><input type="radio" name="s11" value="B">B.诺贝尔奖只给过华人科学家一次。</label>
+                    <label><input type="radio" name="s11" value="C">C.华人科学家第一次参加诺贝尔奖的评选。</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="B">
+                <p>12.当时条件十分艰苦，可是年轻的杨振宁正是在这种艰苦的条件下努力学习的。选出意思一样的句子： <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s12" value="A">A.因为条件艰苦，所以他没法好好学习。</label>
+                    <label><input type="radio" name="s12" value="B">B.虽然条件很差，他还是非常努力地学习。</label>
+                    <label><input type="radio" name="s12" value="C">C.等条件好了以后，他才开始努力学习。</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="C">
+                <p>13.毕业后，他又到著名的普林斯顿研究所学习和工作，并在那里待了17年。选出意思一样的句子： <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s13" value="A">A.他在普林斯顿只学习了17天。</label>
+                    <label><input type="radio" name="s13" value="B">B.他先工作17年，然后才去普林斯顿学习。</label>
+                    <label><input type="radio" name="s13" value="C">C.毕业以后他去了普林斯顿，在那儿学习、工作一共17年。</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="A">
+                <p>14.他们在科学研究中的新发现震动了当时物理学界。选出意思一样的句子： <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s14" value="A">A.他们的新发现影响很大，让当时的物理学家非常吃惊。</label>
+                    <label><input type="radio" name="s14" value="B">B.他们的新发现被当时的物理学界反对。</label>
+                    <label><input type="radio" name="s14" value="C">C.他们的新发现没有引起别人注意。</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="B">
+                <p>15.这样的成就就是在物理学大师级的人物中也是少有的。选出意思一样的句子： <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s15" value="A">A.这样的成就，每个物理学家都能做到。</label>
+                    <label><input type="radio" name="s15" value="B">B.连最顶尖的物理学家，也很少能有这样的成绩。</label>
+                    <label><input type="radio" name="s15" value="C">C.只有大师级的人物才能有很少的成就。</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="C">
+                <p>16.对此，杨振宁并不在意。选出意思一样的句子： <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s16" value="A">A.杨振宁对这件事有意见。</label>
+                    <label><input type="radio" name="s16" value="B">B.杨振宁听了以后很生气。</label>
+                    <label><input type="radio" name="s16" value="C">C.杨振宁没把这件事放在心上。</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="A">
+                <p>17.他认为，对于人生来说，该追求的是对社会、对人类的贡献。选出意思一样的句子： <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s17" value="A">A.他觉得人活着应该追求的是给社会、给人类做贡献。</label>
+                    <label><input type="radio" name="s17" value="B">B.他觉得人生最重要的是得到更多的奖。</label>
+                    <label><input type="radio" name="s17" value="C">C.他觉得对社会做贡献的人很少。</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="B">
+                <p>18.他访问新中国，成为知名华人学者访问新中国的第一人。选出意思一样的句子： <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s18" value="A">A.他是新中国第一个有名的学者。</label>
+                    <label><input type="radio" name="s18" value="B">B.有名的华人学者里，他是第一个访问新中国的人。</label>
+                    <label><input type="radio" name="s18" value="C">C.他第一次访问新中国的时候还不很有名。</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="C">
+                <p>19.他不仅让我共用一个办公室，还让我共享他的思想。选出意思一样的句子： <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s19" value="A">A.他只让我用办公室，不愿意谈自己的想法。</label>
+                    <label><input type="radio" name="s19" value="B">B.他让我一个人用办公室，还让我自己想问题。</label>
+                    <label><input type="radio" name="s19" value="C">C.他不但跟我用一个办公室，还愿意把他的想法跟我一起用。</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="A">
+                <p>20.杨振宁的重要工作几乎都是与他人通力合作的结果。选出意思一样的句子： <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s20" value="A">A.他重要的工作，差不多都是跟别人一起全力合作做出来的。</label>
+                    <label><input type="radio" name="s20" value="B">B.他重要的工作都是他一个人做的。</label>
+                    <label><input type="radio" name="s20" value="C">C.他很少跟别人一起做研究。</label>
+                </div>
+            </div>
+        </div><!-- 右下：生词 + 语法 -->
+        <div class="box">
+            <h2>生词与语法</h2>
+            <div class="exercise-title">一、生词</div>
+            <div class="vocab-item">
+                <span class="vocab-word">获得 huò dé</span>：(动) 得到。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">授予 shòu yǔ</span>：(动) 发给、给予（奖项、称号）。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">任 rèn</span>：(动) 担任。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">度过 dù guò</span>：(动) 生活、经历（一段时间）。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">艰苦 jiān kǔ</span>：(形) 条件差，很困难。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">接触 jiē chù</span>：(动) 碰到、了解到。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">待 dāi</span>：(动) 停留、住。例：在那里待了17年。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">震动 zhèn dòng</span>：(动) 引起很大的反响。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">涉及 shè jí</span>：(动) 关系到、包括。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">领域 lǐng yù</span>：(名) 方面、范围。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">大师 dà shī</span>：(名) 水平极高的人。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">级 jí</span>：(名) 等级。例：大师级的人物。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">呼吁 hū yù</span>：(动) 公开请求、号召。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">表彰 biǎo zhāng</span>：(动) 公开表扬、奖励。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">普及 pǔ jí</span>：(动) 让大众都了解、都会。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">追求 zhuī qiú</span>：(动) 努力去得到。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">私心 sī xīn</span>：(名) 只为自己打算的想法。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">共享 gòng xiǎng</span>：(动) 一起使用、共同享受。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">通力 tōng lì</span>：(副) 全力，一起使劲。例：通力合作。
+            </div>
+
+            <div class="exercise-title">二、专名</div>
+            <div class="vocab-item">
+                <span class="vocab-word">杨振宁 Yáng Zhènníng</span>：人名。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">李政道 Lǐ Zhèngdào</span>：人名。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">诺贝尔 Nuò bèi ěr</span>：人名（Nobel）。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">普林斯顿 Pǔ lín sī dùn</span>：地名（Princeton）。
+            </div>
+
+            <div class="exercise-title">三、语法</div>
+            <div class="grammar-item">
+                <span class="grammar-title">1. 被授予…… / 被……授予……</span><br>表示得到（奖项、称号）。<br>原文：1994年，美国富兰克林学会授予他鲍尔科学成就奖。
+            </div>
+            <div class="grammar-item">
+                <span class="grammar-title">2. 以……（表目的）</span><br>为了……。<br>原文：应第二次授予杨振宁诺贝尔物理学奖，以表彰他对近代物理学的巨大贡献。
+            </div>
+            <div class="grammar-item">
+                <span class="grammar-title">3. 对于……来说</span><br>从某人、某事的角度看。<br>原文：对于人生来说，该追求的是对社会、对人类的贡献。
+            </div>
+            <div class="grammar-item">
+                <span class="grammar-title">4. 与……不同</span><br>跟……不一样。<br>原文：与一些物理学家不同，杨振宁的重要工作几乎都是与他人通力合作的结果。
+            </div>
+            <div class="grammar-item">
+                <span class="grammar-title">5. 不仅……还……</span><br>表示递进，除了前面，还有后面。<br>原文：他不仅让我共用一个办公室，还让我共享他的思想。
+            </div>
+            <div class="grammar-item">
+                <span class="grammar-title">6. 可以……的</span><br>“可以”表示能力、可能性。<br>原文：他是可以与牛顿、麦克斯韦和爱因斯坦齐名的世界物理科学大师。
+            </div>
+            <div class="grammar-item">
+                <span class="grammar-title">7. 对……起了促进作用</span><br>使某事发展得更好。<br>原文：这对中美两国的文化交流和相互了解起了很大的促进作用。
+            </div>
+            <div class="grammar-item">
+                <span class="grammar-title">8. 几乎都是……</span><br>“几乎”表示差不多、接近全部。<br>原文：他重要的工作几乎都是与他人通力合作的结果。
+            </div>
+        </div>
+    </div>
+<script>
+    //生词点击事件：手机点击弹窗，电脑悬浮；点击空白关闭
+    document.querySelectorAll(".vocab-blue").forEach(el=>{
+        el.onclick = function(e){
+            e.stopPropagation();
+            document.querySelectorAll(".vocab-blue").forEach(other=>{
+                if(other !== this){
+                    other.classList.remove("tip-show");
+                }
+            })
+            this.classList.toggle("tip-show");
+        }
+    })
+    document.body.onclick = function(){
+        document.querySelectorAll(".vocab-blue").forEach(el=>{
+            el.classList.remove("tip-show");
+        })
+    }
+
+    //同义题答案字典
+    const synAns = {
+        s1:"B",s2:"A",s3:"C",s4:"B",s5:"D",
+        s6:"A",s7:"C",s8:"B",s9:"D",s10:"A",
+        s11:"A",s12:"B",s13:"C",s14:"A",s15:"B",
+        s16:"C",s17:"A",s18:"B",s19:"C",s20:"A"
+    }
+    function checkAllSynonym(){
+        let score=0;
+        let total=20;
+        document.querySelectorAll(".ans-hint").forEach(el=>el.innerHTML="");
+        for(let key in synAns){
+            const qItem = document.querySelector(`input[name="${key}"]`).closest(".q-item");
+            const hintDom = qItem.querySelector(".ans-hint");
+            const selected = document.querySelector(`input[name="${key}"]:checked`);
+            if(selected && selected.value === synAns[key]){
+                score++;
+                hintDom.innerHTML = `<span class="correct-ans">✅正确</span>`;
+            }else{
+                hintDom.innerHTML = `<span class="correct-ans">✅正确答案：${synAns[key]}</span>`;
+            }
+        }
+        document.getElementById("synonymResult").innerText = `✅ 同义选择题结果：答对${score}/${total}题`;
+    }
+</script>
+</body>
+</html>

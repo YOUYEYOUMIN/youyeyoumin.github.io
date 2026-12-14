@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ZZ206‑EX</title>
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, sans-serif;
+    }
+    body {
+        background-color: #f7f9fc;
+        padding: 24px 16px;
+    }
+    h1 {
+        text-align: center;
+        color: #002b5c;
+        margin-bottom: 28px;
+        font-size: clamp(22px, 4vw, 28px);
+    }
+    .wrap {
+        max-width: 620px;
+        margin: 0 auto;
+    }
+    .flashcard {
+        background: #ffffff;
+        border-radius: 20px;
+        min-height: 540px;
+        padding: 32px 20px;
+        box-shadow: 0 4px 14px rgba(0, 43, 92, 0.12);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    .flashcard:hover {
+        box-shadow: 0 6px 20px rgba(0, 43, 92, 0.18);
+    }
+    .front-text {
+        font-size: clamp(44px, 11vw, 64px);
+        font-weight: bold;
+        color: #002b5c;
+        text-align: center;
+        line-height: 1.9;
+    }
+    .back-text {
+        font-size: clamp(20px, 3.5vw, 24px);
+        color: #002b5c;
+        line-height: 2.0;
+        display: none;
+        width: 100%;
+        text-align: center;
+    }
+    .back-inner {
+        width: 100%;
+        max-width: 520px;
+        margin: 0 auto;
+        text-align: left;
+    }
+    .back-row {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+    .card-img {
+        width: min(220px, 70vw);
+        height: 160px;
+        object-fit: cover;
+        border-radius: 10px;
+        background-color: #eef2f7;
+    }
+    .text-part {
+        flex: 1;
+        min-width: 200px;
+    }
+    .text-part p {
+        margin: 4px 0;
+    }
+    .sentence-line {
+        width: 100%;
+        margin-top: 14px;
+        text-align: center;
+    }
+    .btn-group {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        margin-top: 26px;
+        flex-wrap: wrap;
+    }
+    button {
+        padding: 12px 24px;
+        border: none;
+        border-radius: 10px;
+        background: #002b5c;
+        color: #ffffff;
+        font-size: clamp(16px, 3vw, 20px);
+        cursor: pointer;
+    }
+    button:hover {
+        opacity: 0.85;
+    }
+    .page-info {
+        text-align: center;
+        margin-top: 16px;
+        color: #002b5c;
+        font-size: clamp(16px, 3vw, 20px);
+    }
+</style>
+</head>
+<body>
+<h1>ZZ206‑EX 生词+短语+例句</h1>
+<div class="wrap">
+    <div class="flashcard" id="card">
+        <div class="front-text" id="front">超市</div>
+        <div class="back-text" id="back"></div>
+    </div>
+    <div class="page-info">
+        <span id="current">1</span> / <span id="total">0</span>
+    </div>
+    <div class="btn-group">
+        <button id="prev">上一张</button>
+        <button id="next">下一张</button>
+        <button id="shuffle">随机洗牌</button>
+    </div>
+</div>
+<script>
+    const cardList = [
+    {
+        "front": "超市",
+        "img": "./ZZ206/chaoshi.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/chaoshi.jpg\" alt=\"超市\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>chāoshì（名词）</p><p>〔定中〕大型超市</p>\n<p>〔动宾〕逛超市</p>\n<p>〔主谓〕超市开业</p></div></div><div class=\"sentence-line\">例句：周末我和妈妈一起去逛超市。</div></div>"
+    },
+    {
+        "front": "建",
+        "img": "./ZZ206/jian.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/jian.jpg\" alt=\"建\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>jiàn（动词）</p><p>〔动宾〕建房子</p>\n<p>〔定中〕新建学校</p>\n<p>〔中补〕建起来</p></div></div><div class=\"sentence-line\">例句：这里要建一座新的图书馆。</div></div>"
+    },
+    {
+        "front": "商人",
+        "img": "./ZZ206/shangren.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/shangren.jpg\" alt=\"商人\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>shāngrén（名词）</p><p>〔定中〕本地商人</p>\n<p>〔主谓〕商人做生意</p>\n<p>〔定中〕诚实的商人</p></div></div><div class=\"sentence-line\">例句：这位商人经常帮助有困难的人。</div></div>"
+    },
+    {
+        "front": "优势",
+        "img": "./ZZ206/youshi.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/youshi.jpg\" alt=\"优势\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>yōushì（名词）</p><p>〔定中〕很大的优势</p>\n<p>〔动宾〕发挥优势</p>\n<p>〔主谓〕优势明显</p></div></div><div class=\"sentence-line\">例句：速度快是他最大的优势。</div></div>"
+    },
+    {
+        "front": "批发",
+        "img": "./ZZ206/pifa.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/pifa.jpg\" alt=\"批发\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>pīfā（动词）</p><p>〔动宾〕批发水果</p>\n<p>〔定中〕批发价格</p>\n<p>〔状中〕大量批发</p></div></div><div class=\"sentence-line\">例句：这家商店从外地批发很多日用品。</div></div>"
+    },
+    {
+        "front": "奇迹",
+        "img": "./ZZ206/qiji.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/qiji.jpg\" alt=\"奇迹\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>qíjì（名词）</p><p>〔定中〕伟大的奇迹</p>\n<p>〔动宾〕创造奇迹</p>\n<p>〔主谓〕奇迹出现</p></div></div><div class=\"sentence-line\">例句：大家一起努力，创造了这个奇迹。</div></div>"
+    },
+    {
+        "front": "之",
+        "img": "./ZZ206/zhi.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/zhi.jpg\" alt=\"之\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>zhī（助词）</p><p>〔定中〕十分之一</p>\n<p>〔定中〕原因之一</p></div></div><div class=\"sentence-line\">例句：这次失败的原因之一，是准备得不够充分。</div></div>"
+    },
+    {
+        "front": "所谓",
+        "img": "./ZZ206/suowei.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/suowei.jpg\" alt=\"所谓\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>suǒwèi（形容词）</p><p>〔定中〕所谓的道理</p>\n<p>〔状中〕所谓就是</p>\n<p>〔定中〕所谓的故事</p></div></div><div class=\"sentence-line\">例句：这就是大家所谓的幸福生活。</div></div>"
+    },
+    {
+        "front": "担子",
+        "img": "./ZZ206/danzi.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/danzi.jpg\" alt=\"担子\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>dànzi（名词）</p><p>〔定中〕沉重的担子</p>\n<p>〔动宾〕挑担子</p>\n<p>〔主谓〕担子很重</p></div></div><div class=\"sentence-line\">例句：父亲肩上的担子越来越重。</div></div>"
+    },
+    {
+        "front": "【练习一：1‑9】<br><br>①周末我和妈妈一起去逛____。<br><br>②这里要____一座新的图书馆。<br><br>③这位____经常帮助有困难的人。<br><br>④速度快是他最大的____。<br><br>⑤这家商店从外地____很多日用品。<br><br>⑥大家一起努力，创造了这个____。<br><br>⑦这次失败的____一，是准备得不够充分。<br><br>⑧这就是大家____的幸福生活。<br><br>⑨父亲肩上的____越来越重。",
+        "back": "【答案】<br><br>①周末我和妈妈一起去逛<strong>超市</strong>。<br><br>②这里要<strong>建</strong>一座新的图书馆。<br><br>③这位<strong>商人</strong>经常帮助有困难的人。<br><br>④速度快是他最大的<strong>优势</strong>。<br><br>⑤这家商店从外地<strong>批发</strong>很多日用品。<br><br>⑥大家一起努力，创造了这个<strong>奇迹</strong>。<br><br>⑦这次失败的<strong>原因之</strong>一，是准备得不够充分。<br><br>⑧这就是大家<strong>所谓</strong>的幸福生活。<br><br>⑨父亲肩上的<strong>担子</strong>越来越重。"
+    },
+    {
+        "front": "肥料",
+        "img": "./ZZ206/feiliao.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/feiliao.jpg\" alt=\"肥料\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>féiliào（名词）</p><p>〔定中〕农家肥料</p><p>〔动宾〕施肥料</p><p>〔主谓〕肥料充足</p></div></div><div class=\"sentence-line\">例句：给庄稼用上肥料，庄稼会长得更好。</div></div>"
+    },
+    {
+        "front": "普及",
+        "img": "./ZZ206/puji.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/puji.jpg\" alt=\"普及\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>pǔjí（动词）</p><p>〔动宾〕普及知识</p><p>〔状中〕逐渐普及</p><p>〔主谓〕电脑普及</p></div></div><div class=\"sentence-line\">例句：这些年，手机在农村也逐渐普及了。</div></div>"
+    },
+    {
+        "front": "亩",
+        "img": "./ZZ206/mu.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/mu.jpg\" alt=\"亩\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>mǔ（量词）</p><p>〔数量〕一亩地</p><p>〔数量〕十亩田</p><p>〔数量〕几亩菜园</p></div></div><div class=\"sentence-line\">例句：他家有五亩地，全部种上了玉米。</div></div>"
+    },
+    {
+        "front": "只能",
+        "img": "./ZZ206/zhineng.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/zhineng.jpg\" alt=\"只能\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>zhǐ néng（能愿动词）</p><p>〔状中〕只能看见</p><p>〔状中〕只能走路</p><p>〔状中〕只能放弃</p></div></div><div class=\"sentence-line\">例句：没有车票，我们只能坐汽车回家。</div></div>"
+    },
+    {
+        "front": "守",
+        "img": "./ZZ206/shou.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/shou.jpg\" alt=\"守\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>shǒu（动词）</p><p>〔动宾〕守家门</p><p>〔动宾〕守规矩</p><p>〔中补〕守在身边</p></div></div><div class=\"sentence-line\">例句：老人留在家里守着房子。</div></div>"
+    },
+    {
+        "front": "本地",
+        "img": "./ZZ206/bendi.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/bendi.jpg\" alt=\"本地\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>běndì（名词）</p><p>〔定中〕本地人</p><p>〔定中〕本地特产</p><p>〔主谓〕本地生产</p></div></div><div class=\"sentence-line\">例句：这些水果都是本地出产的，又新鲜又便宜。</div></div>"
+    },
+    {
+        "front": "甘蔗",
+        "img": "./ZZ206/ganzhe.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/ganzhe.jpg\" alt=\"甘蔗\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>gānzhe（名词）</p><p>〔定中〕甜甘蔗</p><p>〔动宾〕砍甘蔗</p><p>〔定中〕甘蔗地</p></div></div><div class=\"sentence-line\">例句：南方很多地方都种甘蔗。</div></div>"
+    },
+    {
+        "front": "户",
+        "img": "./ZZ206/hu.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/hu.jpg\" alt=\"户\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>hù（名词）</p><p>〔数量〕一户人家</p><p>〔定中〕住户</p><p>〔定中〕家家户户的房子</p></div></div><div class=\"sentence-line\">例句：这个小村子一共只有二十多户人家。</div></div>"
+    },
+    {
+        "front": "流动",
+        "img": "./ZZ206/liudong.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/liudong.jpg\" alt=\"流动\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>liúdòng（动词）</p><p>〔主谓〕河水流动</p><p>〔定中〕流动人员</p><p>〔状中〕四处流动</p></div></div><div class=\"sentence-line\">例句：河里的水不停地流动。</div></div>"
+    },
+    {
+        "front": "【练习二：10‑18】<br><br>①给庄稼用上____，庄稼会长得更好。<br><br>②这些年，手机在农村也逐渐____了。<br><br>③他家有五____地，全部种上了玉米。<br><br>④没有车票，我们____坐汽车回家。<br><br>⑤老人留在家里____着房子。<br><br>⑥这些水果都是____出产的，又新鲜又便宜。<br><br>⑦南方很多地方都种____。<br><br>⑧这个小村子一共只有二十多____人家。<br><br>⑨河里的水不停地____。",
+        "back": "【答案】<br><br>①给庄稼用上<strong>肥料</strong>，庄稼会长得更好。<br><br>②这些年，手机在农村也逐渐<strong>普及</strong>了。<br><br>③他家有五<strong>亩</strong>地，全部种上了玉米。<br><br>④没有车票，我们<strong>只能</strong>坐汽车回家。<br><br>⑤老人留在家里<strong>守</strong>着房子。<br><br>⑥这些水果都是<strong>本地</strong>出产的，又新鲜又便宜。<br><br>⑦南方很多地方都种<strong>甘蔗</strong>。<br><br>⑧这个小村子一共只有二十多<strong>户</strong>人家。<br><br>⑨河里的水不停地<strong>流动</strong>。"
+    },
+    {
+        "front": "末",
+        "img": "./ZZ206/mo.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/mo.jpg\" alt=\"末\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>mò（名词）</p><p>〔定中〕年末</p><p>〔定中〕月末</p><p>〔定中〕末尾</p></div></div><div class=\"sentence-line\">例句：这个月末我们就要放假了。</div></div>"
+    },
+    {
+        "front": "沉重",
+        "img": "./ZZ206/chenzhong.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/chenzhong.jpg\" alt=\"沉重\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>chénzhòng（形容词）</p><p>〔定中〕沉重的箱子</p><p>〔中补〕变得沉重</p><p>〔定中〕沉重的心情</p></div></div><div class=\"sentence-line\">例句：这个箱子十分沉重，我搬不动。</div></div>"
+    },
+    {
+        "front": "遭受",
+        "img": "./ZZ206/zaoshou.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/zaoshou.jpg\" alt=\"遭受\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>zāoshòu（动词）</p><p>〔动宾〕遭受损失</p><p>〔动宾〕遭受打击</p><p>〔状中〕意外遭受</p></div></div><div class=\"sentence-line\">例句：这场大雨让农民遭受了不小的损失。</div></div>"
+    },
+    {
+        "front": "一心",
+        "img": "./ZZ206/yixin.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/yixin.jpg\" alt=\"一心\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>yìxīn（副词）</p><p>〔状中〕一心学习</p><p>〔状中〕一心为别人</p><p>〔联合〕一心一意</p></div></div><div class=\"sentence-line\">例句：他一心想把孩子送到好学校读书。</div></div>"
+    },
+    {
+        "front": "把",
+        "img": "./ZZ206/ba.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/ba.jpg\" alt=\"把\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>bǎ（量词/介词）</p><p>〔数量〕一把椅子</p><p>〔数量〕一把米</p><p>〔介宾〕把门关好</p></div></div><div class=\"sentence-line\">例句：请把书本放到桌子上面。</div></div>"
+    },
+    {
+        "front": "担",
+        "img": "./ZZ206/dan.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/dan.jpg\" alt=\"担\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>dàn（量词）</p><p>〔数量〕一担水</p><p>〔数量〕两担柴</p><p>〔动宾〕挑一担米</p></div></div><div class=\"sentence-line\">例句：车夫挑着一担青菜，往城里走去。</div></div>"
+    },
+    {
+        "front": "独自",
+        "img": "./ZZ206/duzi.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/duzi.jpg\" alt=\"独自\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>dúzì（副词）</p><p>〔状中〕独自出门</p><p>〔状中〕独自生活</p><p>〔状中〕独自完成</p></div></div><div class=\"sentence-line\">例句：他独自一个人去外地打工。</div></div>"
+    },
+    {
+        "front": "赚",
+        "img": "./ZZ206/zhuan.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/zhuan.jpg\" alt=\"赚\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>zhuàn（动词）</p><p>〔动宾〕赚钱</p><p>〔动宾〕赚工钱</p><p>〔中补〕赚得多</p></div></div><div class=\"sentence-line\">例句：他辛苦工作，赚了不少钱。</div></div>"
+    },
+    {
+        "front": "以便",
+        "img": "./ZZ206/yibian.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/yibian.jpg\" alt=\"以便\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>yǐbiàn（连词）</p><p>以便检查</p><p>以便通知大家</p><p>以便联系</p></div></div><div class=\"sentence-line\">例句：请留下电话号码，以便我们随时联系。</div></div>"
+    },
+    {
+        "front": "【练习三：19‑27】<br><br>①这个____我们就要放假了。<br><br>②这个箱子十分____，我搬不动。<br><br>③这场大雨让农民____了不小的损失。<br><br>④他____想把孩子送到好学校读书。<br><br>⑤请____书本放到桌子上面。<br><br>⑥车夫挑着一____青菜，往城里走去。<br><br>⑦他____一个人去外地打工。<br><br>⑧他辛苦工作，____了不少钱。<br><br>⑨请留下电话号码，____我们随时联系。",
+        "back": "【答案】<br><br>①这个<strong>末</strong>月我们就要放假了。<br><br>②这个箱子十分<strong>沉重</strong>，我搬不动。<br><br>③这场大雨让农民<strong>遭受</strong>了不小的损失。<br><br>④他<strong>一心</strong>想把孩子送到好学校读书。<br><br>⑤请<strong>把</strong>书本放到桌子上面。<br><br>⑥车夫挑着一<strong>担</strong>青菜，往城里走去。<br><br>⑦他<strong>独自</strong>一个人去外地打工。<br><br>⑧他辛苦工作，<strong>赚</strong>了不少钱。<br><br>⑨请留下电话号码，<strong>以便</strong>我们随时联系。"
+    },
+    {
+        "front": "疙瘩",
+        "img": "./ZZ206/geda.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/geda.jpg\" alt=\"疙瘩\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>gēda（名词）</p><p>〔定中〕手上的疙瘩</p><p>〔动宾〕起疙瘩</p><p>〔定中〕小疙瘩</p></div></div><div class=\"sentence-line\">例句：他手上起了一个小疙瘩。</div></div>"
+    },
+    {
+        "front": "信念",
+        "img": "./ZZ206/xinnian.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/xinnian.jpg\" alt=\"信念\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>xìnniàn（名词）</p><p>〔定中〕坚定的信念</p><p>〔动宾〕拥有信念</p><p>〔主谓〕信念不变</p></div></div><div class=\"sentence-line\">例句：凭着心中的信念，他坚持到了最后。</div></div>"
+    },
+    {
+        "front": "团聚",
+        "img": "./ZZ206/tuanju.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/tuanju.jpg\" alt=\"团聚\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>tuánjù（动词）</p><p>〔状中〕全家团聚</p><p>〔定中〕团聚的时刻</p><p>〔中补〕团聚在一起</p></div></div><div class=\"sentence-line\">例句：春节家人可以团聚在一起。</div></div>"
+    },
+    {
+        "front": "绝",
+        "img": "./ZZ206/jue.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/jue.jpg\" alt=\"绝\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>jué（副词）</p><p>〔状中〕绝不放弃</p><p>〔状中〕绝不同意</p><p>〔状中〕绝不可能</p></div></div><div class=\"sentence-line\">例句：我绝不做伤害别人的事情。</div></div>"
+    },
+    {
+        "front": "吃苦",
+        "img": "./ZZ206/chiku.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/chiku.jpg\" alt=\"吃苦\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>chī kǔ（动词）</p><p>〔动宾〕吃苦</p><p>〔状中〕不怕吃苦</p><p>〔主谓〕年轻人吃苦</p></div></div><div class=\"sentence-line\">例句：他从小吃苦惯了，什么活儿都能干。</div></div>"
+    },
+    {
+        "front": "挣",
+        "img": "./ZZ206/zheng.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/zheng.jpg\" alt=\"挣\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>zhèng（动词）</p><p>〔动宾〕挣工资</p><p>〔动宾〕挣生活费</p><p>〔中补〕挣得多</p></div></div><div class=\"sentence-line\">例句：他靠打工挣生活费。</div></div>"
+    },
+    {
+        "front": "准确",
+        "img": "./ZZ206/zhunque.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/zhunque.jpg\" alt=\"准确\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>zhǔnquè（形容词）</p><p>〔定中〕准确的消息</p><p>〔中补〕回答得准确</p><p>〔状中〕准确判断</p></div></div><div class=\"sentence-line\">例句：请给出一个准确的答案。</div></div>"
+    },
+    {
+        "front": "废品",
+        "img": "./ZZ206/feipin.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/feipin.jpg\" alt=\"废品\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>fèipǐn（名词）</p><p>〔定中〕废旧废品</p><p>〔动宾〕回收废品</p><p>〔主谓〕废品很多</p></div></div><div class=\"sentence-line\">例句：我们可以把废品回收再利用。</div></div>"
+    },
+    {
+        "front": "竟",
+        "img": "./ZZ206/jing.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/jing.jpg\" alt=\"竟\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>jìng（副词）</p><p>〔状中〕竟然忘记</p><p>〔状中〕竟会发生</p><p>〔状中〕竟不知道</p></div></div><div class=\"sentence-line\">例句：这么简单的题目，他竟做错了。</div></div>"
+    },
+    {
+        "front": "【练习四：28‑36】<br><br>①他手上起了一个小____。<br><br>②凭着心中的____，他坚持到了最后。<br><br>③春节家人可以____在一起。<br><br>④我____不做伤害别人的事情。<br><br>⑤他从小____惯了，什么活儿都能干。<br><br>⑥他靠打工____生活费。<br><br>⑦请给出一个____的答案。<br><br>⑧我们可以把____回收再利用。<br><br>⑨这么简单的题目，他____做错了。",
+        "back": "【答案】<br><br>①他手上起了一个小<strong>疙瘩</strong>。<br><br>②凭着心中的<strong>信念</strong>，他坚持到了最后。<br><br>③春节家人可以<strong>团聚</strong>在一起。<br><br>④我<strong>绝</strong>不做伤害别人的事情。<br><br>⑤他从小<strong>吃苦</strong>惯了，什么活儿都能干。<br><br>⑥他靠打工<strong>挣</strong>生活费。<br><br>⑦请给出一个<strong>准确</strong>的答案。<br><br>⑧我们可以把<strong>废品</strong>回收再利用。<br><br>⑨这么简单的题目，他<strong>竟</strong>做错了。"
+    },
+    {
+        "front": "依据",
+        "img": "./ZZ206/yiju.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/yiju.jpg\" alt=\"依据\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>yījù（介词/名词）</p><p>〔动宾〕依据事实</p><p>〔定中〕重要的依据</p><p>〔介宾〕依据规定</p></div></div><div class=\"sentence-line\">例句：我们要依据事实做出判断。</div></div>"
+    },
+    {
+        "front": "经营",
+        "img": "./ZZ206/jingying.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/jingying.jpg\" alt=\"经营\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>jīngyíng（动词）</p><p>〔动宾〕经营店铺</p><p>〔联合〕经营管理</p><p>〔主谓〕经营不善</p></div></div><div class=\"sentence-line\">例句：这家中餐馆是由一对夫妻经营的。</div></div>"
+    },
+    {
+        "front": "资金",
+        "img": "./ZZ206/zijin.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/zijin.jpg\" alt=\"资金\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>zījīn（名词）</p><p>〔定中〕足够的资金</p><p>〔动宾〕投入资金</p><p>〔主谓〕资金充足</p></div></div><div class=\"sentence-line\">例句：开办工厂需要很多资金。</div></div>"
+    },
+    {
+        "front": "种类",
+        "img": "./ZZ206/zhonglei.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/zhonglei.jpg\" alt=\"种类\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>zhǒnglèi（名词）</p><p>〔定中〕各种种类</p><p>〔主谓〕种类繁多</p><p>〔动宾〕区分种类</p></div></div><div class=\"sentence-line\">例句：超市里蔬菜的种类很多，顾客可以慢慢挑选。</div></div>"
+    },
+    {
+        "front": "随着",
+        "img": "./ZZ206/suizhe.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/suizhe.jpg\" alt=\"随着\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>suí zhe（介词）</p><p>〔介宾〕随着发展</p><p>〔介宾〕随着时间</p><p>〔介宾〕随着季节</p></div></div><div class=\"sentence-line\">例句：随着生活水平提高，大家的日子越来越好。</div></div>"
+    },
+    {
+        "front": "摊",
+        "img": "./ZZ206/tan.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/tan.jpg\" alt=\"摊\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>tān（名词）</p><p>〔定中〕水果摊</p><p>〔动宾〕摆地摊</p><p>〔定中〕小摊子</p></div></div><div class=\"sentence-line\">例句：路边有一个卖水果的摊。</div></div>"
+    },
+    {
+        "front": "聚集",
+        "img": "./ZZ206/juji.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/juji.jpg\" alt=\"聚集\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>jùjí（动词）</p><p>〔主谓〕人们聚集</p><p>〔中补〕聚集在一起</p><p>〔状中〕迅速聚集</p></div></div><div class=\"sentence-line\">例句：很多人聚集在广场上。</div></div>"
+    },
+    {
+        "front": "整",
+        "img": "./ZZ206/zheng.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/zheng.jpg\" alt=\"整\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>zhěng（形容词）</p><p>〔定中〕一整天</p><p>〔定中〕整个城市</p><p>整整齐齐</p></div></div><div class=\"sentence-line\">例句：他用整整一个上午把房间收拾干净。</div></div>"
+    },
+    {
+        "front": "天下",
+        "img": "./ZZ206/tianxia.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/tianxia.jpg\" alt=\"天下\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>tiānxià（名词）</p><p>〔定中〕天下大事</p><p>〔动宾〕走遍天下</p><p>〔主谓〕天下太平</p></div></div><div class=\"sentence-line\">例句：都说天下没有不散的宴席，离别也是难免的。</div></div>"
+    },
+    {
+        "front": "【练习五：37‑45】<br><br>①我们要____事实做出判断。<br><br>②这家中餐馆是由一对夫妻____的。<br><br>③开办工厂需要很多____。<br><br>④超市里蔬菜的____很多，顾客可以慢慢挑选。<br><br>⑤____生活水平提高，大家的日子越来越好。<br><br>⑥路边有一个卖水果的____。<br><br>⑦很多人____在广场上。<br><br>⑧他用____一个上午把房间收拾干净。<br><br>⑨都说____没有不散的宴席，离别也是难免的。",
+        "back": "【答案】<br><br>①我们要<strong>依据</strong>事实做出判断。<br><br>②这家中餐馆是由一对夫妻<strong>经营</strong>的。<br><br>③开办工厂需要很多<strong>资金</strong>。<br><br>④超市里蔬菜的<strong>种类</strong>很多，顾客可以慢慢挑选。<br><br>⑤<strong>随着</strong>生活水平提高，大家的日子越来越好。<br><br>⑥路边有一个卖水果的<strong>摊</strong>。<br><br>⑦很多人<strong>聚集</strong>在广场上。<br><br>⑧他用<strong>整</strong>一个上午把房间收拾干净。<br><br>⑨都说<strong>天下</strong>没有不散的宴席，离别也是难免的。"
+    },
+    {
+        "front": "唯一",
+        "img": "./ZZ206/weiyi.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/weiyi.jpg\" alt=\"唯一\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>wéiyī（形容词）</p><p>〔定中〕唯一的机会</p><p>〔定中〕唯一办法</p><p>〔主谓〕唯一就是</p></div></div><div class=\"sentence-line\">例句：这是我们唯一的机会。</div></div>"
+    },
+    {
+        "front": "额",
+        "img": "./ZZ206/e.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/e.jpg\" alt=\"额\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>é（名词）</p><p>额头</p><p>〔定中〕总额</p><p>〔动宾〕控制名额</p></div></div><div class=\"sentence-line\">例句：报名的人数超过了规定的名额。</div></div>"
+    },
+    {
+        "front": "盏",
+        "img": "./ZZ206/zhan.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/zhan.jpg\" alt=\"盏\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>zhǎn（量词）</p><p>〔数量〕一盏灯</p><p>〔数量〕一盏台灯</p><p>〔数量〕几盏路灯</p></div></div><div class=\"sentence-line\">例句：屋子里亮着一盏灯。</div></div>"
+    },
+    {
+        "front": "追求",
+        "img": "./ZZ206/zhuiqiu.jpg",
+        "back": "<div class=\"back-inner\"><div class=\"back-row\"><img class=\"card-img\" src=\"./ZZ206/zhuiqiu.jpg\" alt=\"追求\" onerror=\"this.style.display='none'\"><div class=\"text-part\"><p>zhuīqiú（动词）</p><p>〔动宾〕追求理想</p><p>〔动宾〕追求幸福</p><p>〔状中〕努力追求</p></div></div><div class=\"sentence-line\">例句：每个人都应该追求自己的理想。</div></div>"
+    },
+    {
+        "front": "【练习六：46‑49】<br><br>①这是我们____的机会。<br><br>②报名的人数超过了规定的名____。<br><br>③屋子里亮着一____灯。<br><br>④每个人都应该____自己的理想。",
+        "back": "【答案】<br><br>①这是我们<strong>唯一</strong>的机会。<br><br>②报名的人数超过了规定的名<strong>额</strong>。<br><br>③屋子里亮着一<strong>盏</strong>灯。<br><br>④每个人都应该<strong>追求</strong>自己的理想。"
+    }
+];
+    let currentIndex = 0;
+    let isShowBack = false;
+    let cards = [...cardList];
+    const frontDom = document.getElementById("front");
+    const backDom = document.getElementById("back");
+    const cardDom = document.getElementById("card");
+    const currentPage = document.getElementById("current");
+    const totalPage = document.getElementById("total");
+    totalPage.innerText = cards.length;
+    function renderCard() {
+        const item = cards[currentIndex];
+        frontDom.innerHTML = item.front;
+        backDom.innerHTML = item.back;
+        if(String(item.front).includes("【练习")){
+            frontDom.style.fontSize = "clamp(20px,3.5vw,24px)";
+        }else{
+            frontDom.style.fontSize = "clamp(44px, 11vw, 64px)";
+        }
+        if (isShowBack) {
+            frontDom.style.display = "none";
+            backDom.style.display = "block";
+        } else {
+            frontDom.style.display = "block";
+            backDom.style.display = "none";
+        }
+        currentPage.innerText = currentIndex + 1;
+    }
+    cardDom.addEventListener("click", () => {
+        isShowBack = !isShowBack;
+        renderCard();
+    });
+    document.getElementById("prev").addEventListener("click", () => {
+        if (currentIndex > 0) {
+            currentIndex--;
+            isShowBack = false;
+            renderCard();
+        }
+    });
+    document.getElementById("next").addEventListener("click", () => {
+        if (currentIndex < cards.length - 1) {
+            currentIndex++;
+            isShowBack = false;
+            renderCard();
+        }
+    });
+    document.getElementById("shuffle").addEventListener("click", () => {
+        for (let i = cards.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [cards[i], cards[j]] = [cards[j], cards[i]];
+        }
+        currentIndex = 0;
+        isShowBack = false;
+        renderCard();
+    });
+    renderCard();
+</script>
+</body>
+</html>

@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSK阅读｜汉字专题（3-6级）</title>
+<style>
+:root{
+  --m-bg:#eef1f4;
+  --m-card:#ffffff;
+  --m-line:#d7dee4;
+  --m-tab-inactive:#c9d3dc;
+  --m-tab-active:#5f7a92;
+  --m-art-inactive:#e3e9ef;
+  --m-art-active:#7f97ad;
+  --m-text:#2f3a44;
+  --m-sub:#5c6b78;
+  --m-question-bg:#f4f7fa;
+  --m-opt-border:#b9c4ce;
+  --m-opt-selected:#c9d8e6;
+  --blue-word:#3f6ea5;
+  --red-grammar:#b04a4a;
+  --green-right:#3f8f5a;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Microsoft Yahei",sans-serif;}
+body{
+  background:var(--m-bg);
+  color:var(--m-text);
+  padding:14px;
+}
+.level-tabs{
+  display:flex;
+  gap:4px;
+  margin-bottom:10px;
+  flex-wrap:wrap;
+}
+.tab-lv{
+  padding:9px 16px;
+  border:none;
+  border-radius:8px;
+  background:var(--m-tab-inactive);
+  color:#222;
+  cursor:pointer;
+  font-size:16px;
+}
+.tab-lv.active{
+  background:var(--m-tab-active);
+  color:#fff;
+}
+.art-tabs{
+  display:flex;
+  gap:4px;
+  margin-bottom:14px;
+  flex-wrap:wrap;
+}
+.tab-art{
+  padding:7px 13px;
+  border:none;
+  border-radius:6px;
+  background:var(--m-art-inactive);
+  color:var(--m-text);
+  cursor:pointer;
+}
+.tab-art.active{
+  background:var(--m-art-active);
+  color:#fff;
+}
+.container{
+  display:grid;
+  grid-template-columns:1fr 0.7fr;
+  gap:16px;
+  height:calc(100vh - 160px);
+}
+.panel-left,.panel-right{
+  background:var(--m-card);
+  border:1px solid var(--m-line);
+  border-radius:12px;
+  padding:20px;
+  overflow:auto;
+}
+h3{
+  margin:8px 0 12px;
+  color:var(--m-text);
+}
+p{
+  line-height:1.75;
+  margin:9px 0;
+  font-size:16px;
+}
+.question-block{
+  margin:16px 0;
+  padding:14px;
+  background:var(--m-question-bg);
+  border:1px solid var(--m-line);
+  border-radius:9px;
+}
+.opt{
+  display:inline-block;
+  margin:5px 7px;
+  padding:5px 9px;
+  border:1px solid var(--m-opt-border);
+  border-radius:5px;
+  cursor:pointer;
+  user-select:none;
+  background:#fff;
+  color:var(--m-text);
+}
+.opt.selected{
+  background:var(--m-opt-selected);
+}
+.answer-mark{
+  color:var(--green-right);
+  font-weight:bold;
+  margin-left:10px;
+}
+.control-bar{
+  margin:16px 0;
+  display:flex;
+  gap:10px;
+}
+.btn-ctrl{
+  padding:9px 15px;
+  border:none;
+  border-radius:8px;
+  background:var(--m-art-active);
+  color:#fff;
+  cursor:pointer;
+  font-size:15px;
+}
+.tooltip{
+  position:relative;
+  color:var(--blue-word);
+  font-weight:500;
+  cursor:pointer;
+}
+.tip{
+  visibility:hidden;
+  position:absolute;
+  z-index:999;
+  bottom:115%;
+  left:0;
+  background:#333;
+  color:#fff;
+  padding:7px 11px;
+  border-radius:6px;
+  white-space:nowrap;
+  font-size:14px;
+  opacity:0;
+  transition:opacity 0.25s;
+}
+.tooltip:hover .tip{
+  visibility:visible;
+  opacity:1;
+}
+.tooltip.tip-show .tip{
+  visibility:visible;
+  opacity:1;
+}
+.panel-right h4{
+  margin-top:16px;
+  margin-bottom:7px;
+  color:var(--m-sub);
+  border-bottom:1px solid var(--m-line);
+  padding-bottom:4px;
+}
+ul{
+  padding-left:22px;
+  line-height:1.75;
+}
+@media(max-width:920px){
+  .container{
+    grid-template-columns:1fr;
+    height:auto;
+  }
+}
+</style>
+</head>
+<body>
+<div class="level-tabs" id="levelTabs">
+  <button class="tab-lv active" data-lv="hsk3">HSK3 简单</button>
+  <button class="tab-lv" data-lv="hsk4">HSK4 中等</button>
+  <button class="tab-lv" data-lv="hsk5">HSK5 偏难</button>
+  <button class="tab-lv" data-lv="hsk6">HSK6 难</button>
+</div>
+<div class="art-tabs" id="artTabs"></div>
+<div class="container">
+  <div class="panel-left" id="panelLeft"></div>
+  <div class="panel-right" id="panelRight"></div>
+</div>
+
+<script>
+const data = {
+  "hsk3": [
+    {
+      "title": "短文1｜中国文字博物馆",
+      "text": "<p>中国文字<span class=\"tooltip\">博物馆<span class=\"tip\"><b>博物馆</b>｜bó wù guǎn｜放老东西给大家看的地方</span></span>在河南安阳。2009年它正式开馆。安阳是<span class=\"tooltip\">甲骨文<span class=\"tip\"><b>甲骨文</b>｜jiǎ gǔ wén｜古代刻在龟甲兽骨上的文字</span></span>发现的地方。</p><p>这个<span class=\"tooltip\">博物馆<span class=\"tip\"><b>博物馆</b>｜bó wù guǎn｜放老东西给大家看的地方</span></span>专门讲<span class=\"tooltip\">汉字<span class=\"tip\"><b>汉字</b>｜hàn zì｜中国的文字</span></span>。馆里有四千多件老<span class=\"tooltip\">文物<span class=\"tip\"><b>文物</b>｜wén wù｜古代留下来的东西</span></span>，可以看到<span class=\"tooltip\">甲骨文<span class=\"tip\"><b>甲骨文</b>｜jiǎ gǔ wén｜古代刻在龟甲兽骨上的文字</span></span>、金文等很多古老文字。人们在这里看<span class=\"tooltip\">文物<span class=\"tip\"><b>文物</b>｜wén wù｜古代留下来的东西</span></span>、学习文字知识，它也是一个<span class=\"tooltip\">研究<span class=\"tip\"><b>研究</b>｜yán jiū｜认真学习思考一件事</span></span>文字的地方。</p>",
+      "ques": [
+        {
+          "q": "1.中国文字博物馆在哪个省？",
+          "type": "abcd",
+          "opts": [
+            "A.河北",
+            "B.河南",
+            "C.山东",
+            "D.山西"
+          ],
+          "ans": "B"
+        },
+        {
+          "q": "2.判断：这个博物馆2010年开馆。",
+          "type": "tf",
+          "ans": "错"
+        },
+        {
+          "q": "3.这个博物馆主要关于什么？",
+          "type": "abcd",
+          "opts": [
+            "A.古代衣服",
+            "B.中国文字",
+            "C.古代房子",
+            "D.动物"
+          ],
+          "ans": "B"
+        }
+      ],
+      "voc": [
+        {
+          "w": "博物馆",
+          "py": "bó wù guǎn",
+          "mean": "放老东西给大家看的地方"
+        },
+        {
+          "w": "甲骨文",
+          "py": "jiǎ gǔ wén",
+          "mean": "古代刻在龟甲兽骨上的文字"
+        },
+        {
+          "w": "汉字",
+          "py": "hàn zì",
+          "mean": "中国的文字"
+        },
+        {
+          "w": "文物",
+          "py": "wén wù",
+          "mean": "古代留下来的东西"
+        },
+        {
+          "w": "展览",
+          "py": "zhǎn lǎn",
+          "mean": "把东西摆出来给人看"
+        },
+        {
+          "w": "研究",
+          "py": "yán jiū",
+          "mean": "认真学习思考一件事"
+        }
+      ],
+      "gram": [
+        {
+          "g": "专门……",
+          "exp": "表示只为某个目的做事情。"
+        },
+        {
+          "g": "可以……，可以……",
+          "exp": "列举可以做的几件事。"
+        }
+      ]
+    },
+    {
+      "title": "短文2｜汉字有多少个",
+      "text": "<p>汉字一共有多少？一本大<span class=\"tooltip\">字典<span class=\"tip\"><b>字典</b>｜zì diǎn｜查汉字意思的书</span></span>《汉语大<span class=\"tooltip\">字典<span class=\"tip\"><b>字典</b>｜zì diǎn｜查汉字意思的书</span></span>》，里面有五万六千多个汉字。但是我们<span class=\"tooltip\">平时<span class=\"tip\"><b>平时</b>｜píng shí｜平常的日子</span></span>不用这么多字。我们日常只需要<span class=\"tooltip\">记住<span class=\"tip\"><b>记住</b>｜jì zhù｜把东西记在脑子里</span></span>两三千个<span class=\"tooltip\">常用字<span class=\"tip\"><b>常用字</b>｜cháng yòng zì｜经常用到的字</span></span>。</p><p>学会2500个<span class=\"tooltip\">常用<span class=\"tip\"><b>常用</b>｜cháng yòng｜经常会用到的</span></span>汉字，就可以读书、看<span class=\"tooltip\">报纸<span class=\"tip\"><b>报纸</b>｜bào zhǐ｜印新闻的纸</span></span>。如果认识3500个<span class=\"tooltip\">常用<span class=\"tip\"><b>常用</b>｜cháng yòng｜经常会用到的</span></span>汉字，读一般的书就很少遇到不认识的字。遇到不认识的字，看前后句子，有时也能<span class=\"tooltip\">猜<span class=\"tip\"><b>猜</b>｜cāi｜想一想找出答案</span></span>出意思。</p>",
+      "ques": [
+        {
+          "q": "1.《汉语大字典》收了多少汉字？",
+          "type": "abcd",
+          "opts": [
+            "A.2500个",
+            "B.3500个",
+            "C.五万六千多个",
+            "D.一万个"
+          ],
+          "ans": "C"
+        },
+        {
+          "q": "2.判断：平时生活我们需要记住五万多汉字。",
+          "type": "tf",
+          "ans": "错"
+        },
+        {
+          "q": "3.学会2500常用汉字可以做什么？",
+          "type": "abcd",
+          "opts": [
+            "A.看懂报纸",
+            "B.看懂所有古书",
+            "C.不用再学习",
+            "D.写小说"
+          ],
+          "ans": "A"
+        }
+      ],
+      "voc": [
+        {
+          "w": "字典",
+          "py": "zì diǎn",
+          "mean": "查汉字意思的书"
+        },
+        {
+          "w": "平时",
+          "py": "píng shí",
+          "mean": "平常的日子"
+        },
+        {
+          "w": "记住",
+          "py": "jì zhù",
+          "mean": "把东西记在脑子里"
+        },
+        {
+          "w": "常用",
+          "py": "cháng yòng",
+          "mean": "经常会用到的"
+        },
+        {
+          "w": "报纸",
+          "py": "bào zhǐ",
+          "mean": "印新闻的纸"
+        },
+        {
+          "w": "猜",
+          "py": "cāi",
+          "mean": "想一想找出答案"
+        }
+      ],
+      "gram": [
+        {
+          "g": "但是……",
+          "exp": "表示和前面不一样的情况。"
+        },
+        {
+          "g": "如果……就……",
+          "exp": "一件事发生，另一件跟着发生。"
+        }
+      ]
+    },
+    {
+      "title": "短文3｜汉字的笔画",
+      "text": "<p><span class=\"tooltip\">笔画<span class=\"tip\"><b>笔画</b>｜bǐ huà｜写汉字一笔一笔的线</span></span>是写汉字最小的部分。汉字由<span class=\"tooltip\">笔画<span class=\"tip\"><b>笔画</b>｜bǐ huà｜写汉字一笔一笔的线</span></span><span class=\"tooltip\">组成<span class=\"tip\"><b>组成</b>｜zǔ chéng｜放在一起变成一个东西</span></span>。汉字有6个<span class=\"tooltip\">基本<span class=\"tip\"><b>基本</b>｜jī běn｜最主要的</span></span><span class=\"tooltip\">笔画<span class=\"tip\"><b>笔画</b>｜bǐ huà｜写汉字一笔一笔的线</span></span>：横、竖、撇、点、捺、提。很多汉字还有别的<span class=\"tooltip\">笔画<span class=\"tip\"><b>笔画</b>｜bǐ huà｜写汉字一笔一笔的线</span></span>。</p><p>多一笔或者少一笔，字就会变成别的字。比如“工”加一横变成“王”。写汉字多一笔少一笔，就会写成<span class=\"tooltip\">错字<span class=\"tip\"><b>错字</b>｜cuò zì｜写得不对的汉字</span></span>。一样的<span class=\"tooltip\">笔画<span class=\"tip\"><b>笔画</b>｜bǐ huà｜写汉字一笔一笔的线</span></span>，放的<span class=\"tooltip\">位置<span class=\"tip\"><b>位置</b>｜wèi zhì｜东西放在哪里</span></span>不一样，也会变成不同汉字，比如“天”和“夫”。</p>",
+      "ques": [
+        {
+          "q": "1.下面哪一个不是基本笔画？",
+          "type": "abcd",
+          "opts": [
+            "A.横",
+            "B.圆",
+            "C.竖",
+            "D.点"
+          ],
+          "ans": "B"
+        },
+        {
+          "q": "2.判断：笔画位置变化，汉字可以不一样。",
+          "type": "tf",
+          "ans": "对"
+        },
+        {
+          "q": "3.“工”加上一横变成哪个字？",
+          "type": "abcd",
+          "opts": [
+            "A.土",
+            "B.王",
+            "C.干",
+            "D.士"
+          ],
+          "ans": "B"
+        }
+      ],
+      "voc": [
+        {
+          "w": "笔画",
+          "py": "bǐ huà",
+          "mean": "写汉字一笔一笔的线"
+        },
+        {
+          "w": "基本",
+          "py": "jī běn",
+          "mean": "最主要的"
+        },
+        {
+          "w": "组成",
+          "py": "zǔ chéng",
+          "mean": "放在一起变成一个东西"
+        },
+        {
+          "w": "位置",
+          "py": "wèi zhì",
+          "mean": "东西放在哪里"
+        },
+        {
+          "w": "错字",
+          "py": "cuò zì",
+          "mean": "写得不对的汉字"
+        }
+      ],
+      "gram": [
+        {
+          "g": "比如……",
+          "exp": "举例子说明。"
+        },
+        {
+          "g": "或者……",
+          "exp": "两件当中的一件。"
+        }
+      ]
+    },
+    {
+      "title": "短文4｜汉字的两种字体",
+      "text": "<p>汉字有<span class=\"tooltip\">印刷体<span class=\"tip\"><b>印刷体</b>｜yìn shuā tǐ｜书报上印出来的字的样子</span></span>和手写体两种。书上、报纸上看到的字是<span class=\"tooltip\">印刷<span class=\"tip\"><b>印刷</b>｜yìn shuā｜机器印出书报</span></span>体。我们<span class=\"tooltip\">拿笔<span class=\"tip\"><b>拿笔</b>｜ná bǐ｜手里握着笔</span></span>写字是手写体。</p><p><span class=\"tooltip\">印刷<span class=\"tip\"><b>印刷</b>｜yìn shuā｜机器印出书报</span></span>体常见有宋体、仿宋体、楷体、黑体。宋体是书里面最常用的。黑体字笔画<span class=\"tooltip\">粗<span class=\"tip\"><b>粗</b>｜cū｜线条比较宽</span></span>，常常做<span class=\"tooltip\">标题<span class=\"tip\"><b>标题</b>｜biāo tí｜文章最上面的大字</span></span>。手写一般写楷书。想写快一点的时候，大家就写行书。</p>",
+      "ques": [
+        {
+          "q": "1.报纸书本上面的字叫什么？",
+          "type": "abcd",
+          "opts": [
+            "A.手写体",
+            "B.印刷体",
+            "C.行书",
+            "D.草书"
+          ],
+          "ans": "B"
+        },
+        {
+          "q": "2.判断：黑体常常用来写标题。",
+          "type": "tf",
+          "ans": "对"
+        },
+        {
+          "q": "3.人们写快的时候常常写？",
+          "type": "abcd",
+          "opts": [
+            "A.宋体",
+            "B.黑体",
+            "C.行书",
+            "D.仿宋体"
+          ],
+          "ans": "C"
+        }
+      ],
+      "voc": [
+        {
+          "w": "字体",
+          "py": "zì tǐ",
+          "mean": "字的样子"
+        },
+        {
+          "w": "印刷",
+          "py": "yìn shuā",
+          "mean": "机器印出书报"
+        },
+        {
+          "w": "标题",
+          "py": "biāo tí",
+          "mean": "文章最上面的大字"
+        },
+        {
+          "w": "拿笔",
+          "py": "ná bǐ",
+          "mean": "手里握着笔"
+        },
+        {
+          "w": "粗",
+          "py": "cū",
+          "mean": "线条比较宽"
+        }
+      ],
+      "gram": [
+        {
+          "g": "……有……和……两种",
+          "exp": "介绍事物分两类。"
+        },
+        {
+          "g": "……的时候",
+          "exp": "说明时间或者情况。"
+        }
+      ]
+    },
+    {
+      "title": "短文5｜《汉语大字典》",
+      "text": "<p>《汉语大字典》是一本很大的<span class=\"tooltip\">工具书<span class=\"tip\"><b>工具书</b>｜gōng jù shū｜查意思、查读音用的书</span></span>，用来<span class=\"tooltip\">解释<span class=\"tip\"><b>解释</b>｜jiě shì｜说明是什么意思</span></span>汉字的样子、<span class=\"tooltip\">读音<span class=\"tip\"><b>读音</b>｜dú yīn｜字怎么念</span></span>和意思。</p><p>这本书<span class=\"tooltip\">收集<span class=\"tip\"><b>收集</b>｜shōu jí｜把东西都找过来放一起</span></span>五万六千个汉字。写书的人看很多老<span class=\"tooltip\">资料<span class=\"tip\"><b>资料</b>｜zī liào｜用来参考的材料</span></span>，把古代汉字样子也放进去。很多人一起工作十年，写完这本书。之后两家<span class=\"tooltip\">出版社<span class=\"tip\"><b>出版社</b>｜chū bǎn shè｜印书的公司</span></span>一起把这本书印出来。</p>",
+      "ques": [
+        {
+          "q": "1.《汉语大字典》是什么？",
+          "type": "abcd",
+          "opts": [
+            "A.故事书",
+            "B.工具书",
+            "C.小说",
+            "D.课本"
+          ],
+          "ans": "B"
+        },
+        {
+          "q": "2.判断：只用一年就写完这本书。",
+          "type": "tf",
+          "ans": "错"
+        },
+        {
+          "q": "3.这本书不做下面哪一件？",
+          "type": "abcd",
+          "opts": [
+            "A.解释汉字意思",
+            "B.写汉字读音",
+            "C.放古代汉字样子",
+            "D.教大家画画"
+          ],
+          "ans": "D"
+        }
+      ],
+      "voc": [
+        {
+          "w": "解释",
+          "py": "jiě shì",
+          "mean": "说明是什么意思"
+        },
+        {
+          "w": "读音",
+          "py": "dú yīn",
+          "mean": "字怎么念"
+        },
+        {
+          "w": "资料",
+          "py": "zī liào",
+          "mean": "用来参考的材料"
+        },
+        {
+          "w": "收集",
+          "py": "shōu jí",
+          "mean": "把东西都找过来放一起"
+        },
+        {
+          "w": "出版社",
+          "py": "chū bǎn shè",
+          "mean": "印书的公司"
+        }
+      ],
+      "gram": [
+        {
+          "g": "用来……",
+          "exp": "说明物品的用途。"
+        },
+        {
+          "g": "一起……",
+          "exp": "很多人共同做一件事。"
+        }
+      ]
+    }
+  ],
+  "hsk4": [
+    {
+      "title": "短文1｜中国文字博物馆",
+      "text": "<p>中国文字博物馆于 2009 年 11 月 6 日<span class=\"tooltip\">正式<span class=\"tip\"><b>正式</b>｜zhèng shì｜合乎规范，公开的</span></span>开馆。该博物馆位于中国八大古都之一，中国文化历史名城，甲骨文的发现地——河南省安阳市。</p><p>作为一座以文字为主题的博物馆，中国文字博物馆共<span class=\"tooltip\">收藏<span class=\"tip\"><b>收藏</b>｜shōu cáng｜收集保存物品</span></span>文物 4000 余件，其中一级文物 305 件，<span class=\"tooltip\">涉及<span class=\"tip\"><b>涉及</b>｜shè jí｜关联到、包括</span></span>甲骨文、金文、简牍和帛书、汉字发展史、汉字书法史、少数民族文字、世界文字等多个方面。</p><p>中国文字博物馆将成为文物保护、<span class=\"tooltip\">陈列展示<span class=\"tip\"><b>陈列展示</b>｜chén liè zhǎn shì｜摆放出来供观看</span></span>和科学研究等<span class=\"tooltip\">多功能<span class=\"tip\"><b>多功能</b>｜duō gōng néng｜具备多种作用</span></span>的<span class=\"tooltip\">专题<span class=\"tip\"><b>专题</b>｜zhuān tí｜专门针对一个主题</span></span>博物馆。</p>",
+      "ques": [
+        {
+          "q": "这段话告诉我们：",
+          "type": "abcd",
+          "opts": [
+            "A. 中国文字博物馆是多功能博物馆",
+            "B. 中国文字博物馆只收藏有关汉字的文物",
+            "C. 中国文字博物馆在河南省安阳市",
+            "D. 中国文字博物馆现收藏文物不到 4000 件"
+          ],
+          "ans": "C"
+        }
+      ],
+      "voc": [
+        {
+          "w": "正式",
+          "py": "zhèng shì",
+          "mean": "合乎规范，公开的"
+        },
+        {
+          "w": "收藏",
+          "py": "shōu cáng",
+          "mean": "收集保存物品"
+        },
+        {
+          "w": "涉及",
+          "py": "shè jí",
+          "mean": "关联到、包括"
+        },
+        {
+          "w": "陈列展示",
+          "py": "chén liè zhǎn shì",
+          "mean": "摆放出来供观看"
+        },
+        {
+          "w": "多功能",
+          "py": "duō gōng néng",
+          "mean": "具备多种作用"
+        },
+        {
+          "w": "专题",
+          "py": "zhuān tí",
+          "mean": "专门针对一个主题"
+        }
+      ],
+      "gram": [
+        {
+          "g": "作为……",
+          "exp": "介绍事物的身份、定位。"
+        },
+        {
+          "g": "……等多个方面",
+          "exp": "列举之后，表示还有别的内容。"
+        }
+      ]
+    },
+    {
+      "title": "短文2｜汉字有多少个",
+      "text": "<p>汉字有多少个？《汉语大字典》共收字 56000 多个。这么多字，怎么记得住呢？其实，现代汉语常用字并不太多。1987 年，中国国家语言文字工作委员会和国家教育委员会（现教育部）<span class=\"tooltip\">联合<span class=\"tip\"><b>联合</b>｜lián hé｜多个机构一起行动</span></span><span class=\"tooltip\">发布<span class=\"tip\"><b>发布</b>｜fā bù｜公开正式的文件</span></span>了《现代汉语常用字表》，其中常用字 2500 个，次常用字 1000 个，<span class=\"tooltip\">共计<span class=\"tip\"><b>共计</b>｜gòng jì｜全部加起来一共</span></span> 3500 个。根据这一成果，一个人如果<span class=\"tooltip\">掌握<span class=\"tip\"><b>掌握</b>｜zhǎng wò｜学会并且会使用</span></span>了这 3500 个常用汉字，阅读现代汉字<span class=\"tooltip\">出版物<span class=\"tip\"><b>出版物</b>｜chū bǎn wù｜印刷出版的书籍报刊</span></span>，在 1000 个汉字中，最多有一个字不认识。一个受过中等或高等教育的人，如果<span class=\"tooltip\">掌握<span class=\"tip\"><b>掌握</b>｜zhǎng wò｜学会并且会使用</span></span>三千到四千个常用字，就可以比较自由地表达他的思想。一个受过初等教育的人，如果牢固地<span class=\"tooltip\">掌握<span class=\"tip\"><b>掌握</b>｜zhǎng wò｜学会并且会使用</span></span>了 2500 多个常用字，读书、看报、写文章也就基本上没有问题了。就是有些生字生词，也可以从<span class=\"tooltip\">上下文<span class=\"tip\"><b>上下文</b>｜shàng xià wén｜句子前后的文字内容</span></span>中猜出意思来。</p>",
+      "ques": [
+        {
+          "q": "1）这段话主要是：",
+          "type": "abcd",
+          "opts": [
+            "A. 介绍《汉语大字典》",
+            "B. 说现代汉语常用字不太多",
+            "C. 介绍《现代汉语常用字表》",
+            "D. 想了解汉字有多少个"
+          ],
+          "ans": "B"
+        },
+        {
+          "q": "2）这段话告诉我们：",
+          "type": "abcd",
+          "opts": [
+            "A. 一般人掌握三四千个常用汉字就够用了",
+            "B. 汉语出版物都使用常用字",
+            "C. 受过初等教育的人看报一点儿问题也没有",
+            "D. 一个人最多只掌握 3500 个汉字"
+          ],
+          "ans": "A"
+        }
+      ],
+      "voc": [
+        {
+          "w": "联合",
+          "py": "lián hé",
+          "mean": "多个机构一起行动"
+        },
+        {
+          "w": "发布",
+          "py": "fā bù",
+          "mean": "公开正式的文件"
+        },
+        {
+          "w": "共计",
+          "py": "gòng jì",
+          "mean": "全部加起来一共"
+        },
+        {
+          "w": "掌握",
+          "py": "zhǎng wò",
+          "mean": "学会并且会使用"
+        },
+        {
+          "w": "出版物",
+          "py": "chū bǎn wù",
+          "mean": "印刷出版的书籍报刊"
+        },
+        {
+          "w": "上下文",
+          "py": "shàng xià wén",
+          "mean": "句子前后的文字内容"
+        }
+      ],
+      "gram": [
+        {
+          "g": "其实……",
+          "exp": "说出真实情况，和表面不一样。"
+        },
+        {
+          "g": "如果……就……",
+          "exp": "假设条件和带来的结果。"
+        }
+      ]
+    },
+    {
+      "title": "短文3｜汉字的笔画",
+      "text": "<p>笔画是现代汉字<span class=\"tooltip\">形体<span class=\"tip\"><b>形体</b>｜xíng tǐ｜物体的外形样子</span></span>的最小单位。<span class=\"tooltip\">绝大多数<span class=\"tip\"><b>绝大多数</b>｜jué dà duō shù｜几乎全部</span></span>汉字都是由一种以上的笔画组成的。汉字字形的不同，主要是因为不同的笔画形状、不同的笔画<span class=\"tooltip\">数目<span class=\"tip\"><b>数目</b>｜shù mù｜数量多少</span></span>、不同的笔画组合方式和不同的<span class=\"tooltip\">部件<span class=\"tip\"><b>部件</b>｜bù jiàn｜组成汉字的部分</span></span>组合方式。</p><p>现代汉字的笔画形状是多种多样的。不同形状的笔画可以组成不同的字。汉字基本笔画共有 6 种：横（一）、竖（丨）、撇（丿）、点（丶）、捺（㇏）、提（㇀）。除此之外，汉字笔画中还有由两个或两个以上基本笔画连接而成的<span class=\"tooltip\">派生<span class=\"tip\"><b>派生</b>｜pài shēng｜从基础上面产生出来</span></span>笔画。<span class=\"tooltip\">派生<span class=\"tip\"><b>派生</b>｜pài shēng｜从基础上面产生出来</span></span>笔画共有 20 多种，如：横折（𠃍）、横撇（㇇）、竖钩（亅）、竖提（㇙）、撇点（㇡）、撇折（㇜）、横折钩（𠃌）、竖折折钩（㇉），等等。</p><p>每一个汉字都是由一定<span class=\"tooltip\">数目<span class=\"tip\"><b>数目</b>｜shù mù｜数量多少</span></span>的笔画构成的，多一笔少一笔也许就成了另一个字，有时就是因为多了一笔或少了一笔而成为错字。比如：“工”是 3 笔，加上一横就是“王”；眼睛的“睛”是 13 笔，<span class=\"tooltip\">偏旁<span class=\"tip\"><b>偏旁</b>｜piān páng｜汉字左边或者右边的组成部分</span></span>是“目”，5 笔，如果少一笔，就成了“日”，那么这个字就是晴天的“晴”；真正的“真”中间是三横，如果少一横，就是错字。</p><p>同样的笔画，由于不同的组合，也会得到不同的汉字。“天”、“夫”二字笔画形状和笔画数相同，但它们却是两个不同的汉字。“杏”、“呆”、“束”三个字中，都有“木”和“口”两个<span class=\"tooltip\">部件<span class=\"tip\"><b>部件</b>｜bù jiàn｜组成汉字的部分</span></span>，可是它们的组合不同，也是三个完全不同的汉字。</p>",
+      "ques": [
+        {
+          "q": "1）本文主要介绍：",
+          "type": "abcd",
+          "opts": [
+            "A. 汉字的笔画",
+            "B. 汉字的 6 种基本笔画",
+            "C. 汉字笔画中的派生笔画",
+            "D. 人为什么常写错字"
+          ],
+          "ans": "A"
+        },
+        {
+          "q": "2）根据本文，“甲”、“由”二字的不同之处在于：",
+          "type": "abcd",
+          "opts": [
+            "A. 笔画数不一样",
+            "B. 笔画形状不同",
+            "C. 笔画的组合不一样",
+            "D. 笔画数和笔画形状不同"
+          ],
+          "ans": "C"
+        },
+        {
+          "q": "3）本文没有介绍：",
+          "type": "abcd",
+          "opts": [
+            "A. 笔画如何组合成汉字",
+            "B. 汉字的基本笔画",
+            "C. 派生笔画有多少种",
+            "D. 笔画是怎样形成的"
+          ],
+          "ans": "D"
+        }
+      ],
+      "voc": [
+        {
+          "w": "形体",
+          "py": "xíng tǐ",
+          "mean": "物体的外形样子"
+        },
+        {
+          "w": "绝大多数",
+          "py": "jué dà duō shù",
+          "mean": "几乎全部"
+        },
+        {
+          "w": "派生",
+          "py": "pài shēng",
+          "mean": "从基础上面产生出来"
+        },
+        {
+          "w": "部件",
+          "py": "bù jiàn",
+          "mean": "组成汉字的部分"
+        },
+        {
+          "w": "数目",
+          "py": "shù mù",
+          "mean": "数量多少"
+        },
+        {
+          "w": "偏旁",
+          "py": "piān páng",
+          "mean": "汉字左边或者右边的组成部分"
+        }
+      ],
+      "gram": [
+        {
+          "g": "除此之外",
+          "exp": "除了前面说的，还有另外的。"
+        },
+        {
+          "g": "由于……",
+          "exp": "说明造成结果的原因。"
+        }
+      ]
+    },
+    {
+      "title": "短文4｜现代汉字的字体",
+      "text": "<p>现代汉字的字体可以分为印刷体和手写体两大类。</p><p>印刷体就是人们在<span class=\"tooltip\">报刊<span class=\"tip\"><b>报刊</b>｜bào kān｜报纸和杂志</span></span>、书籍等出版物上看到的汉字的形状。常用的印刷体汉字有四种：宋体字、仿宋体字、楷体字、黑体字。</p><p>宋体字是印刷中用的最多的一种字体。它的<span class=\"tooltip\">特点<span class=\"tip\"><b>特点</b>｜tè diǎn｜事物独有的样子性质</span></span>是横细竖粗，有装饰性点线。这种字体最早出现在宋代，所以称为宋体字。现在书报的正文一般都用宋体字。</p><p>仿宋体字的<span class=\"tooltip\">特点<span class=\"tip\"><b>特点</b>｜tè diǎn｜事物独有的样子性质</span></span>是横和竖的粗细很接近，也有装饰性点线。字体<span class=\"tooltip\">秀美<span class=\"tip\"><b>秀美</b>｜xiù měi｜样子好看</span></span>、清晰。仿宋体多用来排印书籍和文章的序言、引文、说明等。</p><p>楷体字接近于手写体，常用来排印一些儿童和<span class=\"tooltip\">通俗读物<span class=\"tip\"><b>通俗读物</b>｜tōng sú dú wù｜普通人容易看懂的书</span></span>。</p><p>黑体字的<span class=\"tooltip\">特点<span class=\"tip\"><b>特点</b>｜tè diǎn｜事物独有的样子性质</span></span>是笔画<span class=\"tooltip\">粗重<span class=\"tip\"><b>粗重</b>｜cū zhòng｜笔画又粗又有力</span></span>，横竖一致。它的字笔画中的起笔和收笔都是方方正正的。这种字体多用在标题和正文中需要强调的地方。</p><p>手写体是指人们在日常书写中用的字体。手写体以楷书作为<span class=\"tooltip\">规范<span class=\"tip\"><b>规范</b>｜guī fàn｜标准的样子、写法</span></span>。人们在书写时为了加快速度、节省时间，常常用行书。</p>",
+      "ques": [
+        {
+          "q": "1）本文主要介绍：",
+          "type": "abcd",
+          "opts": [
+            "A. 宋体字的特点",
+            "B. 汉字的字体",
+            "C. 仿宋体用在什么地方",
+            "D. 汉字的手写体"
+          ],
+          "ans": "B"
+        },
+        {
+          "q": "2）根据本文，宋体字和黑体字的区别主要在：",
+          "type": "abcd",
+          "opts": [
+            "A. 笔画的长短",
+            "B. 笔画的多少",
+            "C. 笔画的形状，特别是横竖的形状",
+            "D. 书写人的习惯不同"
+          ],
+          "ans": "C"
+        }
+      ],
+      "voc": [
+        {
+          "w": "报刊",
+          "py": "bào kān",
+          "mean": "报纸和杂志"
+        },
+        {
+          "w": "特点",
+          "py": "tè diǎn",
+          "mean": "事物独有的样子性质"
+        },
+        {
+          "w": "秀美",
+          "py": "xiù měi",
+          "mean": "样子好看"
+        },
+        {
+          "w": "通俗读物",
+          "py": "tōng sú dú wù",
+          "mean": "普通人容易看懂的书"
+        },
+        {
+          "w": "粗重",
+          "py": "cū zhòng",
+          "mean": "笔画又粗又有力"
+        },
+        {
+          "w": "规范",
+          "py": "guī fàn",
+          "mean": "标准的样子、写法"
+        }
+      ],
+      "gram": [
+        {
+          "g": "……可以分为……两大类",
+          "exp": "对事物做分类。"
+        },
+        {
+          "g": "为了……",
+          "exp": "表示做一件事的目的。"
+        }
+      ]
+    },
+    {
+      "title": "短文5｜《汉语大字典》",
+      "text": "<p>《汉语大字典》是一部以解释汉字的形、音、义为主要任务的大型语文工具书。它共收单字 56000 个左右。</p><p>《汉语大字典》在<span class=\"tooltip\">继承<span class=\"tip\"><b>继承</b>｜jì chéng｜接收沿用前人的成果</span></span>前人成果的基础上，注意吸取今人的新成果。它注重形、音、义的密切配合，尽可能正确地反映汉字形、音、义的发展。在字形方面，除了楷书单字外，还收列了能够反映形体<span class=\"tooltip\">演变<span class=\"tip\"><b>演变</b>｜yǎn biàn｜慢慢发生变化发展</span></span>关系的，有代表性的甲骨文、金文、小篆和隶书形体。在字音方面，对所收列的楷书单字尽可能地注出了现代读音。在字义方面，不仅收列常用字的常用义，而且注意常用字的<span class=\"tooltip\">生僻<span class=\"tip\"><b>生僻</b>｜shēng pì｜很少见到、很少使用</span></span>义和<span class=\"tooltip\">生僻<span class=\"tip\"><b>生僻</b>｜shēng pì｜很少见到、很少使用</span></span>字的义项。</p><p>《汉语大字典》涉及的内容极为广泛，<span class=\"tooltip\">编纂<span class=\"tip\"><b>编纂</b>｜biān zuǎn｜收集资料编写大部头书籍</span></span>难度很大。经过 10 年的工作，于 1984 年完成<span class=\"tooltip\">初稿<span class=\"tip\"><b>初稿</b>｜chū gǎo｜写完的第一版稿子</span></span>，1985 年开始<span class=\"tooltip\">分卷<span class=\"tip\"><b>分卷</b>｜fēn juàn｜分成很多册书本</span></span>定稿，并陆续由四川辞书出版社和湖北辞书出版社联合出版。</p>",
+      "ques": [
+        {
+          "q": "1）本文主要介绍的是：",
+          "type": "abcd",
+          "opts": [
+            "A. 两家出版社",
+            "B. 10 年的工作",
+            "C.《汉语大字典》",
+            "D. 汉语共有 56000 个汉字"
+          ],
+          "ans": "C"
+        },
+        {
+          "q": "2）根据本文，《汉语大字典》：",
+          "type": "abcd",
+          "opts": [
+            "A.只收常用字",
+            "B. 1985 年全部出完",
+            "C. 只有一卷",
+            "D. 用 10 年的时间编写完成"
+          ],
+          "ans": "D"
+        },
+        {
+          "q": "3）文中“生僻字”的意思是：",
+          "type": "abcd",
+          "opts": [
+            "A. 生字",
+            "B. 不常用、不常见的字",
+            "C. 不认识的字",
+            "D. 学生写的字"
+          ],
+          "ans": "B"
+        }
+      ],
+      "voc": [
+        {
+          "w": "继承",
+          "py": "jì chéng",
+          "mean": "接收沿用前人的成果"
+        },
+        {
+          "w": "演变",
+          "py": "yǎn biàn",
+          "mean": "慢慢发生变化发展"
+        },
+        {
+          "w": "编纂",
+          "py": "biān zuǎn",
+          "mean": "收集资料编写大部头书籍"
+        },
+        {
+          "w": "初稿",
+          "py": "chū gǎo",
+          "mean": "写完的第一版稿子"
+        },
+        {
+          "w": "分卷",
+          "py": "fēn juàn",
+          "mean": "分成很多册书本"
+        },
+        {
+          "w": "生僻",
+          "py": "shēng pì",
+          "mean": "很少见到、很少使用"
+        }
+      ],
+      "gram": [
+        {
+          "g": "在……的基础上",
+          "exp": "在前人条件之上继续做事。"
+        },
+        {
+          "g": "不仅……而且……",
+          "exp": "递进，增加一层信息。"
+        }
+      ]
+    }
+  ],
+  "hsk5": [
+    {
+      "title": "短文1｜中国文字博物馆",
+      "text": "<p>作为国内首座专题文字类博物馆，中国文字博物馆坐落在甲骨文的<span class=\"tooltip\">发掘<span class=\"tip\"><b>发掘</b>｜fā jué｜把埋地下的古代东西挖出来</span></span>地河南安阳，2009年正式对外开放。它依托安阳深厚的历史<span class=\"tooltip\">底蕴<span class=\"tip\"><b>底蕴</b>｜dǐ yùn｜长久积累下来的历史文化基础</span></span>，集中展现汉字数千年的发展<span class=\"tooltip\">历程<span class=\"tip\"><b>历程</b>｜lì chéng｜一段完整发展的过程</span></span>。</p><p>馆内收藏各类文物四千余件，其中包含三百多件一级<span class=\"tooltip\">珍贵<span class=\"tip\"><b>珍贵</b>｜zhēn guì｜价值很高，十分难得</span></span>文物。藏品覆盖甲骨文、金文、简牍帛书，同时<span class=\"tooltip\">兼顾<span class=\"tip\"><b>兼顾</b>｜jiān gù｜同时照顾到多个方面</span></span>少数民族文字与域外文字实物，并不局限于单纯的汉字遗存。</p><p>这座博物馆集文物保护、实物陈列展示、学术科研于一体。它不只是一个参观游览的场所，也为语言文字领域的学者提供了重要的研究<span class=\"tooltip\">平台<span class=\"tip\"><b>平台</b>｜píng tái｜开展工作、研究的条件环境</span></span>。</p>",
+      "ques": [
+        {
+          "q": "1.下面哪一项不符合短文内容？",
+          "type": "abcd",
+          "opts": [
+            "A.博物馆设立在甲骨文发现地安阳",
+            "B.馆内藏品只保存汉字相关文物",
+            "C.博物馆具备科学研究的功能",
+            "D.博物馆2009年正式开馆"
+          ],
+          "ans": "B"
+        },
+        {
+          "q": "2.本文核心想要说明：",
+          "type": "abcd",
+          "opts": [
+            "A.安阳有很多古代建筑",
+            "B.中国文字博物馆的定位、藏品与功能",
+            "C.甲骨文为什么十分珍贵",
+            "D.怎样保护古代文物"
+          ],
+          "ans": "B"
+        }
+      ],
+      "voc": [
+        {
+          "w": "发掘",
+          "py": "fā jué",
+          "mean": "把埋地下的古代东西挖出来"
+        },
+        {
+          "w": "底蕴",
+          "py": "dǐ yùn",
+          "mean": "长久积累下来的历史文化基础"
+        },
+        {
+          "w": "历程",
+          "py": "lì chéng",
+          "mean": "一段完整发展的过程"
+        },
+        {
+          "w": "珍贵",
+          "py": "zhēn guì",
+          "mean": "价值很高，十分难得"
+        },
+        {
+          "w": "兼顾",
+          "py": "jiān gù",
+          "mean": "同时照顾到多个方面"
+        },
+        {
+          "w": "平台",
+          "py": "píng tái",
+          "mean": "开展工作、研究的条件环境"
+        }
+      ],
+      "gram": [
+        {
+          "g": "集……于一体",
+          "exp": "把多种功能合并到同一个事物当中。"
+        },
+        {
+          "g": "不只是……也……",
+          "exp": "递进，不只这一方面，还有另一方面。"
+        }
+      ]
+    },
+    {
+      "title": "短文2｜现代汉语常用汉字",
+      "text": "<p>大型字书《汉语大字典》收录五万六千余个汉字，但这几乎包含了从古至今出现过的全部汉字，并不<span class=\"tooltip\">等同于<span class=\"tip\"><b>等同于</b>｜děng tóng yú｜相当于、跟……一样</span></span>现代人实际使用的汉字总量。</p><p>上世纪八十年代，国家相关部门<span class=\"tooltip\">编制<span class=\"tip\"><b>编制</b>｜biān zhì｜整理编写文件表格</span></span>并且公布《现代汉语常用字表》，<span class=\"tooltip\">划分<span class=\"tip\"><b>划分</b>｜huà fēn｜分开，区分不同类别等级</span></span>出2500个常用字与1000个次常用字。对于普通读者来说，熟练掌握这三千五百个字，阅读现代读物的<span class=\"tooltip\">识字率<span class=\"tip\"><b>识字率</b>｜shí zì lǜ｜认识文字所占的比例</span></span>就可以达到很高水平。</p><p>教育水平不同，需要掌握的汉字数量也存在差异。初等教育阶段重点掌握两千五百个汉字；接受过中高等教育的群体，<span class=\"tooltip\">扩充<span class=\"tip\"><b>扩充</b>｜kuò chōng｜增加、扩大数量</span></span>至三四千常用汉字，就足以自由表达想法。遇到陌生字词，还可以依靠上下文逻辑<span class=\"tooltip\">推断<span class=\"tip\"><b>推断</b>｜tuī duàn｜根据线索思考得出结论</span></span>含义。</p>",
+      "ques": [
+        {
+          "q": "1.下面说法正确的是：",
+          "type": "abcd",
+          "opts": [
+            "A.现代人日常需要认识五万六千汉字",
+            "B.《现代汉语常用字表》划分了常用、次常用字",
+            "C.初等教育需要掌握四千汉字",
+            "D.陌生词语完全不能靠上下文猜测"
+          ],
+          "ans": "B"
+        },
+        {
+          "q": "2.这篇文章主要谈论：",
+          "type": "abcd",
+          "opts": [
+            "A.古代汉字全部的数量",
+            "B.如何编写大型字典",
+            "C.现代汉语实际需要掌握多少汉字",
+            "D.不同字典之间的区别"
+          ],
+          "ans": "C"
+        }
+      ],
+      "voc": [
+        {
+          "w": "等同于",
+          "py": "děng tóng yú",
+          "mean": "相当于、跟……一样"
+        },
+        {
+          "w": "编制",
+          "py": "biān zhì",
+          "mean": "整理编写文件表格"
+        },
+        {
+          "w": "划分",
+          "py": "huà fēn",
+          "mean": "分开，区分不同类别等级"
+        },
+        {
+          "w": "识字率",
+          "py": "shí zì lǜ",
+          "mean": "认识文字所占的比例"
+        },
+        {
+          "w": "扩充",
+          "py": "kuò chōng",
+          "mean": "增加、扩大数量"
+        },
+        {
+          "w": "推断",
+          "py": "tuī duàn",
+          "mean": "根据线索思考得出结论"
+        }
+      ],
+      "gram": [
+        {
+          "g": "但……并不……",
+          "exp": "转折否定，虽然前面成立，后面事实不一样。"
+        },
+        {
+          "g": "对于……来说",
+          "exp": "站在某一类人的角度进行说明。"
+        }
+      ]
+    },
+    {
+      "title": "短文3｜现代汉字笔画构成",
+      "text": "<p>笔画构成汉字形体最小<span class=\"tooltip\">单元<span class=\"tip\"><b>单元</b>｜dān yuán｜组成整体最小的部分</span></span>，汉字字形差异来源于笔画<span class=\"tooltip\">形态<span class=\"tip\"><b>形态</b>｜xíng tài｜外在的形状样子</span></span>、笔画数量，还有笔画与部件之间的<span class=\"tooltip\">排布<span class=\"tip\"><b>排布</b>｜pái bù｜摆放、安排位置</span></span>组合。汉字拥有横、竖、撇、点、捺、提六种基础笔画，在此基础上<span class=\"tooltip\">衍生<span class=\"tip\"><b>衍生</b>｜yǎn shēng｜从基础发展产生出新的种类</span></span>二十余种<span class=\"tooltip\">复合<span class=\"tip\"><b>复合</b>｜fù hé｜由多个部分组合而成</span></span>派生笔画。</p><p>汉字笔画数量有着严格规定，增减一笔，字形字义就会发生改变，这也是书写当中错字出现的重要来源。不少汉字笔画完全一致，仅仅调换部件<span class=\"tooltip\">排布<span class=\"tip\"><b>排布</b>｜pái bù｜摆放、安排位置</span></span>顺序，就形成两个含义完全不一样的字，例如“杏”“呆”。</p><p>理解笔画、部件的组合规则，不仅能够减少书写错误，也有助于我们理解汉字的构造<span class=\"tooltip\">逻辑<span class=\"tip\"><b>逻辑</b>｜luó jí｜内在道理、规律</span></span>。</p>",
+      "ques": [
+        {
+          "q": "1.造成汉字字形不一样的原因，本文没有提到哪一项？",
+          "type": "abcd",
+          "opts": [
+            "A.书写人写字速度快慢",
+            "B.笔画的数量多少",
+            "C.笔画部件的排布组合",
+            "D.笔画形态样子"
+          ],
+          "ans": "A"
+        },
+        {
+          "q": "2.根据短文，下面理解正确的是：",
+          "type": "abcd",
+          "opts": [
+            "A.派生笔画一共只有六种",
+            "B.笔画数目改变，汉字有可能变成错字",
+            "C.“杏”和“呆”笔画数量完全不一样",
+            "D.部件顺序不会影响汉字"
+          ],
+          "ans": "B"
+        },
+        {
+          "q": "3.本文重在说明：",
+          "type": "abcd",
+          "opts": [
+            "A.为什么古代汉字很难写",
+            "B.汉字笔画、部件如何构成不同汉字",
+            "C.怎么样快速记住全部汉字",
+            "D.派生笔画的历史来源"
+          ],
+          "ans": "B"
+        }
+      ],
+      "voc": [
+        {
+          "w": "单元",
+          "py": "dān yuán",
+          "mean": "组成整体最小的部分"
+        },
+        {
+          "w": "形态",
+          "py": "xíng tài",
+          "mean": "外在的形状样子"
+        },
+        {
+          "w": "衍生",
+          "py": "yǎn shēng",
+          "mean": "从基础发展产生出新的种类"
+        },
+        {
+          "w": "复合",
+          "py": "fù hé",
+          "mean": "由多个部分组合而成"
+        },
+        {
+          "w": "排布",
+          "py": "pái bù",
+          "mean": "摆放、安排位置"
+        },
+        {
+          "w": "逻辑",
+          "py": "luó jí",
+          "mean": "内在道理、规律"
+        }
+      ],
+      "gram": [
+        {
+          "g": "来源于……",
+          "exp": "表示事物出自某个原因。"
+        },
+        {
+          "g": "不仅……也……",
+          "exp": "递进关系。"
+        }
+      ]
+    },
+    {
+      "title": "短文4｜印刷体与手写体汉字",
+      "text": "<p>现代汉字字体分为印刷、手写两大<span class=\"tooltip\">体系<span class=\"tip\"><b>体系</b>｜tǐ xì｜互相关联的一整套类别</span></span>。印刷体为书刊出版物使用，<span class=\"tooltip\">主流<span class=\"tip\"><b>主流</b>｜zhǔ liú｜最常使用的主要种类</span></span>包含宋体、仿宋、楷体、黑体，每种字体的笔画粗细、装饰细节各有特色，适用<span class=\"tooltip\">场景<span class=\"tip\"><b>场景</b>｜chǎng jǐng｜使用的情况、场合</span></span>互不相同。宋体横细竖粗，适合正文大规模排版；黑体笔画<span class=\"tooltip\">厚重<span class=\"tip\"><b>厚重</b>｜hòu zhòng｜笔画粗，有分量感</span></span>方正，多用于标题和强调内容。</p><p>手写体以楷书作为书写规范。现实书写的时候，人们为提升书写<span class=\"tooltip\">效率<span class=\"tip\"><b>效率</b>｜xiào lǜ｜做事的速度效果</span></span>，大多会使用行书。行书介于楷书与草书之间，兼顾书写速度和<span class=\"tooltip\">辨认<span class=\"tip\"><b>辨认</b>｜biàn rèn｜识别、看明白是什么</span></span>难度。</p><p>同样一个汉字，印刷体和手写体外观略有差别，但是字形规范标准保持统一。</p>",
+      "ques": [
+        {
+          "q": "1.黑体字适合做什么用途？",
+          "type": "abcd",
+          "opts": [
+            "A.书籍正文大量排版",
+            "B.标题和需要强调的文字",
+            "C.只用来手写练习",
+            "D.古代书籍抄写"
+          ],
+          "ans": "B"
+        },
+        {
+          "q": "2.关于行书，短文说明：",
+          "type": "abcd",
+          "opts": [
+            "A.行书完全没有辨认难度",
+            "B.行书只能够印刷使用",
+            "C.行书可以提高书写速度",
+            "D.行书就是草书"
+          ],
+          "ans": "C"
+        }
+      ],
+      "voc": [
+        {
+          "w": "体系",
+          "py": "tǐ xì",
+          "mean": "互相关联的一整套类别"
+        },
+        {
+          "w": "主流",
+          "py": "zhǔ liú",
+          "mean": "最常使用的主要种类"
+        },
+        {
+          "w": "场景",
+          "py": "chǎng jǐng",
+          "mean": "使用的情况、场合"
+        },
+        {
+          "w": "厚重",
+          "py": "hòu zhòng",
+          "mean": "笔画粗，有分量感"
+        },
+        {
+          "w": "效率",
+          "py": "xiào lǜ",
+          "mean": "做事的速度效果"
+        },
+        {
+          "w": "辨认",
+          "py": "biàn rèn",
+          "mean": "识别、看明白是什么"
+        }
+      ],
+      "gram": [
+        {
+          "g": "介于……与……之间",
+          "exp": "处在两个事物中间的状态。"
+        },
+        {
+          "g": "但是……",
+          "exp": "转折，前后情况形成对比。"
+        }
+      ]
+    },
+    {
+      "title": "短文5｜大型工具书《汉语大字典》",
+      "text": "<p>《汉语大字典》作为一部规模宏大的汉语工具书，目标是完整<span class=\"tooltip\">梳理<span class=\"tip\"><b>梳理</b>｜shū lǐ｜整理清楚复杂内容</span></span>汉字形体、读音、字义的演变<span class=\"tooltip\">脉络<span class=\"tip\"><b>脉络</b>｜mài luò｜发展变化的线索过程</span></span>。全书收录五万六千左右汉字，兼顾古今字形变化，既收纳楷书，也录入甲骨文、金文、小篆、隶书各类古文字形体。</p><p>编纂团队吸收历代字书成果，同时采纳当代学术研究的新发现，<span class=\"tooltip\">力求<span class=\"tip\"><b>力求</b>｜lì qiú｜尽最大努力希望做到</span></span>准确呈现汉字发展变化。字义部分兼顾常用义，也不放过常用字的生僻义与生僻字义项。</p><p>全书编纂<span class=\"tooltip\">历时<span class=\"tip\"><b>历时</b>｜lì shí｜一共花费多少时间</span></span>十年，84年完成初稿，85年启动分卷定稿，两家<span class=\"tooltip\">辞书<span class=\"tip\"><b>辞书</b>｜cí shū｜字典、词典一类工具书</span></span>出版社合作陆续推出完整版本，这项工作的难度在国内<span class=\"tooltip\">辞书<span class=\"tip\"><b>辞书</b>｜cí shū｜字典、词典一类工具书</span></span>编撰史上十分<span class=\"tooltip\">突出<span class=\"tip\"><b>突出</b>｜tū chū｜表现明显，值得重视</span></span>。</p>",
+      "ques": [
+        {
+          "q": "1.《汉语大字典》的编纂目标是：",
+          "type": "abcd",
+          "opts": [
+            "A.只收集现代常用汉字",
+            "B.梳理汉字形音义的演变脉络",
+            "C.替换掉所有旧字典",
+            "D.专门研究甲骨文怎么书写"
+          ],
+          "ans": "B"
+        },
+        {
+          "q": "2.下面表述和原文一致的是：",
+          "type": "abcd",
+          "opts": [
+            "A.这本书只用两年就写完初稿",
+            "B.不收录古代汉字形体",
+            "C.会记录生僻字的字义",
+            "D.一家出版社独立完成全部出版"
+          ],
+          "ans": "C"
+        },
+        {
+          "q": "3.文中词语“历时”意思接近：",
+          "type": "abcd",
+          "opts": [
+            "A.经过（时间）",
+            "B.历史故事",
+            "C.过去的事情",
+            "D.时代变化"
+          ],
+          "ans": "A"
+        }
+      ],
+      "voc": [
+        {
+          "w": "梳理",
+          "py": "shū lǐ",
+          "mean": "整理清楚复杂内容"
+        },
+        {
+          "w": "脉络",
+          "py": "mài luò",
+          "mean": "发展变化的线索过程"
+        },
+        {
+          "w": "力求",
+          "py": "lì qiú",
+          "mean": "尽最大努力希望做到"
+        },
+        {
+          "w": "历时",
+          "py": "lì shí",
+          "mean": "一共花费多少时间"
+        },
+        {
+          "w": "辞书",
+          "py": "cí shū",
+          "mean": "字典、词典一类工具书"
+        },
+        {
+          "w": "突出",
+          "py": "tū chū",
+          "mean": "表现明显，值得重视"
+        }
+      ],
+      "gram": [
+        {
+          "g": "作为……，目标是……",
+          "exp": "介绍事物身份和它的目的。"
+        },
+        {
+          "g": "既……也……",
+          "exp": "同时包含两件事物。"
+        }
+      ]
+    }
+  ],
+  "hsk6": [
+    {
+      "title": "短文1｜中国文字博物馆",
+      "text": "<p><span class=\"tooltip\">坐落<span class=\"tip\"><b>坐落</b>｜zuò luò｜建筑物处在某个地点</span></span>于甲骨文的发掘地河南安阳的中国文字博物馆，2009年正式<span class=\"tooltip\">落成<span class=\"tip\"><b>落成</b>｜luò chéng｜建筑修建完成正式启用</span></span>开馆，它是国内独有的以文字文明作为核心主题的专题博物馆。安阳作为八大古都，深厚的历史<span class=\"tooltip\">积淀<span class=\"tip\"><b>积淀</b>｜jī diàn｜长时间积累下来的文化财富</span></span>，为这座博物馆提供<span class=\"tooltip\">得天独厚<span class=\"tip\"><b>得天独厚</b>｜dé tiān dú hòu｜条件特别优越难得</span></span>的文化土壤。</p><p>馆内珍藏四千余件文物，其中一级文物三百余件，藏品视野并不局限于汉字，上溯甲骨文金文简牍帛书，同时把少数民族文字乃至域外文字实物纳入收藏<span class=\"tooltip\">范畴<span class=\"tip\"><b>范畴</b>｜fàn chóu｜所属的范围类别</span></span>。</p><p>这座场馆集文物保护、陈列展览、学术科研多重<span class=\"tooltip\">职能<span class=\"tip\"><b>职能</b>｜zhí néng｜机构承担的功能作用</span></span>于一身；它并非单纯的观光场所，更为汉语言文字学科的研究搭建起<span class=\"tooltip\">不可替代<span class=\"tip\"><b>不可替代</b>｜bù kě tì dài｜没有别的事物可以代替</span></span>的实践平台。</p>",
+      "ques": [
+        {
+          "q": "1.原句：坐落于甲骨文的发掘地河南安阳的中国文字博物馆，2009年正式落成开馆，它是国内独有的以文字文明作为核心主题的专题博物馆。请选出意思相同的句子：",
+          "type": "abcd",
+          "opts": [
+            "A.中国文字博物馆建在甲骨文出土的河南安阳，2009年正式开放，国内只有这一座以文字文明为主的专题博物馆。",
+            "B.这座博物馆2009年在西安建成，专门收藏古代绘画。",
+            "C.安阳这座博物馆只展览少数民族的文字。",
+            "D.国内很多城市都建有同类型文字主题博物馆。"
+          ],
+          "ans": "A"
+        },
+        {
+          "q": "2.原句：馆内珍藏四千余件文物，其中一级文物三百余件，藏品视野并不局限于汉字，上溯甲骨文金文简牍帛书，同时把少数民族文字乃至域外文字实物纳入收藏范畴。请选出意思相同的句子：",
+          "type": "abcd",
+          "opts": [
+            "A.馆里收藏四千多件文物，除汉字相关，还收藏少数民族以及国外文字实物。",
+            "B.馆中文物全部都是汉字甲骨文，没有别的文字。",
+            "C.馆内只保存三百件一级文物，没有其他藏品。",
+            "D.博物馆只收集现代文字，不收古代简牍。"
+          ],
+          "ans": "A"
+        },
+        {
+          "q": "3.原句：这座场馆集文物保护、陈列展览、学术科研多重职能于一身；它并非单纯的观光场所，更为汉语言文字学科的研究搭建起不可替代的实践平台。请选出意思相同的句子：",
+          "type": "abcd",
+          "opts": [
+            "A.这个博物馆不只是供人参观，同时具备保护文物、办展览、文字学术研究的多重作用。",
+            "B.博物馆只用来旅游参观，不做学术研究。",
+            "C.博物馆的主要任务只保护文物，不能看展览。",
+            "D.这里的研究工作只能在别的平台完成。"
+          ],
+          "ans": "A"
+        }
+      ],
+      "voc": [
+        {
+          "w": "坐落",
+          "py": "zuò luò",
+          "mean": "建筑物处在某个地点"
+        },
+        {
+          "w": "落成",
+          "py": "luò chéng",
+          "mean": "建筑修建完成正式启用"
+        },
+        {
+          "w": "积淀",
+          "py": "jī diàn",
+          "mean": "长时间积累下来的文化财富"
+        },
+        {
+          "w": "得天独厚",
+          "py": "dé tiān dú hòu",
+          "mean": "条件特别优越难得"
+        },
+        {
+          "w": "范畴",
+          "py": "fàn chóu",
+          "mean": "所属的范围类别"
+        },
+        {
+          "w": "职能",
+          "py": "zhí néng",
+          "mean": "机构承担的功能作用"
+        },
+        {
+          "w": "不可替代",
+          "py": "bù kě tì dài",
+          "mean": "没有别的事物可以代替"
+        }
+      ],
+      "gram": [
+        {
+          "g": "并非……，更为……",
+          "exp": "否定浅层作用，突出更重要的价值。"
+        },
+        {
+          "g": "集……多重职能于一身",
+          "exp": "书面表达，汇集多种功能。"
+        }
+      ]
+    },
+    {
+      "title": "短文2｜现代汉语常用字",
+      "text": "<p>《汉语大字典》收录五万六千余个汉字，这份数字<span class=\"tooltip\">囊括<span class=\"tip\"><b>囊括</b>｜náng kuò｜全部收进来，包含在内</span></span>从古到今出现过的绝大部分汉字，可这不代表当代人日常交际需要掌握如此<span class=\"tooltip\">庞大<span class=\"tip\"><b>庞大</b>｜páng dà｜数量规模很大</span></span>的字量。</p><p>八十年代，国家语言文字机构推出《现代汉语常用字表》，筛选出2500常用字，1000次常用字，合计3500字。普通读者熟练<span class=\"tooltip\">驾驭<span class=\"tip\"><b>驾驭</b>｜jià yù｜熟练掌握、灵活使用</span></span>这三千五百字，阅读当代文本，识字覆盖率就会处于很高水准。</p><p>教育背景不同，识字储备自然<span class=\"tooltip\">参差不齐<span class=\"tip\"><b>参差不齐</b>｜cēn cī bù qí｜水平高低不一样，不整齐</span></span>。初等教育阶段以2500个常用字作为<span class=\"tooltip\">基准<span class=\"tip\"><b>基准</b>｜jī zhǔn｜作为标准的底线</span></span>；受过中高等教育，扩充到三四千汉字，便足以自如地<span class=\"tooltip\">抒发见解<span class=\"tip\"><b>抒发见解</b>｜shū fā jiàn jiě｜表达自己的想法观点</span></span>。即便偶遇陌生语汇，依托上下文语境，也能够<span class=\"tooltip\">揣摩<span class=\"tip\"><b>揣摩</b>｜chuǎi mó｜细细思考猜测含义</span></span>其大致含义。</p>",
+      "ques": [
+        {
+          "q": "1.原句：《汉语大字典》收录五万六千余个汉字，这份数字囊括从古到今出现过的绝大部分汉字，可这不代表当代人日常交际需要掌握如此庞大的字量。请选出意思相同的句子：",
+          "type": "abcd",
+          "opts": [
+            "A.字典收五万六千多汉字，包含大部分古汉字，但现代人生活并不需要认识这么多字。",
+            "B.现代人日常交际必须掌握五万六千汉字。",
+            "C.这本字典里面全部都是现代才出现的汉字。",
+            "D.古代汉字数量远远少于现代汉字。"
+          ],
+          "ans": "A"
+        },
+        {
+          "q": "2.原句：普通读者熟练驾驭这三千五百字，阅读当代文本，识字覆盖率就会处于很高水准。请选出意思相同的句子：",
+          "type": "abcd",
+          "opts": [
+            "A.一般人熟练用好3500个常用汉字，读现代文章的时候，绝大多数文字都可以认识。",
+            "B.只要认识3500字，读文章就不会遇到任何不认识的字。",
+            "C.3500个汉字只适合阅读古代书籍。",
+            "D.认识汉字越少，阅读的水准越高。"
+          ],
+          "ans": "A"
+        },
+        {
+          "q": "3.原句：即便偶遇陌生语汇，依托上下文语境，也能够揣摩其大致含义。请选出意思相同的句子：",
+          "type": "abcd",
+          "opts": [
+            "A.就算碰到没见过的词语，依靠前后文字环境，也可以猜出大概意思。",
+            "B.遇到生词，完全没有办法猜想它的意思。",
+            "C.陌生词语只能查字典，不能看上下文。",
+            "D.上下文会把词语原本的意思全部改变。"
+          ],
+          "ans": "A"
+        }
+      ],
+      "voc": [
+        {
+          "w": "囊括",
+          "py": "náng kuò",
+          "mean": "全部收进来，包含在内"
+        },
+        {
+          "w": "庞大",
+          "py": "páng dà",
+          "mean": "数量规模很大"
+        },
+        {
+          "w": "驾驭",
+          "py": "jià yù",
+          "mean": "熟练掌握、灵活使用"
+        },
+        {
+          "w": "参差不齐",
+          "py": "cēn cī bù qí",
+          "mean": "水平高低不一样，不整齐"
+        },
+        {
+          "w": "基准",
+          "py": "jī zhǔn",
+          "mean": "作为标准的底线"
+        },
+        {
+          "w": "抒发见解",
+          "py": "shū fā jiàn jiě",
+          "mean": "表达自己的想法观点"
+        },
+        {
+          "w": "揣摩",
+          "py": "chuǎi mó",
+          "mean": "细细思考猜测含义"
+        }
+      ],
+      "gram": [
+        {
+          "g": "可这不代表……",
+          "exp": "转折，前面事实成立，但不能推出后面结论。"
+        },
+        {
+          "g": "即便……也……",
+          "exp": "让步，就算出现某种情况，结果依旧不变。"
+        }
+      ]
+    },
+    {
+      "title": "短文3｜汉字笔画与部件",
+      "text": "<p>笔画作为汉字形体最小构成单元，字形<span class=\"tooltip\">千差万别<span class=\"tip\"><b>千差万别</b>｜qiān chā wàn bié｜相互之间差别非常大</span></span>，<span class=\"tooltip\">根源<span class=\"tip\"><b>根源</b>｜gēn yuán｜最根本的原因</span></span>在于笔画形态、笔画数量、笔画排布，以及汉字部件之间的组合关系。六种基础笔画衍生出二十余种派生笔画，共同<span class=\"tooltip\">构筑<span class=\"tip\"><b>构筑</b>｜gòu zhù｜建造、组合形成</span></span><span class=\"tooltip\">纷繁<span class=\"tip\"><b>纷繁</b>｜fēn fán｜种类又多又复杂</span></span>多样的汉字世界。</p><p>笔画数目分毫不能随意增减，<span class=\"tooltip\">增损<span class=\"tip\"><b>增损</b>｜zēng sǔn｜增加或者减少</span></span>一笔，字形便发生异变，这也是书面当中错字产生的重要<span class=\"tooltip\">诱因<span class=\"tip\"><b>诱因</b>｜yòu yīn｜引起某种现象的原因</span></span>。不少汉字笔画总量完全等同，仅仅调换部件的排布次序，便演化成字义全然<span class=\"tooltip\">迥异<span class=\"tip\"><b>迥异</b>｜jiǒng yì｜差别很大，完全不一样</span></span>的不同汉字。吃透笔画部件组合的内在规律，有助于规避书写错误，加深对于汉字构造逻辑的理解。</p>",
+      "ques": [
+        {
+          "q": "1.原句：笔画作为汉字形体最小构成单元，字形千差万别，根源在于笔画形态、笔画数量、笔画排布，以及汉字部件之间的组合关系。请选出意思相同的句子：",
+          "type": "abcd",
+          "opts": [
+            "A.笔画是汉字最小组成部分，汉字样子差别很大，根本原因来自笔画样子、数量、摆放和部件组合。",
+            "B.汉字样子不同，完全是书写人的写字习惯造成。",
+            "C.汉字部件不会影响汉字外形。",
+            "D.笔画不是构成汉字的最小部分。"
+          ],
+          "ans": "A"
+        },
+        {
+          "q": "2.原句：笔画数目分毫不能随意增减，增损一笔，字形便发生异变，这也是书面当中错字产生的重要诱因。请选出意思相同的句子：",
+          "type": "abcd",
+          "opts": [
+            "A.笔画数量不能随便多或者少，改动一笔字形就变，这是写错字重要原因。",
+            "B.多写一笔不会改变汉字，不会出现错字。",
+            "C.汉字增加几笔，意思完全不受影响。",
+            "D.错字的来源和笔画数目没有关系。"
+          ],
+          "ans": "A"
+        },
+        {
+          "q": "3.原句：不少汉字笔画总量完全等同，仅仅调换部件的排布次序，便演化成字义全然迥异的不同汉字。请选出意思相同的句子：",
+          "type": "abcd",
+          "opts": [
+            "A.有些汉字笔画总数一样，只改变部件摆放顺序，就变成意思完全不一样的字。",
+            "B.部件顺序调换，汉字的意思不会发生任何变化。",
+            "C.笔画数量不一样，才会造成汉字含义不同。",
+            "D.汉字部件不能够改变摆放顺序。"
+          ],
+          "ans": "A"
+        }
+      ],
+      "voc": [
+        {
+          "w": "千差万别",
+          "py": "qiān chā wàn bié",
+          "mean": "相互之间差别非常大"
+        },
+        {
+          "w": "根源",
+          "py": "gēn yuán",
+          "mean": "最根本的原因"
+        },
+        {
+          "w": "构筑",
+          "py": "gòu zhù",
+          "mean": "建造、组合形成"
+        },
+        {
+          "w": "纷繁",
+          "py": "fēn fán",
+          "mean": "种类又多又复杂"
+        },
+        {
+          "w": "增损",
+          "py": "zēng sǔn",
+          "mean": "增加或者减少"
+        },
+        {
+          "w": "诱因",
+          "py": "yòu yīn",
+          "mean": "引起某种现象的原因"
+        },
+        {
+          "w": "迥异",
+          "py": "jiǒng yì",
+          "mean": "差别很大，完全不一样"
+        }
+      ],
+      "gram": [
+        {
+          "g": "根源在于……",
+          "exp": "书面，指事情根本原因是。"
+        },
+        {
+          "g": "仅仅……便……",
+          "exp": "条件很轻微，却带来很大变化。"
+        }
+      ]
+    },
+    {
+      "title": "短文4｜印刷体与手写汉字",
+      "text": "<p>现代汉字字体分印刷、手写两大体系。印刷体用于各类书刊出版物，宋体、仿宋体、楷体、黑体各有自身的<span class=\"tooltip\">风貌<span class=\"tip\"><b>风貌</b>｜fēng mào｜风格样子，外在特色</span></span>，<span class=\"tooltip\">适配<span class=\"tip\"><b>适配</b>｜shì pèi｜适合，匹配某种用途</span></span>不一样的排版场景。宋体横细竖粗，适宜大规模印刷正文；黑体笔画<span class=\"tooltip\">敦实<span class=\"tip\"><b>敦实</b>｜dūn shí｜厚重结实，这里指笔画粗实</span></span>方正，多用于标题或者需要着重强调的文本。</p><p>手写体以楷书作为<span class=\"tooltip\">范式<span class=\"tip\"><b>范式</b>｜fàn shì｜标准的样式、范本</span></span>。日常书写为追求行文<span class=\"tooltip\">迅捷<span class=\"tip\"><b>迅捷</b>｜xùn jié｜速度很快</span></span>，人们普遍采用行书；行书介于楷书与草书两者中间，<span class=\"tooltip\">兼顾<span class=\"tip\"><b>兼顾</b>｜jiān gù｜同时照顾两方面要求</span></span>书写速度与文字<span class=\"tooltip\">辨识度<span class=\"tip\"><b>辨识度</b>｜biàn rèn dù｜被识别看懂的难易程度</span></span>。印刷与手写，外在样貌虽略有出入，但字形的规范标准始终保持统一。</p>",
+      "ques": [
+        {
+          "q": "1.原句：印刷体用于各类书刊出版物，宋体、仿宋体、楷体、黑体各有自身的风貌，适配不一样的排版场景。请选出意思相同的句子：",
+          "type": "abcd",
+          "opts": [
+            "A.印刷字体用在书报，四种印刷字体各有特点，适合不同排版场合。",
+            "B.印刷字体只能用来印刷标题，不能印刷正文。",
+            "C.所有印刷字体样子完全一样。",
+            "D.手写字体也分为宋体黑体四类。"
+          ],
+          "ans": "A"
+        },
+        {
+          "q": "2.原句：黑体笔画敦实方正，多用于标题或者需要着重强调的文本。请选出意思相同的句子：",
+          "type": "abcd",
+          "opts": [
+            "A.黑体笔画粗实方正，大多用做标题或者需要重点突出的文字。",
+            "B.黑体适合书本正文大量印刷。",
+            "C.黑体笔画细，样子秀气。",
+            "D.黑体只能手写不能印刷。"
+          ],
+          "ans": "A"
+        },
+        {
+          "q": "3.原句：行书介于楷书与草书两者中间，兼顾书写速度与文字辨识度。请选出意思相同的句子：",
+          "type": "abcd",
+          "opts": [
+            "A.行书处在楷书草书中间，写起来快，字也还容易认出来。",
+            "B.行书就是草书，很难辨认。",
+            "C.行书和楷书完全没有区别。",
+            "D.行书只能够印刷，不能手写。"
+          ],
+          "ans": "A"
+        }
+      ],
+      "voc": [
+        {
+          "w": "风貌",
+          "py": "fēng mào",
+          "mean": "风格样子，外在特色"
+        },
+        {
+          "w": "适配",
+          "py": "shì pèi",
+          "mean": "适合，匹配某种用途"
+        },
+        {
+          "w": "敦实",
+          "py": "dūn shí",
+          "mean": "厚重结实，这里指笔画粗实"
+        },
+        {
+          "w": "范式",
+          "py": "fàn shì",
+          "mean": "标准的样式、范本"
+        },
+        {
+          "w": "迅捷",
+          "py": "xùn jié",
+          "mean": "速度很快"
+        },
+        {
+          "w": "兼顾",
+          "py": "jiān gù",
+          "mean": "同时照顾两方面要求"
+        },
+        {
+          "w": "辨识度",
+          "py": "biàn rèn dù",
+          "mean": "被识别看懂的难易程度"
+        }
+      ],
+      "gram": [
+        {
+          "g": "介于A与B两者中间",
+          "exp": "书面表达，处在两类事物中间状态。"
+        },
+        {
+          "g": "虽……但……",
+          "exp": "让步转折，虽然有差异，但核心不变。"
+        }
+      ]
+    },
+    {
+      "title": "短文5｜《汉语大字典》的编纂",
+      "text": "<p>《汉语大字典》作为一部<span class=\"tooltip\">鸿篇巨制<span class=\"tip\"><b>鸿篇巨制</b>｜hóng piān jù zhì｜规模宏大篇幅很长的著作</span></span>的汉语工具书，<span class=\"tooltip\">旨在<span class=\"tip\"><b>旨在</b>｜zhǐ zài｜目的在于（书面）</span></span>梳理汉字形、音、义千百年的<span class=\"tooltip\">演化轨迹<span class=\"tip\"><b>演化轨迹</b>｜yǎn huà guǐ jì｜事物发展变化的线索过程</span></span>。全书收录五万六千左右汉字，既<span class=\"tooltip\">博采<span class=\"tip\"><b>博采</b>｜bó cǎi｜广泛吸收采纳各方材料</span></span>历代字书的研究成果，又吸纳当代学术新发现。书中不仅存录楷书，还收集甲骨文、金文、小篆、隶书等古文字形体。</p><p>字义层面兼顾常用含义，同时不忽视常用字的生僻义以及生僻字的各项义项。这项浩大工程前后历时<span class=\"tooltip\">十载<span class=\"tip\"><b>十载</b>｜shí zǎi｜十年（书面）</span></span>，一九八四年拿出初稿，八五年开启分卷定稿，两家辞书出版社<span class=\"tooltip\">通力协作<span class=\"tip\"><b>通力协作</b>｜tōng lì xié zuò｜各方一起出力合作</span></span>，分卷陆续<span class=\"tooltip\">付梓<span class=\"tip\"><b>付梓</b>｜fù zǐ｜书稿交给出版社印刷出版</span></span>。在国内辞书编纂史上，其难度与规模都十分瞩目。</p>",
+      "ques": [
+        {
+          "q": "1.原句：《汉语大字典》作为一部鸿篇巨制的汉语工具书，旨在梳理汉字形、音、义千百年的演化轨迹。请选出意思相同的句子：",
+          "type": "abcd",
+          "opts": [
+            "A.《汉语大字典》是一部大型工具书，目的整理汉字字形读音含义千百年来的发展变化。",
+            "B.这本书只解释现代汉字，不管古代汉字。",
+            "C.这部字典专门用来研究古代历史事件。",
+            "D.字典只收集读音，不看字形字义。"
+          ],
+          "ans": "A"
+        },
+        {
+          "q": "2.原句：全书既博采历代字书的研究成果，又吸纳当代学术新发现。请选出意思相同的句子：",
+          "type": "abcd",
+          "opts": [
+            "A.这本书既吸收古代字书的成果，也采纳现代新学术研究结果。",
+            "B.这本书完全抛弃古代字书，只用现代资料。",
+            "C.所有内容全部照搬古代字书，没有现代内容。",
+            "D.只参考国外资料，不看国内研究。"
+          ],
+          "ans": "A"
+        },
+        {
+          "q": "3.原句：这项浩大工程前后历时十载，一九八四年拿出初稿，八五年开启分卷定稿，两家辞书出版社通力协作，分卷陆续付梓。请选出意思相同的句子：",
+          "type": "abcd",
+          "opts": [
+            "A.这个巨大工作一共花十年，84年完成初稿，85年分册修改定稿，两家出版社合作分册出版。",
+            "B.项目只用两年，一家出版社独立完成印刷。",
+            "C.1985年就全部印刷完毕，没有分卷。",
+            "D.初稿完成之后直接印刷，不需要定稿。"
+          ],
+          "ans": "A"
+        }
+      ],
+      "voc": [
+        {
+          "w": "鸿篇巨制",
+          "py": "hóng piān jù zhì",
+          "mean": "规模宏大篇幅很长的著作"
+        },
+        {
+          "w": "旨在",
+          "py": "zhǐ zài",
+          "mean": "目的在于（书面）"
+        },
+        {
+          "w": "演化轨迹",
+          "py": "yǎn huà guǐ jì",
+          "mean": "事物发展变化的线索过程"
+        },
+        {
+          "w": "博采",
+          "py": "bó cǎi",
+          "mean": "广泛吸收采纳各方材料"
+        },
+        {
+          "w": "十载",
+          "py": "shí zǎi",
+          "mean": "十年（书面）"
+        },
+        {
+          "w": "通力协作",
+          "py": "tōng lì xié zuò",
+          "mean": "各方一起出力合作"
+        },
+        {
+          "w": "付梓",
+          "py": "fù zǐ",
+          "mean": "书稿交给出版社印刷出版"
+        }
+      ],
+      "gram": [
+        {
+          "g": "旨在……",
+          "exp": "书面，说明著作、项目设立的目的。"
+        },
+        {
+          "g": "既……又……",
+          "exp": "书面并列，同时拥有两方面特点。"
+        }
+      ]
+    }
+  ]
+};
+
+let currentLv = "hsk3";
+let currentArtIdx = 0;
+const levelBtns = document.querySelectorAll(".tab-lv");
+const artTabsWrap = document.getElementById("artTabs");
+const panelLeft = document.getElementById("panelLeft");
+const panelRight = document.getElementById("panelRight");
+
+levelBtns.forEach(btn=>{
+    btn.onclick = ()=>{
+        levelBtns.forEach(b=>b.classList.remove("active"));
+        btn.classList.add("active");
+        currentLv = btn.dataset.lv;
+        currentArtIdx = 0;
+        renderArtTabs();
+        renderContent();
+    }
+});
+
+function renderArtTabs(){
+    artTabsWrap.innerHTML = "";
+    const list = data[currentLv];
+    list.forEach((item,idx)=>{
+        const b = document.createElement("button");
+        b.className = "tab-art";
+        if(idx === currentArtIdx) b.classList.add("active");
+        b.innerText = item.title;
+        b.onclick = ()=>{
+            currentArtIdx = idx;
+            renderArtTabs();
+            renderContent();
+        }
+        artTabsWrap.appendChild(b);
+    })
+}
+
+function renderContent(){
+    const item = data[currentLv][currentArtIdx];
+    let htmlLeft = `<h3>${item.title}</h3>${item.text}`;
+    htmlLeft += `<div class="control-bar">
+        <button class="btn-ctrl" onclick="showAllAnswer()">显示全部答案</button>
+        <button class="btn-ctrl" onclick="hideAllAnswer()">隐藏全部答案</button>
+    </div>`;
+    htmlLeft += `<div class="question-block">`;
+
+    item.ques.forEach((qobj,qIdx)=>{
+        htmlLeft += `<div><p>${qobj.q}</p>`;
+        if(qobj.type === "tf"){
+            htmlLeft += `
+                <span class="opt" data-q="${qIdx}" data-val="对">对</span>
+                <span class="opt" data-q="${qIdx}" data-val="错">错</span>
+                <span class="answer-mark ans${qIdx}" style="display:none">正确：${qobj.ans}</span>
+            `;
+        }else if(qobj.type === "abcd"){
+            qobj.opts.forEach((optTxt,optIndex)=>{
+                htmlLeft += `<span class="opt" data-q="${qIdx}" data-optidx="${optIndex}">${optTxt}</span>`;
+            })
+            htmlLeft += `<span class="answer-mark ans${qIdx}" style="display:none">正确：${qobj.ans}</span>`;
+        }
+        htmlLeft += `</div><br>`;
+    })
+    htmlLeft += `</div>`;
+    panelLeft.innerHTML = htmlLeft;
+
+    document.querySelectorAll(".opt").forEach(opt=>{
+        opt.onclick = function(){
+            const q = this.dataset.q;
+            document.querySelectorAll(`.opt[data-q="${q}"]`).forEach(o=>o.classList.remove("selected"));
+            this.classList.add("selected");
+        }
+    })
+
+    document.querySelectorAll(".tooltip").forEach(el=>{
+        el.onclick = function(e){
+            e.stopPropagation();
+            document.querySelectorAll(".tooltip").forEach(t=>{
+                if(t!==this) t.classList.remove("tip-show");
+            })
+            this.classList.toggle("tip-show");
+        }
+    })
+    document.body.onclick = function(){
+        document.querySelectorAll(".tooltip").forEach(t=>t.classList.remove("tip-show"));
+    }
+
+    let htmlRight = `<h4>本课生词</h4><ul>`;
+    item.voc.forEach(v=>{
+        htmlRight += `<li><strong>${v.w}</strong>｜${v.py}｜${v.mean}</li>`;
+    })
+    htmlRight += `</ul><h4>语法</h4><ul>`;
+    item.gram.forEach(g=>{
+        htmlRight += `<li><strong>${g.g}</strong><br>${g.exp}</li>`;
+    })
+    htmlRight += `</ul>`;
+    panelRight.innerHTML = htmlRight;
+}
+
+window.showAllAnswer = function(){
+    const item = data[currentLv][currentArtIdx];
+    item.ques.forEach((_,i)=>{
+        const el = document.querySelector(`.ans${i}`);
+        if(el) el.style.display="inline-block";
+    })
+}
+window.hideAllAnswer = function(){
+    const item = data[currentLv][currentArtIdx];
+    item.ques.forEach((_,i)=>{
+        const el = document.querySelector(`.ans${i}`);
+        if(el) el.style.display="none";
+    })
+}
+
+renderArtTabs();
+renderContent();
+
+</script>
+</body>
+</html>

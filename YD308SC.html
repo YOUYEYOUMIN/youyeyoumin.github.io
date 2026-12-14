@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>汉语阅读｜汉字的演变 原文+简化对照</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            padding: 20px;
+            background-color: #EAE7E2;
+            line-height: 1.7;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 20px;
+        }
+        .box {
+            background: #F4F1ED;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(140,130,120,0.12);
+        }
+        h2 {
+            text-align: center;
+            color: #5C544F;
+            margin-bottom:18px;
+            border-bottom:1px solid #D9D2CB;
+            padding-bottom:10px;
+            font-size:20px;
+        }
+        .para-item {
+            margin-bottom: 24px;
+        }
+        .para-item p {
+            font-size:16px;
+            color:#4A4541;
+        }
+        .exercise-title{
+            font-size:19px;
+            font-weight:bold;
+            margin:22px 0 12px;
+            color:#5C544F;
+        }
+        .q-item{
+            margin:18px 0;
+            padding:12px;
+            border:1px solid #ddd;
+            border-radius:8px;
+        }
+        .choice-item label{
+            display:block;
+            margin:6px 0;
+            cursor:pointer;
+        }
+        .judge-row{
+            margin:10px 0;
+        }
+        .judge-row label{
+            display:block;
+            margin:6px 0;
+            cursor:pointer;
+            font-size:15px;
+        }
+        .answer-text{
+            margin-top:10px;
+            font-weight:bold;
+        }
+        .check-answer-btn{
+            margin:12px 0 20px;
+            padding:8px 16px;
+            background:#929AA3;
+            color:white;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+        }
+        /* 生词蓝色悬浮 + 点击弹出tip */
+        .vocab-blue {
+            color: #0044bb;
+            font-weight:500;
+            position:relative;
+            cursor:help;
+        }
+        .vocab-blue .tip {
+            visibility:hidden;
+            position:absolute;
+            left:0;
+            bottom:125%;
+            z-index:99;
+            background:#222;
+            color:#fff;
+            padding:6px 10px;
+            border-radius:6px;
+            white-space:nowrap;
+            font-size:13px;
+            opacity:0;
+            transition:opacity 0.2s;
+        }
+        .vocab-blue:hover .tip{
+            visibility:visible;
+            opacity:1;
+        }
+        .vocab-blue.tip-show .tip{
+            visibility:visible;
+            opacity:1;
+        }
+        /* 语法红色 */
+        .grammar-red{
+            color:#b82626;
+            font-weight:500;
+            position:relative;
+            cursor:help;
+        }
+        .grammar-red .tip {
+            visibility:hidden;
+            position:absolute;
+            left:0;
+            bottom:125%;
+            z-index:99;
+            background:#222;
+            color:#fff;
+            padding:6px 10px;
+            border-radius:6px;
+            white-space:nowrap;
+            font-size:13px;
+            opacity:0;
+            transition:opacity 0.2s;
+        }
+        .grammar-red:hover .tip{
+            visibility:visible;
+            opacity:1;
+        }
+        .vocab-item{
+            margin-bottom:14px;
+            color:#4A4541;
+        }
+        .vocab-word{
+            font-weight:bold;
+            color:#0044bb;
+        }
+        .grammar-item{
+            margin-bottom:14px;
+            color:#4A4541;
+        }
+        .grammar-title{
+            font-weight:bold;
+            color:#b82626;
+        }
+        /* 正确答案绿色样式 */
+        .correct-ans{
+            color:#009933;
+            font-weight:bold;
+        }
+        @media(max-width:920px){
+            .grid-container{
+                grid-template-columns:1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-container">
+        <!-- 左上：原文 -->
+        <div class="box">
+            <h2>课文原文｜汉字的演变</h2>
+            <div class="para-item">
+                <p>汉字是世界上最古老的文字之一。它<span class="vocab-blue">经历<span class="tip">jīng lì：经过、经历（一段时间）</span></span>了几千年，一直处在不断变化之中。</p>
+            </div>
+            <div class="para-item">
+                <p>最早的汉字是<span class="vocab-blue">刻<span class="tip">kè：用刀子等在硬物上雕写</span></span>在<span class="vocab-blue">乌龟<span class="tip">wū guī：一种爬行动物</span></span>的<span class="vocab-blue">甲壳<span class="tip">jiǎ qiào：乌龟、蟹等外面的硬壳</span></span>和牛、<span class="vocab-blue">鹿<span class="tip">lù：一种哺乳动物</span></span>等动物<span class="vocab-blue">骨头<span class="tip">gǔ tou：动物的骨骼</span></span>上的，人们<span class="vocab-blue">管……叫……<span class="tip">guǎn……jiào……：把……称作……</span></span>它“甲骨文”。甲骨文的字形有点儿像图画。像人、马、木（树）、雨、衣等代表具体事物的名词，用甲骨文表示时，字形和实物的样子很接近，人们管这种类似图画的字叫<span class="vocab-blue">象形字<span class="tip">xiàng xíng zì：描摹实物样子造的字</span></span>。例如：（人字，像侧着身子的人形。）（木字，像树木的形状。）（雨字，像天上下雨的样子。）（衣字，像古人穿的上衣的样子。）</p>
+            </div>
+            <div class="para-item">
+                <p>在甲骨文里，还有一些字是把两个或两个以上的象形字组合起来表示某一动作或某一复杂的概念，人们管这种字叫<span class="vocab-blue">会意字<span class="tip">huì yì zì：把几个字合起来表示意思的字</span></span>。例如：（从字，一个人跟在另一个人后头，是“跟从”的意思。）（休字，人靠着树，表示休息。）甲骨文跟我们现在用的汉字差别比较大，<span class="vocab-blue">辨认<span class="tip">biàn rèn：认出、辨别出来</span></span>起来很困难。</p>
+            </div>
+            <div class="para-item">
+                <p>在<span class="vocab-blue">距<span class="tip">jù：相隔（时间、空间上的距离）</span></span>今3000多年以前，中国就已经进入了青铜器时代。当时的统治者常利用<span class="vocab-blue">青铜<span class="tip">qīng tóng：铜和锡等的合金，可铸造器物</span></span><span class="vocab-blue">铸（造）<span class="tip">zhù(zào)：把熔化的金属做成器物</span></span>各种<span class="vocab-blue">器具<span class="tip">qì jù：用具、器物</span></span>，如食器、酒器、水器、乐器等。在这些器具上，常常刻铸着文字，说明制作的原因。因为古代管“铜”叫“金”，所以刻铸在青铜器上的文字就叫“金文”。金文跟甲骨文是同一<span class="vocab-blue">体系<span class="tip">tǐ xì：互相关联的一整套类别</span></span>的文字，其结构非常相近，但形体有差别。例如：（行字，像一条四通八达的大路。）（羊字，像羊的头部。）（马字，像一匹马。）</p>
+            </div>
+            <div class="para-item">
+                <p>汉字在甲骨文、金文阶段，字形很不<span class="vocab-blue">固定<span class="tip">gù dìng：稳定、不变</span></span>。后来到了春秋战国时代，各个小国<span class="vocab-blue">各自为政<span class="tip">gè zì wéi zhèng：各人按自己的主张办事，互不统一</span></span>，文字也很不统一。秦始皇统一了中国，建立了秦朝。秦朝在秦国文字的基础上，对汉字进行整理，统一了文字，确定了一种标准的文字形体，这就是“小篆”。（晶字，像三个星星聚集在一起，意思是“非常明亮”。）（伐字，像一个人拿着武器去打仗。）（泉字，像水从泉里涌出来。）</p>
+            </div>
+            <div class="para-item">
+                <p>小篆写起来很麻烦，也很费时。后来出现了“隶书”。隶书写起来容易，笔画也比以前的文字简单。隶书用点、横、竖、撇、捺等笔画来代替小篆中那些不规则的<span class="vocab-blue">线条<span class="tip">xiàn tiáo：细长的线</span></span>。（点）（横）（竖）（撇）（捺）</p>
+            </div>
+            <div class="para-item">
+                <p>以后，人们为了加快书写的速度，在书写时还往往把上一笔和下一笔连起来写，到了汉代就形成了“草书”。草书写起来很快，也很简便，但是认起来也很困难。</p>
+            </div>
+            <div class="para-item">
+                <p>人们在使用隶书时，还是觉得一笔一画太费事、太麻烦，同时，又<span class="vocab-blue">嫌<span class="tip">xián：不满意、厌恶</span></span>草书太草、难辨认。于是，人们又在隶书的基础上创造了“楷书”。“楷书”是标准字体的意思，它的特点是端正、清楚、好认、好看。我们今天在书报上、杂志上看到的字体，大多数是楷体字，它从产生到现在已经近两千年了，是使用寿命很长的一种字体。</p>
+            </div>
+            <div class="para-item">
+                <p>书写楷书要求字端正，这对于从事文字工作的人来说还是比较麻烦。于是，有人就用草书的笔法写楷书，这样就产生了“行书”。行书的“行”是行走的“行”。行书写起来很快，比楷书随便，又不像草书那么让人不容易看懂，所以很受人们的喜爱。今天我们写信、写文章时，一般都是用行书。</p>
+            </div>
+            <div class="para-item">
+                <p>汉字字形的演变过程体现了简化的<span class="vocab-blue">倾向<span class="tip">qīng xiàng：发展的方向、趋势</span></span>，即由复杂走向简单。简化是汉字形体演变的<span class="vocab-blue">必然<span class="tip">bì rán：一定如此、不可避免</span></span><span class="vocab-blue">趋势<span class="tip">qū shì：事物发展的方向、走向</span></span>。</p>
+            </div>
+        </div>
+        <!-- 右上：简化版本 -->
+        <div class="box">
+            <h2>简化版本</h2>
+            <div class="para-item">
+                <p>汉字是世界上最古老的文字之一，几千年来一直在不断变化。</p>
+            </div>
+            <div class="para-item">
+                <p>最早的汉字刻在乌龟甲壳和牛、鹿等动物的骨头上，人们叫它甲骨文。甲骨文的样子有点像图画。像人、马、树、雨、衣服这类表示具体东西的字，字形跟实物很接近，这种字叫象形字。</p>
+            </div>
+            <div class="para-item">
+                <p>还有一些甲骨文，把两个或更多象形字合在一起，表示一个动作或一个较复杂的意思，这种字叫会意字，比如“从”“休”。甲骨文跟今天的汉字差别很大，不容易认出来。</p>
+            </div>
+            <div class="para-item">
+                <p>距今三千多年前，中国进入青铜器时代。当时的统治者用青铜做各种器具，食器、酒器、水器、乐器等，器具上常刻着文字，说明制作原因。古代把铜叫“金”，所以刻在青铜器上的文字叫金文。金文和甲骨文是同一套文字，结构很接近，但外形不一样。</p>
+            </div>
+            <div class="para-item">
+                <p>甲骨文、金文阶段，字形还不固定。到春秋战国，各国各自为政，文字也不统一。秦始皇统一天下建立秦朝以后，在秦国文字基础上整理文字，定下一种标准形体，就是小篆。</p>
+            </div>
+            <div class="para-item">
+                <p>小篆写起来又麻烦又费时间。后来有了隶书，隶书容易写，笔画比以前简单，用点、横、竖、撇、捺这些笔画代替了小篆里不规则的线条。</p>
+            </div>
+            <div class="para-item">
+                <p>后来人们为了写得快，常把上下笔画连起来，到汉代形成草书。草书快、简便，但很难认。</p>
+            </div>
+            <div class="para-item">
+                <p>用隶书时，大家觉得一笔一画太费事，又嫌草书太潦草难认，于是在隶书基础上创造了楷书。楷书是标准字体，特点是端正、清楚、好认、好看。今天书报杂志上的字大多是楷体，从产生到现在已有近两千年，是使用时间很长的一种字体。</p>
+            </div>
+            <div class="para-item">
+                <p>写楷书要求字端正，对做文字工作的人来说仍有些麻烦。于是有人用草书的笔法写楷书，就产生了行书。行书写得快，比楷书随便，又不像草书那样难懂，所以很受欢迎。今天写信、写文章一般都用行书。</p>
+            </div>
+            <div class="para-item">
+                <p>汉字字形的演变体现出简化的方向，就是由复杂变成简单。简化是汉字形体发展的必然趋势。</p>
+            </div>
+        </div>
+        <!-- 左下：同义替换选择题（20题：前10词语，后10句子） -->
+        <div class="box">
+            <h2>同义替换选择题（20题）</h2>
+            <button class="check-answer-btn" onclick="checkAllSynonym()">✅ 核对全部答案</button>
+            <div id="synonymResult"></div>
+            <p style="margin-bottom:8px;font-weight:bold;">一、词语同义（1‑10）</p>
+            <div class="q-item" data-ans="A">
+                <p>1.它<span>经历</span>了几千年，一直处在不断变化之中。【经历】同义？ <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s1" value="A">A.经过、经受（一段时间）</label>
+                    <label><input type="radio" name="s1" value="B">B.偶然遇到</label>
+                    <label><input type="radio" name="s1" value="C">C.听说过</label>
+                    <label><input type="radio" name="s1" value="D">D.想起来</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="B">
+                <p>2.最早的汉字是<span>刻</span>在乌龟的甲壳和动物骨头上的。【刻】意思是？ <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s2" value="A">A.用笔抄写</label>
+                    <label><input type="radio" name="s2" value="B">B.用刀子等在硬物上雕写</label>
+                    <label><input type="radio" name="s2" value="C">C.用颜色画出</label>
+                    <label><input type="radio" name="s2" value="D">D.贴上去</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="A">
+                <p>3.甲骨文跟我们现在用的汉字差别比较大，<span>辨认</span>起来很困难。【辨认】同义？ <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s3" value="A">A.认出、辨别出来</label>
+                    <label><input type="radio" name="s3" value="B">B.承认、接受</label>
+                    <label><input type="radio" name="s3" value="C">C.认识到道理</label>
+                    <label><input type="radio" name="s3" value="D">D.分辨不清</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="A">
+                <p>4.在<span>距</span>今3000多年以前，中国就已经进入了青铜器时代。【距】同义？ <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s4" value="A">A.相隔、离开（时间或空间）</label>
+                    <label><input type="radio" name="s4" value="B">B.路程长度（名词）</label>
+                    <label><input type="radio" name="s4" value="C">C.步行走去</label>
+                    <label><input type="radio" name="s4" value="D">D.抵抗、抵挡</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="B">
+                <p>5.当时的统治者常利用青铜<span>铸（造）</span>各种器具。【铸（造）】同义？ <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s5" value="A">A.把金属打碎成形</label>
+                    <label><input type="radio" name="s5" value="B">B.把熔化的金属做成器物</label>
+                    <label><input type="radio" name="s5" value="C">C.在器物上雕刻花纹</label>
+                    <label><input type="radio" name="s5" value="D">D.把器物磨光擦亮</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="B">
+                <p>6.常利用青铜铸造各种<span>器具</span>，如食器、酒器、水器、乐器等。【器具】同义？ <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s6" value="A">A.家具、摆设</label>
+                    <label><input type="radio" name="s6" value="B">B.用具、器物</label>
+                    <label><input type="radio" name="s6" value="C">C.工具上的小零件</label>
+                    <label><input type="radio" name="s6" value="D">D.专指餐具</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="A">
+                <p>7.汉字在甲骨文、金文阶段，字形很不<span>固定</span>。【固定】同义？ <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s7" value="A">A.稳定、不变</label>
+                    <label><input type="radio" name="s7" value="B">B.结实坚硬</label>
+                    <label><input type="radio" name="s7" value="C">C.停留不走动</label>
+                    <label><input type="radio" name="s7" value="D">D.牢固地粘住</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="A">
+                <p>8.各个小国<span>各自为政</span>，文字也很不统一。【各自为政】意思是？ <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s8" value="A">A.各人按自己的主张办事，互不统一</label>
+                    <label><input type="radio" name="s8" value="B">B.自己担任一城之长</label>
+                    <label><input type="radio" name="s8" value="C">C.各国互相帮助配合</label>
+                    <label><input type="radio" name="s8" value="D">D.共同遵守一条法令</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="B">
+                <p>9.同时，又<span>嫌</span>草书太草、难辨认。【嫌】同义？ <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s9" value="A">A.怀疑、猜测</label>
+                    <label><input type="radio" name="s9" value="B">B.不满意、厌恶</label>
+                    <label><input type="radio" name="s9" value="C">C.喜欢、欣赏</label>
+                    <label><input type="radio" name="s9" value="D">D.接近、靠近</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="A">
+                <p>10.简化是汉字形体演变的必然<span>趋势</span>。【趋势】同义？ <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s10" value="A">A.事物发展的方向、走向</label>
+                    <label><input type="radio" name="s10" value="B">B.当前的形势好坏</label>
+                    <label><input type="radio" name="s10" value="C">C.走路的路线</label>
+                    <label><input type="radio" name="s10" value="D">D.心里的打算</label>
+                </div>
+            </div>
+            <p style="margin:20px 0 8px;font-weight:bold;">二、句子同义（11‑20）</p>
+            <div class="q-item" data-ans="A">
+                <p>11.汉字是世界上最古老的文字之一。选出意思一样的句子： <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s11" value="A">A.汉字很古老，世界上还有别的同样古老的文字。</label>
+                    <label><input type="radio" name="s11" value="B">B.汉字是世界上唯一最古老的文字。</label>
+                    <label><input type="radio" name="s11" value="C">C.汉字比其他所有文字都要古老。</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="B">
+                <p>12.甲骨文跟我们现在用的汉字差别比较大，辨认起来很困难。选出意思一样的句子： <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s12" value="A">A.甲骨文和今天的汉字很像，容易认出。</label>
+                    <label><input type="radio" name="s12" value="B">B.甲骨文和今天的汉字相差很大，不容易认出来。</label>
+                    <label><input type="radio" name="s12" value="C">C.甲骨文虽然差别大，但一看就能看懂。</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="A">
+                <p>13.金文跟甲骨文是同一体系的文字，其结构非常相近，但形体有差别。选出意思一样的句子： <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s13" value="A">A.金文和甲骨文结构差不多，外形却不一样。</label>
+                    <label><input type="radio" name="s13" value="B">B.金文和甲骨文结构相同，外形也相同。</label>
+                    <label><input type="radio" name="s13" value="C">C.金文和甲骨文结构差别很大，外形相近。</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="B">
+                <p>14.秦朝在秦国文字的基础上，对汉字进行整理，统一了文字。选出意思一样的句子： <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s14" value="A">A.秦朝以前，各国文字就已经完全统一。</label>
+                    <label><input type="radio" name="s14" value="B">B.秦朝以秦国文字为底子，整理并统一了文字。</label>
+                    <label><input type="radio" name="s14" value="C">C.秦朝把所有文字都改回了甲骨文。</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="B">
+                <p>15.小篆写起来很麻烦，也很费时。选出意思一样的句子： <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s15" value="A">A.小篆写起来又快又方便。</label>
+                    <label><input type="radio" name="s15" value="B">B.写小篆很费时间，也不方便。</label>
+                    <label><input type="radio" name="s15" value="C">C.小篆笔画最少，最容易写。</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="B">
+                <p>16.草书写起来很快，也很简便，但是认起来也很困难。选出意思一样的句子： <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s16" value="A">A.草书好写，也很好认。</label>
+                    <label><input type="radio" name="s16" value="B">B.草书写得快、省事，却不容易辨认。</label>
+                    <label><input type="radio" name="s16" value="C">C.草书写得慢，但容易认。</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="B">
+                <p>17.它从产生到现在已经近两千年了，是使用寿命很长的一种字体。选出意思一样的句子： <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s17" value="A">A.写楷书可以让人长寿。</label>
+                    <label><input type="radio" name="s17" value="B">B.楷书这种字体使用的时间很长。</label>
+                    <label><input type="radio" name="s17" value="C">C.楷书是一种笔画很长的字。</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="A">
+                <p>18.行书写起来很快，比楷书随便，又不像草书那么让人不容易看懂。选出意思一样的句子： <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s18" value="A">A.行书快、随意，而且比较容易看懂。</label>
+                    <label><input type="radio" name="s18" value="B">B.行书又快又难让人看懂。</label>
+                    <label><input type="radio" name="s18" value="C">C.行书比楷书端正，也比草书慢。</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="B">
+                <p>19.汉字字形的演变过程体现了简化的倾向，即由复杂走向简单。选出意思一样的句子： <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s19" value="A">A.汉字从简单变得越来越复杂。</label>
+                    <label><input type="radio" name="s19" value="B">B.汉字的发展是从复杂逐步变得简单。</label>
+                    <label><input type="radio" name="s19" value="C">C.汉字字形从古到今一直没有变化。</label>
+                </div>
+            </div>
+            <div class="q-item" data-ans="A">
+                <p>20.简化是汉字形体演变的必然趋势。选出意思一样的句子： <span class="ans-hint"></span></p>
+                <div class="choice-item">
+                    <label><input type="radio" name="s20" value="A">A.汉字简化是发展中一定出现、不可避免的方向。</label>
+                    <label><input type="radio" name="s20" value="B">B.汉字简化只是偶然发生的现象。</label>
+                    <label><input type="radio" name="s20" value="C">C.汉字以后一定会变得越来越复杂。</label>
+                </div>
+            </div>
+        </div>
+        <!-- 右下：生词 + 语法 -->
+        <div class="box">
+            <h2>生词与语法</h2>
+            <div class="exercise-title">一、生词</div>
+            <div class="vocab-item">
+                <span class="vocab-word">经历 jīng lì</span>：(动) 经过、经历（一段时间）。例：他经历了许多困难。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">刻 kè</span>：(动) 用刀子等在硬物上雕写。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">乌龟 wū guī</span>：(名) turtle，一种爬行动物。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">甲壳 jiǎ qiào</span>：(名) 乌龟、蟹等外面的硬壳。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">鹿 lù</span>：(名) deer，一种哺乳动物。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">骨头 gǔ tou</span>：(名) bone，动物的骨骼。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">象形字 xiàng xíng zì</span>：描摹实物样子造出来的字。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">会意字 huì yì zì</span>：把几个字合起来表示意思的字。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">跟从 gēn cóng</span>：(动) to follow，跟随、跟着。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">辨认 biàn rèn</span>：(动) to recognize，认出、辨别出来。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">距 jù</span>：(动) to be apart from，相隔（时间、空间）。例：距今三千年。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">青铜 qīng tóng</span>：(名) bronze，铜锡合金，可铸造器物。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">铸（造） zhù(zào)</span>：(动) to cast，把熔化的金属做成器物。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">器具 qì jù</span>：(名) utensil，用具、器物。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">体系 tǐ xì</span>：(名) system，互相关联的一整套类别。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">固定 gù dìng</span>：(动) 稳定、不变。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">各自为政 gè zì wéi zhèng</span>：各人按自己的主张办事，互不统一。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">线条 xiàn tiáo</span>：(名) line，细长的线。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">嫌 xián</span>：(动) to dislike，不满意、厌恶。例：嫌草太乱。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">倾向 qīng xiàng</span>：(名) tendency，发展的方向。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">必然 bì rán</span>：(形) inevitable，一定如此、不可避免。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">趋势 qū shì</span>：(名) trend，事物发展的方向、走向。
+            </div>
+
+            <div class="exercise-title">二、字体名称</div>
+            <div class="vocab-item">
+                <span class="vocab-word">甲骨文 jiǎ gǔ wén</span>：刻在龟甲兽骨上的最早汉字。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">金文 jīn wén</span>：刻铸在青铜器上的文字。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">小篆 xiǎo zhuàn</span>：秦朝统一后的标准文字形体。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">隶书 lì shū</span>：笔画比小篆简单、便于书写的字体。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">草书 cǎo shū</span>：笔画相连、写得很快但较难辨认的字体。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">楷书 kǎi shū</span>：端正清楚、标准的字体。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">行书 xíng shū</span>：介于楷书与草书之间，较快又较易认的字体。
+            </div>
+
+            <div class="exercise-title">三、语法</div>
+            <div class="grammar-item">
+                <span class="grammar-title">1. 管……叫……</span><br>把……称作……。<br>原文：人们管这种类似图画的字叫象形字。
+            </div>
+            <div class="grammar-item">
+                <span class="grammar-title">2. 跟……相近 / 跟……差别大</span><br>和……接近；和……不一样。<br>原文：金文跟甲骨文是同一体系的文字，其结构非常相近，但形体有差别。
+            </div>
+            <div class="grammar-item">
+                <span class="grammar-title">3. 对于……来说</span><br>从某人、某事的角度看。<br>原文：这对于从事文字工作的人来说还是比较麻烦。
+            </div>
+            <div class="grammar-item">
+                <span class="grammar-title">4. 同时……又……</span><br>两方面情况同时存在。<br>原文：同时，又嫌草书太草、难辨认。
+            </div>
+            <div class="grammar-item">
+                <span class="grammar-title">5. 即……</span><br>也就是，用来解释前面的说法。<br>原文：体现了简化的倾向，即由复杂走向简单。
+            </div>
+            <div class="grammar-item">
+                <span class="grammar-title">6. 在……基础上（创造/发展）</span><br>以……为底子和依据。<br>原文：人们又在隶书的基础上创造了“楷书”。
+            </div>
+        </div>
+    </div>
+<script>
+    //生词点击事件：手机点击弹窗，电脑悬浮；点击空白关闭
+    document.querySelectorAll(".vocab-blue").forEach(el=>{
+        el.onclick = function(e){
+            e.stopPropagation();
+            document.querySelectorAll(".vocab-blue").forEach(other=>{
+                if(other !== this){
+                    other.classList.remove("tip-show");
+                }
+            })
+            this.classList.toggle("tip-show");
+        }
+    })
+    document.body.onclick = function(){
+        document.querySelectorAll(".vocab-blue").forEach(el=>{
+            el.classList.remove("tip-show");
+        })
+    }
+
+    //同义题答案字典
+    const synAns = {
+        s1:"A",s2:"B",s3:"A",s4:"A",s5:"B",
+        s6:"B",s7:"A",s8:"A",s9:"B",s10:"A",
+        s11:"A",s12:"B",s13:"A",s14:"B",s15:"B",
+        s16:"B",s17:"B",s18:"A",s19:"B",s20:"A"
+    }
+    function checkAllSynonym(){
+        let score=0;
+        let total=20;
+        document.querySelectorAll(".ans-hint").forEach(el=>el.innerHTML="");
+        for(let key in synAns){
+            const qItem = document.querySelector(`input[name="${key}"]`).closest(".q-item");
+            const hintDom = qItem.querySelector(".ans-hint");
+            const selected = document.querySelector(`input[name="${key}"]:checked`);
+            if(selected && selected.value === synAns[key]){
+                score++;
+                hintDom.innerHTML = `<span class="correct-ans">✅正确</span>`;
+            }else{
+                hintDom.innerHTML = `<span class="correct-ans">✅正确答案：${synAns[key]}</span>`;
+            }
+        }
+        document.getElementById("synonymResult").innerText = `✅ 同义选择题结果：答对${score}/${total}题`;
+    }
+</script>
+</body>
+</html>

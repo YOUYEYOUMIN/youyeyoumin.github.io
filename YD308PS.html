@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>汉语阅读课文｜汉字并不难学｜原文+简化对照</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            padding: 20px;
+            background-color: #EAE7E2;
+            line-height: 1.7;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 20px;
+        }
+        .box {
+            background: #F4F1ED;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(140,130,120,0.12);
+        }
+        h2 {
+            text-align: center;
+            color: #5C544F;
+            margin-bottom:18px;
+            border-bottom:1px solid #D9D2CB;
+            padding-bottom:10px;
+            font-size:20px;
+        }
+        .para-item {
+            margin-bottom: 22px;
+        }
+        .para-item p {
+            font-size:16px;
+            color:#4A4541;
+        }
+        .exercise-title{
+            font-size:19px;
+            font-weight:bold;
+            margin:22px 0 12px;
+            color:#5C544F;
+        }
+        .q-item{
+            margin:14px 0;
+            padding:10px;
+        }
+        .judge-options button{
+            padding:6px 18px;
+            margin:0 8px;
+            border-radius:6px;
+            border:1px solid #C8C0B8;
+            background:#E9E3DD;
+            cursor:pointer;
+            font-size:15px;
+            color:#4A4541;
+        }
+        .judge-options button.right{
+            background:#D8E2DB;
+            border-color:#89A897;
+        }
+        .judge-options button.wrong{
+            background:#E8D9D9;
+            border-color:#C9A8A8;
+        }
+        .answer-text{
+            margin-left:12px;
+            font-weight:bold;
+        }
+        .choice-item{
+            margin:12px 0;
+            color:#4A4541;
+        }
+        .blank-input{
+            padding:4px 8px;
+            width:90px;
+            border:1px solid #C8C0B8;
+            border-radius:4px;
+            background:#fff;
+        }
+        .check-answer-btn{
+            margin:12px 0 20px;
+            padding:8px 16px;
+            background:#929AA3;
+            color:white;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+        }
+        /* 生词蓝色 + 悬浮提示 */
+        .vocab-hover {
+            color: #0044bb;
+            position: relative;
+            cursor: help;
+            font-weight:500;
+        }
+        .vocab-hover .tip {
+            visibility: hidden;
+            position: absolute;
+            left: 0;
+            bottom: 125%;
+            background:#222;
+            color:#fff;
+            padding:7px 11px;
+            border-radius:6px;
+            white-space: nowrap;
+            z-index: 99;
+            font-size:14px;
+            opacity:0;
+            transition:opacity 0.25s;
+        }
+        .vocab-hover:hover .tip{
+            visibility:visible;
+            opacity:1;
+        }
+        .vocab-hover.tip-show .tip{
+            visibility:visible;
+            opacity:1;
+        }
+        /* 语法红色 */
+        .grammar-red{
+            color:#b82626;
+            font-weight:500;
+        }
+        .vocab-item{
+            margin-bottom:14px;
+            color:#4A4541;
+        }
+        .vocab-word{
+            font-weight:bold;
+            color:#727A84;
+        }
+        @media(max-width:900px){
+            .grid-container{
+                grid-template-columns:1fr;
+                height:auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-container">
+        <!-- 左上：原文 -->
+        <div class="box">
+            <h2>课文原文｜汉字并不难学</h2>
+            <div class="para-item">
+                <p>据说，有一家美国电视台曾经作过一次<span class="vocab-hover">民意测验<span class="tip"><b>民意测验</b>｜mín yì cè yàn｜通过提问调查大家的意见和看法</span></span>，题目是：世界大国语言中，哪种语言最易学，哪种文字最难学？测验结果是：汉语最易学，汉字最难学。说汉字难学，主要是指初学阶段汉字难读、难写、难认。</p>
+            </div>
+            <div class="para-item">
+                <p>人们说汉字难读，是因为汉字是<span class="vocab-hover">表意文字<span class="tip"><b>表意文字</b>｜biǎo yì wén zì｜用字形表示意思的文字，和拼音文字相对</span></span>，每个字的读音，是“表”不出来的，而拼音文字却能够“拼”出音来。要想记住每个汉字的读音，只能一个个<span class="vocab-hover">死记硬背<span class="tip"><b>死记硬背</b>｜sǐ jì yìng bèi｜不靠理解，只靠反复背诵记住</span></span>。现代汉字中虽然有百分之九十多的<span class="vocab-hover">形声字<span class="tip"><b>形声字</b>｜xíng shēng zì｜由形旁（表意思）和声旁（表读音）组成的汉字</span></span>，但是，形声字的读音规律并不强，不能只根据某个汉字的<span class="vocab-hover">声旁<span class="tip"><b>声旁</b>｜shēng páng｜形声字中提示读音的部分</span></span>去读那个字。比如，不能把“河”读成 kě（可）；不能把“写”读成 yǔ（与）。</p>
+            </div>
+            <div class="para-item">
+                <p>有人说汉字难写。的确，汉字<span class="vocab-hover">笔画<span class="tip"><b>笔画</b>｜bǐ huà｜写汉字时一笔一笔的线条</span></span>多，<span class="vocab-hover">结构<span class="tip"><b>结构</b>｜jié gòu｜汉字各部分的搭配组织方式</span></span>复杂，写起来确实不容易。现代常用和通用的汉字中，9 画到 12 画的字占大多数。而且，这么多笔画还要经过不同的组合才能构成一个个汉字，这对于习惯于拼音文字的人来说，真是太难了。</p>
+            </div>
+            <div class="para-item">
+                <p>初学汉语的人，往往感到汉字难认。汉字字数太多，共有 60000 多个。研究表明，现代汉语<span class="vocab-hover">通用字<span class="tip"><b>通用字</b>｜tōng yòng zì｜一般交际中普遍使用的汉字</span></span>有 6700 多个，其中常用字 3500 个。要记住这些形状不同而又有些<span class="vocab-hover">相似<span class="tip"><b>相似</b>｜xiāng sì｜形状、样子接近</span></span>的字，没有别的办法，只有死记硬背。比如：“牛、午”、“晴、睛”、“未、末”、“己、已”，这四对汉字<span class="vocab-hover">字形<span class="tip"><b>字形</b>｜zì xíng｜汉字的外形样子</span></span>太相像了，可是它们的读音和意思相差很远，记住它们确实有些困难。</p>
+            </div>
+            <div class="para-item">
+                <p>在过了汉字的初学阶段之后，再学习汉字就不那么难了。因为汉字的基本笔画就是那些，学过一段时间后就不难写了。比如，学会了横（一）、竖（丨）、撇（丿）、点（丶）、捺（㇏）、提（㇀）6 个基本笔画的写法，你就能很容易地写出“伏、夭、川、爪、父”等字。前面介绍过现代汉字中的形声字约占 90% 多，记住了<span class="vocab-hover">声符<span class="tip"><b>声符</b>｜shēng fú｜形声字中表示读音的符号，同声旁</span></span>和<span class="vocab-hover">形符<span class="tip"><b>形符</b>｜xíng fú｜形声字中表示意义类别的部分，同形旁</span></span>，<span class="vocab-hover">集中识字<span class="tip"><b>集中识字</b>｜jí zhōng shí zì｜把一组规律相近的字放在一起学习记忆</span></span>，就可以记住一批字。比如：“主、住、柱、注、拄、蛀”，“女、妈、姐、奶、姑、姥、嫁”。有人认为，对于不研究汉语、汉字的人来说，掌握 2400~3500 个常用字，读书、看报、写文章一般没有什么大问题。这是因为汉字的<span class="vocab-hover">构词能力<span class="tip"><b>构词能力</b>｜gòu cí néng lì｜一个字能参与组成多少词语的能力</span></span>特别强，而且<span class="vocab-hover">含义丰富<span class="tip"><b>含义丰富</b>｜hán yì fēng fù｜意思多、内容充实</span></span>，组词有规律，基本上是认识字就知道词义。</p>
+            </div>
+        </div>
+        <!-- 右上：简化版本 -->
+        <div class="box">
+            <h2>简化版本</h2>
+            <div class="para-item">
+                <p>有一家美国电视台做过一次调查：世界大国的语言里，哪种语言最好学，哪种文字最难学？结果是：汉语最好学，汉字最难学。大家觉得汉字难，主要是刚学的时候，字音、书写和辨认都比较难。</p>
+            </div>
+            <div class="para-item">
+                <p>说汉字难读，是因为汉字是表意文字，从字形上看不出读音，不像拼音文字那样能拼出音来。要记住每个汉字的读音，只能一个个反复背。现代汉字里形声字虽然占九成多，但读音规律并不强，不能只看声旁就断定这个字怎么读。比如，不能把“河”读成“可”，也不能把“写”读成“与”。</p>
+            </div>
+            <div class="para-item">
+                <p>也有人说汉字难写。确实，汉字笔画多、结构复杂，写起来不容易。常用汉字里，九画到十二画的字占多数。这些笔画还要按不同方式组合起来，对习惯拼音文字的人来说，确实很难。</p>
+            </div>
+            <div class="para-item">
+                <p>刚学汉语的人往往觉得汉字难认。汉字总数有六万多个，研究显示，现代通用字有六千七百多个，其中常用字三千五百个。这些字形状各不相同，有些又很相像，只能靠反复背诵。像“牛、午”“晴、睛”“未、末”“己、已”这四对字，字形很像，读音和意思却差得很远，记住它们确实不容易。</p>
+            </div>
+            <div class="para-item">
+                <p>度过初学阶段以后，再学汉字就不那么难了。基本笔画数量有限，学一段时间就会写了。学会横、竖、撇、点、捺、提六个基本笔画，就能比较容易地写出“伏、夭、川、爪、父”等字。形声字占九成多，记住声符和形符，成批地识字，就能记住一批字，比如“主、住、柱、注、拄、蛀”，“女、妈、姐、奶、姑、姥、嫁”。对不专门研究汉语汉字的人来说，掌握两四千到三千五百个常用字，读书看报写文章一般就没有大问题。因为汉字组词能力强、意思丰富，组词有规律，一般认得字就能明白词义。</p>
+            </div>
+        </div>
+        <!-- 左下：练习题 -->
+        <div class="box">
+            <h2>课后练习题</h2>
+            <button class="check-answer-btn" onclick="resetAllAnswers()">🔄 重置全部答案</button>
+            <div class="exercise-title">一、同义词替换选择（10题）</div>
+            <div class="choice-item">
+                <p>1.选出和“死记硬背”意思接近的词：</p>
+                <label><input type="radio" name="q1" value="A"> A.理解记忆，融会贯通</label>
+                <label><input type="radio" name="q1" value="B"> B.机械背诵，不加理解</label>
+                <label><input type="radio" name="q1" value="C"> C.灵活运用，举一反三</label>
+                <label><input type="radio" name="q1" value="D"> D.反复比较，找出规律</label>
+            </div>
+            <div class="choice-item">
+                <p>2.选出和“的确”意思接近的词：</p>
+                <label><input type="radio" name="q2" value="A"> A.确实，实在如此</label>
+                <label><input type="radio" name="q2" value="B"> B.也许，不一定</label>
+                <label><input type="radio" name="q2" value="C"> C.几乎，差一点</label>
+                <label><input type="radio" name="q2" value="D"> D.稍微，有一点</label>
+            </div>
+            <div class="choice-item">
+                <p>3.选出和“复杂”意思接近的词：</p>
+                <label><input type="radio" name="q3" value="A"> A.简单，容易上手</label>
+                <label><input type="radio" name="q3" value="B"> B.繁杂，头绪多</label>
+                <label><input type="radio" name="q3" value="C"> C.清楚，一目了然</label>
+                <label><input type="radio" name="q3" value="D"> D.规整，整齐划一</label>
+            </div>
+            <div class="choice-item">
+                <p>4.选出和“相似”意思接近的词：</p>
+                <label><input type="radio" name="q4" value="A"> A.相反，完全对立</label>
+                <label><input type="radio" name="q4" value="B"> B.相像，样子接近</label>
+                <label><input type="radio" name="q4" value="C"> C.陌生，从未见过</label>
+                <label><input type="radio" name="q4" value="D"> D.遥远，相隔很远</label>
+            </div>
+            <div class="choice-item">
+                <p>5.选出和“研究表明”中“表明”意思接近的词：</p>
+                <label><input type="radio" name="q5" value="A"> A.说明，显示出来</label>
+                <label><input type="radio" name="q5" value="B"> B.隐瞒，不对外说</label>
+                <label><input type="radio" name="q5" value="C"> C.猜测，尚无依据</label>
+                <label><input type="radio" name="q5" value="D"> D.反对，持不同意见</label>
+            </div>
+            <div class="choice-item">
+                <p>6.选出和“掌握”意思接近的词：</p>
+                <label><input type="radio" name="q6" value="A"> A.放弃，不再学习</label>
+                <label><input type="radio" name="q6" value="B"> B.学会并能运用</label>
+                <label><input type="radio" name="q6" value="C"> C.忘记，没有印象</label>
+                <label><input type="radio" name="q6" value="D"> D.怀疑，不太相信</label>
+            </div>
+            <div class="choice-item">
+                <p>7.选出和“构词能力”中“能力”意思接近的词：</p>
+                <label><input type="radio" name="q7" value="A"> A.本领，能做到的水平</label>
+                <label><input type="radio" name="q7" value="B"> B.负担，需要承担的事</label>
+                <label><input type="radio" name="q7" value="C"> C.困难，遇到的难题</label>
+                <label><input type="radio" name="q7" value="D"> D.意见，提出的看法</label>
+            </div>
+            <div class="choice-item">
+                <p>8.选出和“含义丰富”中“丰富”意思接近的词：</p>
+                <label><input type="radio" name="q8" value="A"> A.贫乏，数量很少</label>
+                <label><input type="radio" name="q8" value="B"> B.充足，种类多样</label>
+                <label><input type="radio" name="q8" value="C"> C.单调，只有一种</label>
+                <label><input type="radio" name="q8" value="D"> D.稀少，难得见到</label>
+            </div>
+            <div class="choice-item">
+                <p>9.选出和“占大多数”中“大多数”意思接近的词：</p>
+                <label><input type="radio" name="q9" value="A"> A.少数，比例很小</label>
+                <label><input type="radio" name="q9" value="B"> B.多数，过半的数量</label>
+                <label><input type="radio" name="q9" value="C"> C.全部，无一例外</label>
+                <label><input type="radio" name="q9" value="D"> D.个别，单独一两个</label>
+            </div>
+            <div class="choice-item">
+                <p>10.选出和“经过不同的组合”中“组合”意思接近的词：</p>
+                <label><input type="radio" name="q10" value="A"> A.拆开，分别摆放</label>
+                <label><input type="radio" name="q10" value="B"> B.搭配，组织在一起</label>
+                <label><input type="radio" name="q10" value="C"> C.破坏，弄得分散</label>
+                <label><input type="radio" name="q10" value="D"> D.分离，互不相干</label>
+            </div>
+            <div class="exercise-title">二、同义句替换选择（10题）</div>
+            <div class="choice-item">
+                <p>11.测验结果是：汉语最易学，汉字最难学。选出意思相同的句子：</p>
+                <label><input type="radio" name="q11" value="A"> A.调查显示汉语容易学，但汉字很难学</label>
+                <label><input type="radio" name="q11" value="B"> B.汉语和汉字都很难学会</label>
+                <label><input type="radio" name="q11" value="C"> C.汉语最难学，汉字最容易学</label>
+                <label><input type="radio" name="q11" value="D"> D.这次测验并没有得出明确结论</label>
+            </div>
+            <div class="choice-item">
+                <p>12.说汉字难学，主要是指初学阶段汉字难读、难写、难认。选出意思相同的句子：</p>
+                <label><input type="radio" name="q12" value="A"> A.觉得汉字难，主要难在刚学时的读音、书写和辨认</label>
+                <label><input type="radio" name="q12" value="B"> B.汉字学完以后仍然是最难的部分</label>
+                <label><input type="radio" name="q12" value="C"> C.汉字的困难主要在声调变化上</label>
+                <label><input type="radio" name="q12" value="D"> D.这种难度只针对来华的外国学生</label>
+            </div>
+            <div class="choice-item">
+                <p>13.汉字是“表意文字”，每个字的读音，是“表”不出来的。选出意思相同的句子：</p>
+                <label><input type="radio" name="q13" value="A"> A.汉字不能从字形直接看出它的读音</label>
+                <label><input type="radio" name="q13" value="B"> B.只要看见字形，就能读出正确字音</label>
+                <label><input type="radio" name="q13" value="C"> C.表意文字本身是没有读音的</label>
+                <label><input type="radio" name="q13" value="D"> D.表意文字跟拼音文字的拼读方式相同</label>
+            </div>
+            <div class="choice-item">
+                <p>14.不能只根据某个汉字的声旁去读那个字。选出意思相同的句子：</p>
+                <label><input type="radio" name="q14" value="A"> A.不能单凭字的声旁来确定这个字的读音</label>
+                <label><input type="radio" name="q14" value="B"> B.声旁一定能决定一个字的全部读音</label>
+                <label><input type="radio" name="q14" value="C"> C.声旁和字的读音之间完全没有关系</label>
+                <label><input type="radio" name="q14" value="D"> D.判断读音应该只看形旁，不看声旁</label>
+            </div>
+            <div class="choice-item">
+                <p>15.现代常用和通用的汉字中，9 画到 12 画的字占大多数。选出意思相同的句子：</p>
+                <label><input type="radio" name="q15" value="A"> A.常用汉字里，笔画在九到十二画之间的数量最多</label>
+                <label><input type="radio" name="q15" value="B"> B.所有汉字的笔画都在九到十二画之间</label>
+                <label><input type="radio" name="q15" value="C"> C.九到十二画的字只占常用汉字的少数</label>
+                <label><input type="radio" name="q15" value="D"> D.笔画越少的字，使用频率往往越高</label>
+            </div>
+            <div class="choice-item">
+                <p>16.汉字字数太多，共有 60000 多个。选出意思相同的句子：</p>
+                <label><input type="radio" name="q16" value="A"> A.汉字的总数超过了六万个</label>
+                <label><input type="radio" name="q16" value="B"> B.现代汉语的汉字只有六千多个</label>
+                <label><input type="radio" name="q16" value="C"> C.六万多个就是日常使用的通用字数量</label>
+                <label><input type="radio" name="q16" value="D"> D.常用汉字的数量达到了六万以上</label>
+            </div>
+            <div class="choice-item">
+                <p>17.要记住这些形状不同而又有些相似的字，没有别的办法，只有死记硬背。选出意思相同的句子：</p>
+                <label><input type="radio" name="q17" value="A"> A.这些字只能靠反复背诵记住，没有别的捷径</label>
+                <label><input type="radio" name="q17" value="B"> B.这些相似的字看一遍就能自然记住</label>
+                <label><input type="radio" name="q17" value="C"> C.可以靠字形差别把它们自然分辨开</label>
+                <label><input type="radio" name="q17" value="D"> D.长得像的字不必特意去记忆</label>
+            </div>
+            <div class="choice-item">
+                <p>18.学会了横、竖、撇、点、捺、提 6 个基本笔画的写法，你就能很容易地写出“伏、夭、川、爪、父”等字。选出意思相同的句子：</p>
+                <label><input type="radio" name="q18" value="A"> A.掌握基本笔画之后，写这些字就比较容易</label>
+                <label><input type="radio" name="q18" value="B"> B.不学基本笔画也能把这些字写好</label>
+                <label><input type="radio" name="q18" value="C"> C.汉字的基本笔画一共只有三种</label>
+                <label><input type="radio" name="q18" value="D"> D.这些字的写法和基本笔画没有关系</label>
+            </div>
+            <div class="choice-item">
+                <p>19.记住了声符和形符，集中识字，就可以记住一批字。选出意思相同的句子：</p>
+                <label><input type="radio" name="q19" value="A"> A.借助声符、形符一类规律，可以成批记住汉字</label>
+                <label><input type="radio" name="q19" value="B"> B.声符和形符对识字没有任何帮助</label>
+                <label><input type="radio" name="q19" value="C"> C.识字只能一个一个慢慢记，不能成批记忆</label>
+                <label><input type="radio" name="q19" value="D"> D.集中识字的意思是学会以后不再复习</label>
+            </div>
+            <div class="choice-item">
+                <p>20.基本上是认识字就知道词义。选出意思相同的句子：</p>
+                <label><input type="radio" name="q20" value="A"> A.一般来说，认得字就能大致明白它的意思</label>
+                <label><input type="radio" name="q20" value="B"> B.认得字就一定能准确掌握全部词义</label>
+                <label><input type="radio" name="q20" value="C"> C.认识字之后完全猜不出它的词义</label>
+                <label><input type="radio" name="q20" value="D"> D.词义和汉字的字形之间毫无关系</label>
+            </div>
+            <button class="check-answer-btn" onclick="checkChoice()">核对选择题答案</button>
+            <div id="choiceResult"></div>
+        </div>
+        <!-- 右下：生词 + 语法 -->
+        <div class="box">
+            <h2>生词与语法</h2>
+            <div class="exercise-title">一、生词</div>
+            <div class="vocab-item">
+                <span class="vocab-word">民意测验 mín yì cè yàn</span>：通过提问调查大家的意见和看法。例：电视台做了一次民意测验。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">表意文字 biǎo yì wén zì</span>：用字形表示意思的文字，和拼音文字相对。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">死记硬背 sǐ jì yìng bèi</span>：不靠理解，只靠反复背诵记住。例：生词不能只靠死记硬背。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">形声字 xíng shēng zì</span>：由形旁（表意思）和声旁（表读音）组成的汉字。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">声旁 shēng páng</span>：形声字中提示读音的部分。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">笔画 bǐ huà</span>：写汉字时一笔一笔的线条。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">结构 jié gòu</span>：汉字各部分的搭配组织方式。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">通用字 tōng yòng zì</span>：一般交际中普遍使用的汉字。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">相似 xiāng sì</span>：形状、样子接近。例：这两个字字形相似。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">字形 zì xíng</span>：汉字的外形样子。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">声符 shēng fú</span>：形声字中表示读音的符号，同声旁。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">形符 xíng fú</span>：形声字中表示意义类别的部分，同形旁。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">集中识字 jí zhōng shí zì</span>：把一组规律相近的字放在一起学习记忆。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">构词能力 gòu cí néng lì</span>：一个字能参与组成多少词语的能力。
+            </div>
+            <div class="vocab-item">
+                <span class="vocab-word">含义丰富 hán yì fēng fù</span>：意思多、内容充实。
+            </div>
+            <div class="exercise-title">二、语法</div>
+            <div class="vocab-item">
+                <span class="grammar-red">1. 据说……</span><br>
+                用法：听别人说、根据传闻，语气不一定十分确定。<br>
+                原文：据说，有一家美国电视台曾经作过一次民意测验。<br>
+                例句：据说这家书店明天要关门。
+            </div>
+            <div class="vocab-item">
+                <span class="grammar-red">2. ……是因为……</span><br>
+                用法：先说出结果，再解释造成结果的原因。<br>
+                原文：人们说汉字难读，是因为汉字是“表意文字”。<br>
+                例句：他迟到，是因为路上堵车。
+            </div>
+            <div class="vocab-item">
+                <span class="grammar-red">3. 不能只……</span><br>
+                用法：强调不能局限在单一条件或单一依据上。<br>
+                原文：不能只根据某个汉字的声旁去读那个字。<br>
+                例句：不能只看分数来判断一个人。
+            </div>
+            <div class="vocab-item">
+                <span class="grammar-red">4. 对于……来说</span><br>
+                用法：站在某人或某一类人的角度进行说明。<br>
+                原文：这对于习惯于拼音文字的人来说，真是太难了。<br>
+                例句：对于初学者来说，这道题并不简单。
+            </div>
+            <div class="vocab-item">
+                <span class="grammar-red">5. 基本上……</span><br>
+                用法：表示大体上、大致，并非百分之百。<br>
+                原文：基本上是认识字就知道词义。<br>
+                例句：任务已经基本上完成了。
+            </div>
+        </div>
+    </div>
+<script>
+//生词点击，手机端点击弹出tip，电脑hover生效
+document.querySelectorAll(".vocab-hover").forEach(el=>{
+    el.onclick = function(e){
+        e.stopPropagation();
+        document.querySelectorAll(".vocab-hover").forEach(x=>{
+            if(x!==this) x.classList.remove("tip-show");
+        })
+        this.classList.toggle("tip-show");
+    }
+})
+document.body.onclick = function(){
+    document.querySelectorAll(".vocab-hover").forEach(x=>x.classList.remove("tip-show"));
+}
+//选择题标准答案
+const choiceAns = {
+    q1:"B",q2:"A",q3:"B",q4:"B",q5:"A",
+    q6:"B",q7:"A",q8:"B",q9:"B",q10:"B",
+    q11:"A",q12:"A",q13:"A",q14:"A",q15:"A",
+    q16:"A",q17:"A",q18:"A",q19:"A",q20:"A"
+};
+function checkChoice(){
+    let score=0;
+    let total=20;
+    for(let key in choiceAns){
+        const sel = document.querySelector(`input[name="${key}"]:checked`);
+        if(sel && sel.value === choiceAns[key]) score++;
+    }
+    document.getElementById("choiceResult").innerText = `选择题：答对${score}/${total}题`;
+}
+//重置全部
+function resetAllAnswers(){
+    document.querySelectorAll('input[type="radio"]').forEach(r=>r.checked=false);
+    document.getElementById("choiceResult").textContent="";
+}
+</script>
+</body>
+</html>
